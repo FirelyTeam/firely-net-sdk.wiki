@@ -9,7 +9,7 @@ In this example a Tag with the term `http://server.com/tags/mytag` within the Ge
 
 The specification currently defines three supported schemes:
 
-<table><tr><th>Type</th><th>Scheme url</th><th>.NET constant</th></tr><tr><td>General tags</td><td>http://hl7.org/fhir/tag</td><td>`Tag.FHIRTAGSCHEME_GENERAL`</td></tr><tr><td>Profile tags</td><td>http://hl7.org/fhir/tag/profile</td><td>`Tag.FHIRTAGSCHEME_PROFILE`</td></tr><tr><td>Security labels</td><td>http://hl7.org/fhir/tag/security</td><td>`Tag.FHIRTAGSCHEME_SECURITY`</td></tr></table>
+<table><tr><th>Type</th><th>Scheme url</th><th>.NET constant</th></tr><tr><td>General tags</td><td>http://hl7.org/fhir/tag</td><td>Tag.FHIRTAGSCHEME_GENERAL</td></tr><tr><td>Profile tags</td><td>http://hl7.org/fhir/tag/profile</td><td>Tag.FHIRTAGSCHEME_PROFILE</td></tr><tr><td>Security labels</td><td>http://hl7.org/fhir/tag/security</td><td>Tag.FHIRTAGSCHEME_SECURITY</td></tr></table>
 
 The specification additionally defines several terms within the General scheme to indicate human-readable labels and a discriminator for types of Bundles (either Document or Message). Instead of explicitly adding Tags, supplying the scheme and using the prescribed terms, the API provides convenience methods to attain the same goals, for example:
 
