@@ -1,8 +1,7 @@
 Tags can be added to Resources and Bundles using the `Tags` property of either a ``BundleEntry`` or a ``Bundle``:
 
 ``` csharp	
-entry.Tags.Add(
-	new Tag("http://server.com/tags/mytag", Tag.FHIRTAGSCHEME_GENERAL) );
+entry.Tags.Add( new Tag("http://server.com/tags/mytag", Tag.FHIRTAGSCHEME_GENERAL) );
 ```
 
 In this example a Tag with the term `http://server.com/tags/mytag` within the General FHIR tag scheme is created and added to an entry. When serialized, these Tags are rendered as `<category>` elements on the Atom feed or entry.
@@ -19,7 +18,6 @@ entry.AddProfileAssertion(new Uri("http://hl7.org/profiles/iso-21090"));
 IEnumerable<Uri> labels = entry.GetSecurityLabels();
 
 bundle.SetBundleType(BundleType.Document);
-
 ```
 
 Since Atom entries and feeds may contain any number of non-FHIR category elements, the API contains methods to filter a list of Tags on one or more specific schemes:
