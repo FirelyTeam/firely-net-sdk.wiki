@@ -13,7 +13,7 @@ entry.Id = ResourceIdentity.Build(base,"Patient", "213");
 entry.SelfLink = ResourceIdentity.Build(base,"Patient","213","2");
 ```
 
-These ``Build()`` methods return a new ``ResourceIdentitiy`` with the given logical id and version id. Note that `ResourceIdentity` is a subclass of the standard .NET ``Uri`` class, so it can directly be assigned to entry's `Id` and `SelfLink` properties.
+These ``Build()`` methods return a new ``ResourceIdentity`` with the given logical id and version id. Note that `ResourceIdentity` is a subclass of the standard .NET ``Uri`` class, so it can directly be assigned to entry's `Id` and `SelfLink` properties.
 
 Conversely, to extract this information from an existing url:
 
