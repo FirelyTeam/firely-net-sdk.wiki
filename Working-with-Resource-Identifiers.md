@@ -18,11 +18,9 @@ These ``Build()`` methods return a new ``ResourceIdentity`` with the given logic
 Conversely, to extract this information from an existing url:
 
 ```csharp
-var identity = new ResourceIdentity(
-		"http://www.someserver.org/fhir/Patient/213");
+var identity = new ResourceIdentity("http://www.someserver.org/fhir/Patient/213");
 Console.WriteLine("Logical Id: " + identity.Id);
 Console.WriteLine("Type: " + identity.Collection);
-
 ```
 
 It's also possible to make an existing ResourceIdentity version specific, or change its version id:
@@ -42,8 +40,7 @@ var resourceId = originalVersionId.WithoutVersion();
 Finally, we can turn absolute identifiers into Uri's relative to the *service base* (in this case: `http://www.someserver.org/fhir`):
 
 ``` csharp
-var identity = new ResourceIdentity(
-        "http://www.someserver.org/fhir/Patient/213");
+var identity = new ResourceIdentity("http://www.someserver.org/fhir/Patient/213");
 var operationPath = identity.OperationPath;
 // operationPath is "Patient/213"
 ```
