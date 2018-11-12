@@ -40,6 +40,7 @@
   - Marco has started fixing the unit-tests
 
 ## Next meeting
+* Action items of last meeting
 * Spark and Hl7.Fhir.WebApi
 * FHIRVersion and string in R5
 * New FHIR Http client
