@@ -1,1 +1,1 @@
-Welcome to the fhir-net-api wiki!
+Welcome to the fhir-net-api wiki! We are currently only using this Wiki for publishing the notes of our .NET API Community Meetings.
