@@ -10,3 +10,4 @@ Location: Join Zoom Meeting https://zoom.us/j/573322038
 * New FHIR Http client
 * What to do with .tt files. Backport?
 * How to start working on isolating poco-dependent code.
+* Breaking change in issue 495: https://github.com/ewoutkramer/fhir-net-api/issues/495
