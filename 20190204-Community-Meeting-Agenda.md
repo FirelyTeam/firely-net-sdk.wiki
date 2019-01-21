@@ -10,6 +10,7 @@ Location: Join Zoom Meeting https://zoom.us/j/573322038
 
 ## Action items
 * Brian will cherrypick relevant things from the R4 PR into DSTU2
+* For the 1.2 release, we will have to figure out whether we need finer-grained control over the "syntactic" 
 * Marco is going to change the FHIR .NET API pipeline to build and test Vonk for each update of the API.
 * Brian will pull WebApi into a separate repository.
 * Ewout to set up a targeted meeting to discuss these different interfaces for WebApi 
