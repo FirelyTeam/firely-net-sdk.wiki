@@ -15,9 +15,9 @@ We have decided that FhirPath will be maintained from within the DSTU2 branch to
 ## Publication on Monday
 We currently have the current 1.x releases ready:
 
-1.0 - poco-less parsers, "stricter parsing"
-1.1 - bug fixes
-1.2 - R4, PR, "George's bug"
+* 1.0 - poco-less parsers, "stricter parsing"
+* 1.1 - bug fixes
+* 1.2 - R4, PR, "George's bug"
 
 Next monday, we will introduce 1.2-beta (with the first R4 bits) and 1.1-final.  For this to happen, we still need to do some preparation:
 
