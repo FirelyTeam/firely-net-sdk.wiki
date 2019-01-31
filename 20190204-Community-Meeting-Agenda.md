@@ -7,6 +7,7 @@ Location: Join Zoom Meeting https://zoom.us/j/573322038
 * How to start working on isolating poco-dependent code.
 * Special enum value to use when parsing an unknown enum value
 * New FHIR Http client (https://github.com/ewoutkramer/fhir-net-api/pull/727)
+* Moving API repo to FirelyTeam on github
 
 ## Action items
 * Brian will cherrypick relevant things from the R4 PR into DSTU2
