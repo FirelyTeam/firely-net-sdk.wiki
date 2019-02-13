@@ -1,6 +1,9 @@
 Time: 19:00-20:00 UTC (20:00-21:00 CET, 14:00-15:00 EST, 06:00-07:00 AEDT)
 Location: Join Zoom Meeting https://zoom.us/j/573322038
 
+# R4 status
+Mostly done now, will be part of the 1.2 release. Waiting with the final release to see if any more hotfixes are necessary on the 1.x branch. Michel is finalizing a few esoteric new features in R4, Marco is working to fix the bug reported by Brian (where the mulitple typeref.profile and typeref.targetProfile on ElementDefinition were not taken into account).
+
 ## More fine-grained control over enabling syntactic checks
 
 Maybe something like this:
