@@ -2,19 +2,18 @@ Time: 10:00-11:00 UTC (11:00-12:00 CET, 05:00-06:00 EST, 21:00-22:00 AEDT)
 Location: Join Zoom Meeting https://zoom.us/j/573322038
 
 ## API work
-* Performance improvements for 1.2-beta2/3/4/5
-* Bug fixes for 1.1
-* Need to do PRs for the bugfixes
-* Merge them to STU3/R4 and 1.2 (DSTU2/STU3/R4)
+* Have been working on performance improvements for 1.2-beta2/3/4/5
+* Also on bug fixes for 1.1, PRs are ready to be pulled
+* Still to do: Merge them to STU3/R4 and 1.2 (DSTU2/STU3/R4)
 * In the API the unit test projects where all netcoreapp2.1, but those cannot be profiled with the Visual Studio
 unit test profiles, so will slowly move them back to use .NET Framework 4.7.2. 
 
 ## Sunsetting DSTU2
-* Are we happy to take DSTU2 into "hotfix only" more?
+* Are we happy to take DSTU2 into "hotfix only" state?
 * BP: Are we talking about making 1.2 the last one for DSTU2?
-* EK: Maybe even stopping DSTU2 from 2.x
-* Rationale: there is a notable cost for maintaining it, and how much value is there still?
-* Discuss again in the US call.
+* EK: Yes, or even wait until 2.x - we're not in a hurry.
+* Rationale: there is a notable cost for maintaining it, and how much value is there still? The basics work, it has been around for quite some time.
+* Discuss again during the US call.
 
 ## Common Code Project
 * Finalized the code for detecting used FHIR versions
@@ -31,6 +30,8 @@ Hl7.Fhir.WebApi.STU3, the common sets is Hl7.Fhir.WebApi.Models [-> rename to .S
 
 ## Action items
 * George will commit the code for the analyzer
+* George/Ewout will start to split off common code "for real"
+* We will discuss sunsetting DSTU2 during US call
 * Brian will do an experimental run on code generation of an "unknown code" in all enums.
 * Brian has pulled out the Web.Api stuff from the repo to new repo `https://github.com/brianpos/fhir-net-web-api`, just needs to be removed from the API repo.
 * Luke will try to see if the PR for the new FhirClient is doable in 4.x. Probably did this - will see if he wants to report on it next time.
