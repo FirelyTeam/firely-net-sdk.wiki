@@ -5,6 +5,7 @@ Location: Join Zoom Meeting https://zoom.us/j/573322038
 See https://youtu.be/dcUSUVSP7z8 for the recording of this meeting
 
 ## Action items
+* Timeslot for this call as summertime kicks in and we don't want Brian to have to join a 4AM call.
 * George will commit the code for the analyzer
 * George/Ewout will start to split off common code "for real"
 * We will discuss sunsetting DSTU2 during US call
