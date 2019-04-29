@@ -18,12 +18,12 @@ DSTU2 + STU3 + R4 side by side will currently need to use a single (shared) vers
 
 Action items
 ------------
-Luke: backport changes to stu3
-Brian: PR for the develop branch to 1) remove web api code, 2) add some functionality from web api that is useful for the core API.
-Brian - generate an implementation of ISummaryDefProvider
-Brian will do an experimental run on code generation of an "unknown code" in all enums.
-Brian has pulled out the Web.Api stuff from the repo to new repo https://github.com/brianpos/fhir-net-web-api, just needs to be removed from the API repo.
-Brian/Kenneth to set up a targeted meeting to discuss these different interfaces for WebApi. Ewout to send contact details of interested parties (Vonk, MS, Kenneth, BrianP, Mottini).
-Ewout to schedule a meeting to show proposed changes to the internals of the validator [DELAYED until further notice]
-George creating an issue to sync the IBackboneElement/FhirType(namedBackboneElement) approaches
-Ewout will turn the requirements for the new validator in his OneNote into a wiki page.
+* Luke: backport changes to stu3
+** Brian: PR for the develop branch to 1) remove web api code, 2) add some functionality from web api that is useful for the core API.
+* Brian - generate an implementation of ISummaryDefProvider
+* Brian will do an experimental run on code generation of an "unknown code" in all enums.
+* Brian has pulled out the Web.Api stuff from the repo to new repo https://github.com/brianpos/fhir-net-web-api, just needs to be removed from the API repo.
+* Brian/Kenneth to set up a targeted meeting to discuss these different interfaces for WebApi. Ewout to send contact details of interested parties (Vonk, MS, Kenneth, BrianP, Mottini).
+* Ewout to schedule a meeting to show proposed changes to the internals of the validator [DELAYED until further notice]
+* George creating an issue to sync the IBackboneElement/FhirType(namedBackboneElement) approaches
+* Ewout will turn the requirements for the new validator in his OneNote into a wiki page.
