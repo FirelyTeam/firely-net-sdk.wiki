@@ -1,19 +1,33 @@
-### ## # Goal: adding an extra new Git repository (`fhir-net-common`) containing Fhir agnostic projects:
+### Goal
+Adding an extra new Git repository (`fhir-net-common`) containing Fhir agnostic projects:
 - Hl7.Fhir.ElementModel
 - Hl7.Fhir.Support
 - Hl7.Fhir.Serialization
 - Hl7.FhirPath
 
-**Solution**: using submodules:
-Git repository fhir-net-api will only contain the following projects:
+### Solution
+Using submodules:
+Git repository `fhir-net-api` will only contain the following projects:
 - Hl7.Fhir.Core
 - Hl7.Fhir.Specification
-- Git Submodule to fhir-net-common
+- Git submodule to `fhir-net-common`
+
+Also to following test projects reside in the repo `fhir-net-api`:
+- Hl7.Fhir.Core.Tests
+- Hl7.Fhir.Specification.Tests
+- Hl7.Fhir.Serialization.Tests
+- Hl7.Fhir.ElementModel.Tests
+- Hl7.FhirPath.R4.Tests
+
+You would expect that the last 3 test projects will be in de common repo, but the projects contain Fhir specific version information, so they are for now in the `fhir-net-api`. 
 
 In this solution you can still use project references instead of package references. A checkout of `fhir-net-api` have still all the source code at one place (a requirement for DevOps). 
 
 Consequences:
 - Creating a PR with changes in both repos will result in a PR for both repos. So a separate PR for each repo. 
 - 
+
+### Example
+
 
 
