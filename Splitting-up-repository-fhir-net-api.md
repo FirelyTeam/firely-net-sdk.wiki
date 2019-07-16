@@ -25,9 +25,11 @@ In this solution you can still use project references instead of package referen
 
 Consequences:
 - Creating a PR with changes in both repos will result in a PR for both repos. So a separate PR for each repo. 
-- 
-
+ 
 ### Example
 
+I did a dry-run on my local GitHub account: https://github.com/marcovisserFurore/fhir-net-api 
+Also the common project resides there:  https://github.com/marcovisserFurore/fhir-net-foundation (here still called `fhir-net-foundation`, but will be called `fhir-net-common`. 
 
+I would advise you to checkout https://github.com/marcovisserFurore/fhir-net-api and play with it and give your opinion. 
 
