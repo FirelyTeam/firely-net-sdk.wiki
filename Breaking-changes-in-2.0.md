@@ -6,7 +6,7 @@
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. This causes some incompatibilities:
-* There is now a `date` and `dateTime` type in FhirPath, and addition to the the literals have been introduced to make the distinction clear. In many cases this causes partial date literals (without a time) to be interpreted as `date` not `dateTime`. You may fix this by explicitly suffixing a partial dateTime with a 'T' (so `2015-04T` is a `dateTime`, and `2015-04` is a `date`).
+* There is now a `date` and `dateTime` type in FhirPath, and the literals have been enhanced to make the distinction clear. In many cases this causes partial date literals (without a time) to be interpreted as `date` not `dateTime`. You may fix this by explicitly suffixing a partial dateTime with a 'T' (so `2015-04T` is a `dateTime`, and `2015-04` is a `date`).
 * Using double quotes for identifiers has been obsoleted and replaced by single backticks. Though the engine will accept both you should replace your FP statements accordingly.
 ## Other breaking changes
 * Removed some default parameters for `Validate()` and `TryValidate()` on class `DotNetAttributeValidation`. Migration: explicitly supply `default` for these parameters.
