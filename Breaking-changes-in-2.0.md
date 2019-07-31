@@ -3,6 +3,7 @@
 ## Obsolete members removed
 * `Hl7.Fhir.Introspection.XmlSerializationHint` has been removed. Migration: Replace with `Hl7.Fhir.Support.Serialization.XmlRepresentation`
 * `PartialDateTime.FromDateTime(DateTime)` has been removed. Replace with a call to `FromDateTimeOffset()`.
+* `Hl7.Fhir.Model.Date.ToDateTime()` has been removed. Replace with a call to `ToDateTimeOffset()`.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. This causes some incompatibilities:
