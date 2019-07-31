@@ -10,6 +10,9 @@ The FhirPath engine is upgraded to support FhirPath normative. This causes some 
 * A new `date` type has been introduced, and the literals have been enhanced to make the distinction clear. In many cases this causes partial date literals (without a time) to be interpreted as `date` not `dateTime`. You may fix this by explicitly suffixing a partial dateTime with a 'T' (so `2015-04T` is a `dateTime`, and `2015-04` is a `date`).
 * Using double quotes for identifiers has been obsoleted and replaced by single backticks. Though the engine will accept both you should replace your FP statements accordingly.
 * The `today()` functions now returns a `date` instead of a `dateTime()`.
+* `ElementNode.ForPrimitive()` is now more strict: it will only accept values that can be represented as a primitive
+value in the `Value` property of `ITypedElement`.
+
 ## Other breaking changes
 * Removed some default parameters for `Validate()` and `TryValidate()` on class `DotNetAttributeValidation`. Migration: explicitly supply `default` for these parameters.
 * `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
