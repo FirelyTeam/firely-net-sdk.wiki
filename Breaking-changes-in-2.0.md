@@ -17,6 +17,6 @@ The FhirPath engine is upgraded to support FhirPath normative. This causes some 
 
 ## Changes to the FHIR type/metadata system
 These changes should not be visible to most, since these classes are mostly used internally by the FhirPath and Mapping engine.
-* The `Hl7.Fhir.FhirPath.TypeInfo` class has been renamed to `Hl7.Fhir.Language.TypeSpecifier`.
+* The `Hl7.Fhir.FhirPath.TypeInfo` class has been removed and split up.  Functionality dealing with the *names* of "System" primitive types and the mapping to C# have been moved to `Hl7.Fhir.Language.TypeSpecifier`. Functionality dealing with mapping instance data has been moved to `Hl7.Model.System.Any`.
 * The `Hl7.Fhir.Support.Model.Primitives.Primitives` class has been removed and its methods moved to `Hl7.Fhir.Language.TypeSpecifier`. Since `Primitives` was the only class that was present in the `Hl7.Fhir.Support.Model` namespace, this namespace is now gone, and you will have to update your `using` statements accordingly.
-* `Hl7.Fhir.Model.Primitives.Coding` has been renamed to `Hl7.Fhir.Model.Primitives.Code` to align with the equivalent CQL System type.
+* The custom types need to support FhirPath and CQL in `Hl7.Fhir.Model.Primitives` have been moved to `Hl7.Fhir.Model.System`, since they were not necessarily primitives.
