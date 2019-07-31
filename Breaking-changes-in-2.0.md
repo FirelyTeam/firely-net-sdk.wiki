@@ -13,5 +13,9 @@ The FhirPath engine is upgraded to support FhirPath normative. This causes some 
 * Removed some default parameters for `Validate()` and `TryValidate()` on class `DotNetAttributeValidation`. Migration: explicitly supply `default` for these parameters.
 * `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
 * `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
+
+## Changes to the FHIR type/metadata system
+These changes should not be visible to most, since these classes are mostly used internally by the FhirPath and Mapping engine.
 * The `Hl7.Fhir.FhirPath.TypeInfo` class has been renamed to `Hl7.Fhir.Language.TypeSpecifier`.
 * The `Hl7.Fhir.Support.Model.Primitives.Primitives` class has been removed and its methods moved to `Hl7.Fhir.Language.TypeSpecifier`. Since `Primitives` was the only class that was present in the `Hl7.Fhir.Support.Model` namespace, this namespace is now gone, and you will have to update your `using` statements accordingly.
+* `Hl7.Fhir.Model.Primitives.Coding` has been renamed to `Hl7.Fhir.Model.Primitives.Code` to align with the equivalent CQL System type.
