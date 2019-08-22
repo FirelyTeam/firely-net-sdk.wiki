@@ -18,6 +18,9 @@ value in the `Value` property of `ITypedElement`.
 * `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
 * `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained.
+* ElementModel.Add() allows to Add a child, without specifying the actual type of the child, since this can be derived from the type information present in the StructureDefinition. This was even true for choice types, where we would try to derive the desired FHIR type from the .NET primitive value passed in as the value for the child.  Not only was this ambiguous (there's no way to derive that a string should have been turned into a FHIR.uri for example), but also tied the implementation of ElementNode to FHIR - this would work incorrectly for non-FHIR models. Therefore, this functionality has been removed and you will now get an exception IF the element has a choice of types and you have not indicated the actual type to the Add().
+
+
 ## Changes to the FHIR type/metadata system
 These changes should not be visible to most, since these classes are mostly used internally by the FhirPath and Mapping engine.
 * The `Hl7.Fhir.FhirPath.TypeInfo` class has been removed and split up.  Functionality dealing with the *names* of "System" primitive types and the mapping to C# have been moved to `Hl7.Fhir.Language.TypeSpecifier`. Functionality dealing with mapping instance data has been moved to `Hl7.Model.System.Any`.
