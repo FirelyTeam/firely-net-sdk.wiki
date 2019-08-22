@@ -17,7 +17,7 @@ value in the `Value` property of `ITypedElement`.
 * Removed some default parameters for `Validate()` and `TryValidate()` on class `DotNetAttributeValidation`. Migration: explicitly supply `default` for these parameters.
 * `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
 * `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
-* The functions in namespace Hl7.Fhir.XPath (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained.
+* The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained.
 ## Changes to the FHIR type/metadata system
 These changes should not be visible to most, since these classes are mostly used internally by the FhirPath and Mapping engine.
 * The `Hl7.Fhir.FhirPath.TypeInfo` class has been removed and split up.  Functionality dealing with the *names* of "System" primitive types and the mapping to C# have been moved to `Hl7.Fhir.Language.TypeSpecifier`. Functionality dealing with mapping instance data has been moved to `Hl7.Model.System.Any`.
