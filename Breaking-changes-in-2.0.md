@@ -10,6 +10,7 @@ The FhirPath engine is upgraded to support FhirPath normative. The normative ver
 * Using double quotes for identifiers has been obsoleted and replaced by single backticks. Though the engine will accept both you should replace your FP statements accordingly.
 * The `today()` functions now returns a `date` instead of a `dateTime()`.
 * As a result, `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
+* The new FP engine fixes a bug which allowed you to compare booleans to string constants, this is no longer allowed.
 
 ## Changes to the FHIR type/metadata system
 The refresh of the FhirPath engine and work on mapping functionality has made it clear that parts of the API depend too much on hard-wirted knowledge of the FHIR types. Although this seems natural for a FHIR API, the mapping engine and FhirPath are actually model-agnostic, so we have started to locate these dependencies. This will cause a few breaking changes:
