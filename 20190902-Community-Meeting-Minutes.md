@@ -30,10 +30,9 @@ non-common parts.
 issues for each real activity.
 * Ewout/Marco: Brian would like a 2.0-alpha before work is paused because of my sabbatical
 * Who?: We want to switch the generator backend for FhirPath to Linq.Expression. Find out whether code generation Linq.Expression.LambdaExpression.Compile() work under UWP (or MacOS)?
-Kenneth: Discuss changes to terminology service interface
-Brian - generate an implementation of ISummaryDefProvider
-Brian will do an experimental run on code generation of an "unknown code" in all enums.
-Brian/Kenneth to set up a targeted meeting to discuss these different interfaces for WebApi. Ewout to send contact details of interested parties (Vonk, MS, Kenneth, BrianP, Mottini).
-Marco/Ewout to schedule a meeting to show proposed changes to the internals of the validator [DELAYED until further notice]
-George creating an issue on github to sync the IBackboneElement/FhirType(namedBackboneElement) approaches
-Brian is going to take a shot at #900 before the release of 1.3.
+* Kenneth: Discuss changes to terminology service interface
+* Brian - generate an implementation of ISummaryDefProvider
+* Brian will do an experimental run on code generation of an "unknown code" in all enums.
+* Brian/Kenneth to set up a targeted meeting to discuss these different interfaces for WebApi. Ewout to send contact details of interested parties (Vonk, MS, Kenneth, BrianP, Mottini).
+* Marco/Ewout to schedule a meeting to show proposed changes to the internals of the validator [DELAYED until further notice]
+*George creating an issue on github to sync the IBackboneElement/FhirType(namedBackboneElement) approaches
