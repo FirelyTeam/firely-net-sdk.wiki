@@ -4,4 +4,4 @@
 
 **Community meeting**
 * [Schedule](https://github.com/FirelyTeam/fhir-net-api/wiki/Community-meeting-schedule)
-* Meeting minutes
+* [Meeting minutes](https://github.com/FirelyTeam/fhir-net-api/wiki/Community-meeting-minutes)
