@@ -3,5 +3,5 @@
 * [Clone repository](https://github.com/FirelyTeam/fhir-net-api/wiki/Clone-this-repository-with-submodule-common)
 
 **Community meeting**
-* Schedule
+* [Schedule](https://github.com/FirelyTeam/fhir-net-api/wiki/Community-meeting-schedule)
 * Meeting minutes
