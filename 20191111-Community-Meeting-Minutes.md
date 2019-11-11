@@ -26,8 +26,7 @@
 ## Open issues
 * We discussed the new open issues and added some comments to the issues
 
-## Remaining tasks
-## Remaing tasks:
+## Remaing tasks
 * Brian will check the impact of the Technical correction for R3 and R4
 * Ewout: LambdaExpression.Compile does work on MacOS, see here: https://stackoverflow.com/questions/29245589/why-does-lambdaexpression-compile-work-on-ios-xamarin
 * Brian - generate an implementation of ISummaryDefProvider
