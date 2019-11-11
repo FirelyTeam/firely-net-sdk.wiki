@@ -18,5 +18,5 @@ See here the minutes of the past .NET API Community Meetings
 * [2019-09-30](https://github.com/FirelyTeam/fhir-net-api/wiki/20190930-Community-Meeting-Minutes) 
 * [2019-10-14](https://github.com/FirelyTeam/fhir-net-api/wiki/20191014-Community-Meeting-Minutes) 
 * [2019-10-28](https://github.com/FirelyTeam/fhir-net-api/wiki/20191028-Community-Meeting-Minutes), recording on [YouTube](https://youtu.be/9Qnz6sLsTYY)
-* [2019-11-11](https://github.com/FirelyTeam/fhir-net-api/wiki/20191111-Community-Meeting-Minutes)
+* [2019-11-11](https://github.com/FirelyTeam/fhir-net-api/wiki/20191111-Community-Meeting-Minutes), recording on [YouTube](https://youtu.be/Zab8vzB8FcQ)
 
