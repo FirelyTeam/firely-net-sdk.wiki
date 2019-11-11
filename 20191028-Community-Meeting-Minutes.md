@@ -10,7 +10,7 @@
 * Christiaan
 * Marco
 
-## Tasks from last meeting (20191030
+## Tasks from last meeting (20191030)
 * Marco added a page about using submodules (see https://github.com/FirelyTeam/fhir-net-api/wiki/Clone-this-repository-with-submodule-common)
 * Other tasks were mostly assigned to Brian and Kenneth who were not on the call
 * George will ask Brain to help reviewing
