@@ -7,8 +7,8 @@
 
 
 ## R4:
-- PR 1234 (#1233)
-- PR 1236 (no issue)  
+- PR 1234 (#1233)     2020-03-04 Pulled to develop-1.x/r4
+- PR 1236 (no issue)  2020-03-03 Pulled to develop-1.x/r4
 - PR 1238  (#999)    2020-03-02 Pulled to develop-1.x/r4
 
 ## R5:
