@@ -1,7 +1,7 @@
 # 1.6.0 final
 
 ## STU3:
-- PR 1175 (#1175)    2020-02-05 Pulled to develop-1.x/stu3  
+- PR 1175 (#1174)    2020-02-05 Pulled to develop-1.x/stu3  
 - PR 1222 (#1200)    2020-02-05 Pulled to develop-1.x/stu3  
 - PR 1248 (#1247)
 - PR 1148 (#1065)    2020-02-10 Pulled to develop-1.x/stu3  
