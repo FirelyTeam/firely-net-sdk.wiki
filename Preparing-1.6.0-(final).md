@@ -8,7 +8,7 @@
 
 ## R4:
 _From STU3_
-- PR 1175 (#1175)    2020-02-06 Pulled to develop-1.x/r4  
+- PR 1175 (#1174)    2020-02-06 Pulled to develop-1.x/r4  
 - PR 1222 (#1200)    2020-02-06 Pulled to develop-1.x/r4  
 
 _Only R4_
