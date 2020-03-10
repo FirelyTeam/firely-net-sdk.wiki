@@ -4,6 +4,17 @@
 * `PartialDateTime.FromDateTime(DateTime)` has been removed. Replace with a call to `FromDateTimeOffset()`.
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
 
+## Changes to the POCO classes
+* The `ResourceType` member was removed. You can use `ModelInfo.FhirTypeNameToResourceType(resource.TypeName).Value` instead. This member relied on the `ResourceType` enumeration, which cannot be customized. Using the construct above will allow us to better support custom resources and logical models in the future.
+
+* The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
+
+```
+  public static ElementDefinition.ConstraintComponent Patient_PAT_1 = new ElementDefinition.ConstraintComponent()
+```
+
+and the associated functions such as `AddDefaultConstraints()` and `ValidateInvariants()` have been removed. These validation functions were incomplete and full validation cannot reliably be done based on the information available in the POCO model. Instead, use the `Hl7.Fhir.Validation.Validator` class instead. See the examples at https://github.com/FirelyTeam/Furore.Fhir.ValidationDemo on how to work with these classes.
+
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
 * A new `date` type has been introduced, and the literals have been enhanced to make the distinction clear. In many cases this causes partial date literals (without a time) to be interpreted as `date` not `dateTime`. You may fix this by explicitly suffixing a partial dateTime with a 'T' (so `2015-04T` is a `dateTime`, and `2015-04` is a `date`).
