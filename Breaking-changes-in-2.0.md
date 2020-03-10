@@ -7,6 +7,7 @@
 ## Changes to the POCO classes
 * The `ResourceType` member was removed. You can use `ModelInfo.FhirTypeNameToResourceType(resource.TypeName).Value` instead. This member relied on the `ResourceType` enumeration, which cannot be extended. Using the construct above will allow us to better support custom resources and logical models in the future.
 * We cleaned out numerous spurious interface declarations on subclasses when those were already declared on the base classes.
+* All primitive datatype POCO's were made consistent again: all of them now have `DebugDisplayAttributes` and declare the `Serializable` and `DataContract` attribute.
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
 ```
