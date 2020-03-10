@@ -5,7 +5,7 @@
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
 
 ## Changes to the POCO classes
-* The `ResourceType` member was removed. You can use `ModelInfo.FhirTypeNameToResourceType(resource.TypeName).Value` instead. This member relied on the `ResourceType` enumeration, which cannot be customized. Using the construct above will allow us to better support custom resources and logical models in the future.
+* The `ResourceType` member was removed. You can use `ModelInfo.FhirTypeNameToResourceType(resource.TypeName).Value` instead. This member relied on the `ResourceType` enumeration, which cannot be extended. Using the construct above will allow us to better support custom resources and logical models in the future.
 
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
