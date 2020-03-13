@@ -5,7 +5,7 @@
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
 
 ## Changes to the POCO classes
-* The `ResourceType` member was removed. You can use the new extension method `bool TryDeriveResourceType(this Resource r, out ResourceType rt)` on  instead. This member relied on the `ResourceType` enumeration, which cannot be extended. Using the construct above will allow us to better support custom resources and logical models in the future.
+* The `ResourceType` member was removed. This member relied on the `ResourceType` enumeration, which cannot be customized by the user with new resource types. You can use the new extension method `bool TryDeriveResourceType(this Resource r, out ResourceType rt)` instead.
 * We cleaned out numerous spurious interface declarations on subclasses when those were already declared on the base classes. This should not be breaking changes, but might be visible in some very specialized reflection scenarios.
 * All primitive datatype POCO's were made consistent again: all of them now have `DebugDisplayAttributes` and declare the `Serializable` and `DataContract` attribute.
 * The `Meta.profile` property (used in any Resource) has changed type from `canonical` to `uri` (in R4). This is done to be able to reuse the Meta type across the different versions of FHIR. This change is only visible in the POCO class and has no influence on the serialization or the type metadata, which will reflect the correct type for each FHIR version.
