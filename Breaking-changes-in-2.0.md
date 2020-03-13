@@ -8,6 +8,7 @@
 * The `ResourceType` member was removed. You can use `ModelInfo.FhirTypeNameToResourceType(resource.TypeName).Value` instead. This member relied on the `ResourceType` enumeration, which cannot be extended. Using the construct above will allow us to better support custom resources and logical models in the future.
 * We cleaned out numerous spurious interface declarations on subclasses when those were already declared on the base classes. This should not be breaking changes, but might be visible in some very specialized reflection scenarios.
 * All primitive datatype POCO's were made consistent again: all of them now have `DebugDisplayAttributes` and declare the `Serializable` and `DataContract` attribute.
+* The `Meta.profile` property (used in any Resource) has changed type from `canonical` to `uri` (in R4). This is done to be able to reuse the Meta type across the different versions of FHIR. This change is only visible in the POCO class and has no influence on the serialization or the type metadata, which will reflect the correct type for each FHIR version.
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
 ```
