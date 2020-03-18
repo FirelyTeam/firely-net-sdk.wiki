@@ -1,8 +1,9 @@
 (we'll include them as we go, also supply migration instructions please)
 
-## Obsolete members removed
+## Obsolete members and classes removed
 * `PartialDateTime.FromDateTime(DateTime)` has been removed. Replace with a call to `FromDateTimeOffset()`.
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
+* The class `CanonicalUrlConflictException` has been removed.
 
 ## Changes to the POCO classes
 * The `ResourceType` member was removed. This member relied on the `ResourceType` enumeration, which cannot be customized by the user with new resource types. You can use the new extension method `bool TryDeriveResourceType(this Resource r, out ResourceType rt)` instead.
