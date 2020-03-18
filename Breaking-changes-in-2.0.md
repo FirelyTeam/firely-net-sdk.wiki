@@ -11,7 +11,7 @@
 * The `Meta.profile` property (used in any Resource) has changed type from `canonical` to `uri` (in R4). This is done to be able to reuse the Meta type across the different versions of FHIR. This change is only visible in the POCO class and has no influence on the serialization or the type metadata, which will reflect the correct type for each FHIR version.
 * `VerificationResult.status` has been renamed to `VerificationResult.VerificationResultStatus`. `status` is the official name assigned by the committee, but it's not very unique (which is painful, since this is the name of a C# `enum`) and also not CLS-compliant (since it uses a lower-case letter).
 * In Elements with a choice of types which included SimpleQuantity or MoneyQuantity, the `AllowedTypes` attribute will contain `Quantity`.
-* If the type of an element is open (e.g. Extension.value[x]), PropertyMapping.FhirType will now only contain the type `Element` (instead of all allowed types for an open element) and the new PropertyMapping.IsOpen will be set to `true`.
+* If the type of an element is open (e.g. `Extension.value[x]`), `PropertyMapping.FhirType` will now only contain the type `Element` (instead of all allowed types for an open element) and the new `PropertyMapping.IsOpen` will be set to `true`.
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
 ```
