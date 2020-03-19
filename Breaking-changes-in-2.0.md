@@ -27,6 +27,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * Many metadata attribute may now be specified more than once. This makes sense if you also specify the new `Since` parameter, which is a string containing the semver version of the FHIR version for which you want to get the metadata.
 * `ClassMapping.IsFhirResource` has been removed, you can now just check whether a type is a subclass of Resource.
 * `ClassMapping.Profile` is no longer supported.
+* The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
