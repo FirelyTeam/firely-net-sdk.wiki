@@ -26,6 +26,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * You no longer need to specify `IsResource` on the `FhirTypeAttribute`: all classes deriving from `Resource` are considered to be a resource.
 * Many metadata attribute may now be specified more than once. This makes sense if you also specify the new `Since` parameter, which is a string containing the semver version of the FHIR version for which you want to get the metadata.
 * `ClassMapping.IsFhirResource` has been removed, you can now just check whether a type is a subclass of Resource.
+* `ClassMapping.IsAbstract` has been removed, use `NativeType.IsAbstract` instead.
 * `ClassMapping.Profile` is no longer supported.
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
 
