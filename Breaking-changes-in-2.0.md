@@ -21,6 +21,7 @@
 and the associated functions such as `AddDefaultConstraints()` and `ValidateInvariants()` have been removed. These validation functions were incomplete and full validation cannot reliably be done based on the information available in the POCO model. Instead, use the `Hl7.Fhir.Validation.Validator` class instead. See the examples at https://github.com/FirelyTeam/Furore.Fhir.ValidationDemo on how to work with these classes.
 
 ## Changes to the POCO metadata attributes
+* Only the properties marked with `FhirElementAttribute` will be inspected for FHIR metadata, it is no longer necessary to put a `NotMappedAttribute` on all non-fhir properties in a class.
 * In Elements with a choice of types which included SimpleQuantity or MoneyQuantity, the `AllowedTypes` attribute will contain `Quantity`.
 * If the type of an element is open (e.g. `Extension.value[x]`), `PropertyMapping.FhirType` will now only contain the type `Element` (instead of all allowed types for an open element) and the new `PropertyMapping.IsOpen` will be set to `true`.
 * You no longer need to specify `IsResource` on the `FhirTypeAttribute`: all classes deriving from `Resource` are considered to be a resource.
