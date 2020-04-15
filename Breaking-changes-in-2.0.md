@@ -9,6 +9,18 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * The class `CanonicalUrlConflictException` has been removed.
 * The class `XmlSerializationHint` has been removed.
 
+## Async changes to the resolvers
+We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
+* DirectorySource, ZipSource (though these are not yet completely fully async internally)
+* SnapshotSource
+* MultiResolver, CachedResolver
+
+Based on this new functionality, we have changed the implementation of the `SnapshotGenerator` and `ValueSetExpander` to be asynchronous. For backwards compatibility, all of these components still support the existing sync functionality, although it is marked as `[Obsolete]`
+
+The async functionality is based on an async version of the `IResourceResolver` interface, called `IAsyncResourceResolver`. Existing resolvers may chose to implement one or both of these. There is no expectation that a an async resolver will also implement sync behaviour, although the resolvers provided by the API will support both.
+
+All components in the API that depend on resolvers will eventually accept both interfaces as a dependency. We introduced the (empty) base interface `ISyncOrAsyncResolver` for dependencies `in`, so on constructors and settable properties on setting objects (e.g. `ValueSetExpanderSettings`). In contrast, when these dependencies are exposed as properties (`out`), we include both an sync and async version of the property, where the sync version will return `null` if an (exclusively) async resolver was provided as an `in` dependency. This design ensures existing code will continue to compile.
+
 ## Changes to the POCO classes
 * `SimpleQuantity` and `MoneyQuantity` (R4+) have been removed from the POCO model. These types were actually just profiles on types and were a constant source of confusion and bugs. E.g. since these types are profiles, they are not represented in the suffix of the name of an element with a choice type (e.g. `Observation.value[x]`), hence when round-tripping data, an in-memory `SimpleQuantity` instance would be serialized to `Observation.valueQuantity` and then parsed as a `Quantity`, not a `SimpleQuantity`. 
 * The `ResourceType` member has been removed. This member relied on the `ResourceType` enumeration, which cannot be customized by the user with new resource types. You can use the new extension method `bool TryDeriveResourceType(this Resource r, out ResourceType rt)` instead.
