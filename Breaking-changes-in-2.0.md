@@ -9,7 +9,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * The class `CanonicalUrlConflictException` has been removed.
 * The class `XmlSerializationHint` has been removed.
 
-## Async changes to the resolvers
+## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
 * DirectorySource, ZipSource (though these are not yet completely fully async internally)
 * SnapshotSource
