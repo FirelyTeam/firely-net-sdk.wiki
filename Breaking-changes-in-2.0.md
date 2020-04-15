@@ -12,7 +12,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
 * DirectorySource, ZipSource (though these are not yet completely fully async internally)
-* SnapshotSource
+* SnapshotSource (which also meant removing its `Source` property)
 * MultiResolver, CachedResolver
 
 Based on this new functionality, we have changed the implementation of the `SnapshotGenerator` and `ValueSetExpander` to be asynchronous. For backwards compatibility, all of these components still support the existing sync functionality, although it is marked as `[Obsolete]`
