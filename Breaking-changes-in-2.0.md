@@ -57,7 +57,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * `ClassMapping.IsAbstract` has been removed, use `NativeType.IsAbstract` instead.
 * `ClassMapping.Profile` is no longer supported.
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
-* `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` and `PropertyMapping.IsBackboneElement` have been removed -- these aspects are now expressed structurally in the new type hierarchy (see changes to the POCO's above)
+* `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` and `PropertyMapping.IsBackboneElement` have been removed -- these aspects are now expressed structurally in the new type hierarchy (see changes to the POCO classes above)
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
