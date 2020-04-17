@@ -28,7 +28,6 @@ All components in the API that depend on resolvers will eventually accept both i
 * All primitive datatype POCO's were made consistent again: all of them now have `DebugDisplayAttributes` and declare the `Serializable` and `DataContract` attribute.
 * The `Meta.profile` property (used in any Resource) has changed type from `canonical` to `uri` (in R4). This is done to be able to reuse the Meta type across the different versions of FHIR. This change is only visible in the POCO class and has no influence on the serialization or the type metadata, which will reflect the correct type for each FHIR version.
 * `VerificationResult.status` has been renamed to `VerificationResult.VerificationResultStatus`. `status` is the official name assigned by the committee, but it's not very unique (which is painful, since this is the name of a C# `enum`) and also not CLS-compliant (since it uses a lower-case letter).
-* The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 * To align the POCOs across all version with the normative R5 type model, the classes `DataType`, `PrimitiveType` and `BackboneType` have been introduced:
    * All datatypes (and primitives) are now subclasses of `DataType` rather than `Element`.
    * Choice elements (e.g. `Extension.value[x]`) are now of type `DataType` rather than `Element` (a non-breaking change, since `DataType` is a direct subclass of `Element`.
@@ -37,6 +36,9 @@ All components in the API that depend on resolvers will eventually accept both i
    * The extension method `AddExtension(this IExtendable extendable, string uri, DataType value, bool isModifier=false)` now takes a `DataType` instead of an `Element`.
    * The extension method `SetExtension(this IExtendable extendable, string uri, DataType value, bool isModifier=false)`
 now takes a `DataType` instead of an `Element`.
+   * Type `Primitive` has been renamed to `PrimitiveType`.
+* The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
+
 ```
   public static ElementDefinition.ConstraintComponent Patient_PAT_1 = new ElementDefinition.ConstraintComponent()
 ```
