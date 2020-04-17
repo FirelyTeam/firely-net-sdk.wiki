@@ -35,6 +35,8 @@ All components in the API that depend on resolvers will eventually accept both i
    * The extension method `Value(this ElementDefinition ed, DataType fix=null, DataType pattern=null)` has been updated to take `DataType` as parameters instead of `Element`.
    * The constructor `Extension(string url, DataType value)` now takes a `DataType` instead of an `Element`
    * The extension method `AddExtension(this IExtendable extendable, string uri, DataType value, bool isModifier=false)` now takes a `DataType` instead of an `Element`.
+   * The extension method `SetExtension(this IExtendable extendable, string uri, DataType value, bool isModifier=false)`
+now takes a `DataType` instead of an `Element`.
 ```
   public static ElementDefinition.ConstraintComponent Patient_PAT_1 = new ElementDefinition.ConstraintComponent()
 ```
