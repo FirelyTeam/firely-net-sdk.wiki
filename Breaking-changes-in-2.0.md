@@ -57,7 +57,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * `ClassMapping.IsAbstract` has been removed, use `NativeType.IsAbstract` instead.
 * `ClassMapping.Profile` is no longer supported.
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
-* `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` and `PropertyMapping.IsBackboneElement` have been removed -- these aspects are now expressed structurally in the new type hierarchy (see changes to the POCO classes above). We introduced a new extension method `bool RepresentsComplexElementType(this Type me)` as a replacement for these removed properties.
+* `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` have been removed and replaced by a single `IsNestedType` boolean. The corresponding parameter to the `[FhirType]` attribute has also been renamed. This attribute  is only `true` for types that represent complex nested (backbone)elements in a FHIR resource or datatype. Use the new R5 type hierarchy (specifically `DataType` and `BackboneType`) to identify extensible datatypes.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
