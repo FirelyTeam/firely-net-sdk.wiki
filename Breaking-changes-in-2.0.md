@@ -53,11 +53,12 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * If the type of an element is open (e.g. `Extension.value[x]`), `PropertyMapping.FhirType` will now only contain the type `Element` (instead of all allowed types for an open element) and the new `PropertyMapping.IsOpen` will be set to `true`.
 * You no longer need to specify `IsResource` on the `FhirTypeAttribute`: all classes deriving from `Resource` are considered to be a resource.
 * Many metadata attribute may now be specified more than once. This makes sense if you also specify the new `Since` parameter, which is a string containing the semver version of the FHIR version for which you want to get the metadata.
-* `ClassMapping.IsFhirResource` has been removed, you can now just check whether a type is a subclass of Resource.
 * `ClassMapping.IsAbstract` has been removed, use `NativeType.IsAbstract` instead.
 * `ClassMapping.Profile` is no longer supported.
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
 * `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` have been removed and replaced by a single `IsNestedType` boolean. The corresponding parameter to the `[FhirType]` attribute has also been renamed. This attribute  is only `true` for types that represent complex nested (backbone)elements in a FHIR resource or datatype. Use the new R5 type hierarchy (specifically `DataType` and `BackboneType`) to identify extensible datatypes.
+* `ClassMapping.FindMappedElementByName()` did not only lookup elements by their actual name but also by the name of the XML element (which may be suffixed for choice types). This secondary function lead to confusion and frankly was a design mistake in the first place. It has been removed.
+* `ClassMapping.PrimitiveValueProperty` and `ClassMapping.HasPrimitiveValueMember` were removed.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
