@@ -60,6 +60,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * `ClassMapping.FindMappedElementByName()` did not only lookup elements by their actual name but also by the name of the XML element (which may be suffixed for choice types). This secondary function lead to confusion and frankly was a design mistake in the first place. It has been removed, just like the supporting methods `PropertyMapping.MatchesSuffixedName()` and `PropertyMapping.GetChoiceSuffixFromName()`.
 * `ClassMapping.PrimitiveValueProperty` and `ClassMapping.HasPrimitiveValueMember` were removed.
 * `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, out IList<Type> referredTypes, int version)` has been removed, use the simpler `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, int version)` instead.
+* The `[AllowedTypes]` attribute has been renamed to `[DeclaredTypes]` (and moved to namespace `Introspection`) to reflect the change in rol. Not only does this attribute validate the possible choices of types, but is now used more generally to encode the exact types are specified for this element in the FHIR metadata, rather than deriving it from the actual declared type in the .NET POCO class.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
