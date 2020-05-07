@@ -8,6 +8,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
 * The class `CanonicalUrlConflictException` has been removed.
 * The class `XmlSerializationHint` has been removed.
+* The class `FhirSerializer` and `FhirParser` have been removed. They have been obsolete for quite some time and replaced by `FhirXmlParser` and `FhirJsonParser`.
 
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
