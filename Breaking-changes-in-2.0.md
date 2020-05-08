@@ -40,6 +40,7 @@ All components in the API that depend on resolvers will eventually accept both i
 now takes a `DataType` instead of an `Element`.
    * Type `Primitive` has been renamed to `PrimitiveType`.
    * Since datatypes with modifier extensions and complex components can now be distinguished based on their inheritance hierarchy, it is no longer necessary to keep the `IBackboneElement` or the `NamedBackboneElement` parameter to the `[FhirType]` attribute around and they have been removed. The corresponding properties on `ClassMapping` and `PropertyMapping` have also been removed.
+* The abstract class `PrimitiveType<T>` had no members beyond those inherited from `PrimitiveType` and thus had no real use. It has been removed.
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
 ```
