@@ -50,6 +50,7 @@ now takes a `DataType` instead of an `Element`.
 and the associated functions such as `AddDefaultConstraints()` and `ValidateInvariants()` have been removed. These validation functions were incomplete and full validation cannot reliably be done based on the information available in the POCO model. Instead, use the `Hl7.Fhir.Validation.Validator` class instead. See the examples at https://github.com/FirelyTeam/Furore.Fhir.ValidationDemo on how to work with these classes.
 
 ## Changes to the POCO metadata attributes
+* The type name for nested types (like the Patient.contact backbone component) has been made unique: the name of the resource is now used as a prefix, separated by '#'. The name is generated from the `http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name` extension is available, otherwise the lasts part of the element's path is used. Note: the generated property `TypeName` has been changed accordingly.
 * The `ModelInspector` class has been rewritten: the constructor now requires a fhirVersion to use when inspecting the generated classes. Also, the interface has been simplified. Existing functions for getting mappings specifically for resource names have been removed and integrated in two generic functions for retrieving mappings (by name and by type).
 * Only the properties marked with `FhirElementAttribute` will be inspected for FHIR metadata, it is no longer necessary to put a `NotMappedAttribute` on all non-fhir properties in a class.
 * In Elements with a choice of types which included SimpleQuantity or MoneyQuantity, the `AllowedTypes` attribute will contain `Quantity`.
@@ -64,6 +65,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * `ClassMapping.PrimitiveValueProperty` and `ClassMapping.HasPrimitiveValueMember` were removed.
 * `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, out IList<Type> referredTypes, int version)` has been removed, use the simpler `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, int version)` instead.
 * `PropertyMapping.Choice` has been removed. There is now a single `bool IsDatatypeChoice` which can be used instead.
+
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities:
