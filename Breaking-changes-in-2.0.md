@@ -84,6 +84,12 @@ value in the `Value` property of `ITypedElement`.
 * The `Hl7.Fhir.Support.Model.Primitives.Primitives` class has been removed and its methods moved to `Hl7.Fhir.Language.TypeSpecifier`. Since `Primitives` was the only class that was present in the `Hl7.Fhir.Support.Model` namespace, this namespace is now gone, and you will have to update your `using` statements accordingly.
 * The `Hl7.Fhir.Model.Primitives` namespace now includes abstract structs for the System types `String`, `Boolean` and `Decimal`. Importing both the standard `System` namespace from .NET and this namespace, will cause references to the `System` type to become ambiguous. Either explicitly qualify the references, or change the references to the built-in type keywords `string`, `bool` and `decimal`.
 
+## Changes to the FHIR Client
+The previous FHIR client was still using Microsoft's `HttpWebRequest` and `HttpWebResponse` as a mechanism. It now has had been upgraded and uses Microsoft's newer `HttpClient`. **Note**: The older client based on HttpWebRequest is still available, but is now called `LegacyFhirClient` and marked as obsolete. However, it is strongly recommended to use the new `FhirClient` implementation.
+* The use of `HttpClient` instead of `HttpWebRequest/Response` might slightly change the client behaviour slightly.
+* Added new optional parameter `FhirClientSettings`. This replaces the public members `PreferredFormat`, `VerifyFhirVersion`, `ReturnFullResource`, `TimeOut`,and `UseFormatParame`, which are now marked as obsolete.
+* Removed public members `OnBeforeRequest` and `OnAfterResponse`, this are replaced by the optional parameter 'messageHandler`. This option allows for more flexibility by letting the user add a custom "HttpMessageHandler" to the FHIR Client. We have added a new `HttpClientEventHandler` class which implements HttpMessageHandler, and has public members `OnBeforeRequest` and `OnAfterResponse` to make thing a bit easier implementing old behaviour.
+
 ## Other breaking changes
 * `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
 * To stay aligned with the `Quantity` type defined in CQL, The `Hl7.Fhir.Mode.Primitives.Quantity` class no longer allows you to have a system other than UCUM.
