@@ -89,6 +89,7 @@ The previous FHIR client was still using Microsoft's `HttpWebRequest` and `HttpW
 * The use of `HttpClient` instead of `HttpWebRequest/Response` might slightly change the client behaviour slightly.
 * Added new optional parameter `FhirClientSettings`. This replaces the public members `PreferredFormat`, `VerifyFhirVersion`, `ReturnFullResource`, `TimeOut`,and `UseFormatParame`, which are now marked as obsolete.
 * Removed public members `OnBeforeRequest` and `OnAfterResponse`, this are replaced by the optional parameter 'messageHandler`. This option allows for more flexibility by letting the user add a custom "HttpMessageHandler" to the FHIR Client. We have added a new `HttpClientEventHandler` class which implements HttpMessageHandler, and has public members `OnBeforeRequest` and `OnAfterResponse` to make thing a bit easier implementing old behaviour.
+* Removed public members `LastResponse`and `LastRequest`. These members were obsolete in the previous version of the client since the values were already disposed by the time they arrived at the client. So no point having them around.
 
 ## Other breaking changes
 * `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
