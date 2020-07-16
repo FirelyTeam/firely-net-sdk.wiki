@@ -32,4 +32,4 @@ First, there should be a release for the repository `fhir-net-common`:
 
 Repeat the above process for r4 and r5.
 
-Create release notes on docs.simplifier.net and the release page of Github (https://github.com/FirelyTeam/fhir-net-api/releases)
+Create release notes on the release page of Github (https://github.com/FirelyTeam/fhir-net-api/releases)
