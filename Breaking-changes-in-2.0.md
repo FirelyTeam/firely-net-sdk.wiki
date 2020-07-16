@@ -102,3 +102,4 @@ The previous FHIR client was still using Microsoft's `HttpWebRequest` and `HttpW
 * The extension method `IsValidTypeProfile(this IResourceResolver resolver, string type, StructureDefinition profile)` has been removed. This method was mistakenly marked as public in a previous version.
 * Properties `Settings` and `Retrieve` have been removed the `Cache<T>` class: this suggested these properties could be modified, while in fact internally changes to these properties would not have any effect.
 * `BaseFhirSerializer` has been removed, it provided no public methods anymore - they all have been moved to extension methods.
+* We had inadvertently introduced a `Hl7.Fhir.Support.Utility` namespace, which should have been `Hl7.Fhir.Utility`. The classes in this namespace (which were luckily just a few minor ones amongst which AnnotationList) have been moved.
