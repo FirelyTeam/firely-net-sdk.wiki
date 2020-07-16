@@ -70,7 +70,7 @@ The FhirPath engine is upgraded to support FhirPath normative. The normative ver
 * A new `date` type has been introduced, and the literals have been enhanced to make the distinction clear. In many cases this causes partial date literals (without a time) to be interpreted as `date` not `dateTime`. You may fix this by explicitly suffixing a partial dateTime with a 'T' (so `2015-04T` is a `dateTime`, and `2015-04` is a `date`).
 * Using double quotes for identifiers has been obsoleted and replaced by single backticks. Though the engine will accept both you should replace your FP statements accordingly.
 * The `today()` functions now returns a `date` instead of a `dateTime()`.
-* As a result, `ITypedElement` will now use `Hl7.Fhir.Model.Primitives.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.Model.Primitives.PartialDateTime`.
+* As a result, `ITypedElement` will now use `Hl7.Fhir.ElementModel.Types.PartialDate` for FHIR primitive 'date' instead of `Hl7.Fhir.ElementModel.Types.PartialDateTime`.
 * Equality, equivalence and ordering for (partial) datetimes has been tweaked to better deal with difference in precision (see http://hl7.org/fhirpath/#datetime-equality)
 * The `ofType()` function no longer takes a string, but expects a type-name literal, e.g. `ofType('Quantity')` becomes `ofType(Quantity)`. Since namespaces for types were introduced, this would more explicitly now be written as `ofType(FHIR.Quantity)`.
 * The new FP engine fixes a bug which allowed you to compare booleans to string constants, this is no longer allowed.
@@ -94,8 +94,8 @@ The previous FHIR client was still using Microsoft's `HttpWebRequest` and `HttpW
 * Removed public members `LastResponse`and `LastRequest`. These members were obsolete in the previous version of the client since the values were already disposed by the time they arrived at the client. So no point having them around.
 
 ## Other breaking changes
-* `PartialDateTime` no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
-* To stay aligned with the `Quantity` type defined in CQL, The `Hl7.Fhir.Mode.Primitives.Quantity` class no longer allows you to have a system other than UCUM.
+* `PartialDateTime` (now: `DateTime` in the Hl7.Fhir.ElementModel.Types namespace) no longer has a `ToUniversalTime()` method, since there is no reasonable default behaviour for this function when the partial does not have a timezone offset specified. Instead, use `ToDateTimeOffset()`, which will enable the caller to pass in a default offset to use for the conversion. Then call ToUniversalTime().
+* To stay aligned with the `Quantity` type defined in CQL, The `Hl7.Fhir.ElementModel.Types.Quantity` class no longer allows you to have a system other than UCUM.
 * For `FindStructureDefinition(this IResourceResolver resolver, string uri)` and `FindExtensionDefinition(this IResourceResolver resolver, string uri)` the final `requireSnapshot` parameter has been removed. It promoted behaviour where an application would conclude a structuredefinition was not resolvable, even if it was just missing snapshot. The developer should explicitly check for the presence of a snapshot and report back to the user if a snapshot is missing while required for further processing.
 * The extension method `IsValidTypeProfile(this IResourceResolver resolver, string type, StructureDefinition profile)` has been removed. This method was mistakenly marked as public in a previous version.
 * Properties `Settings` and `Retrieve` have been removed the `Cache<T>` class: this suggested these properties could be modified, while in fact internally changes to these properties would not have any effect.
