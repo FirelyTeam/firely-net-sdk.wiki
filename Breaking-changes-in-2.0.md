@@ -8,6 +8,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * The class `XmlSerializationHint` has been removed.
 * The class `FhirSerializer` and `FhirParser` have been removed. They have been obsolete for quite some time and replaced by `FhirXmlParser` and `FhirJsonParser`.
 * The interface `IElementNavigator` (and all its implementations and referring methods) have been removed. All of these have been obsoleted for quite a while.
+* `Base.UserData` (this property appears in all FHIR POCO's) has been removed. It has been replaced by the IAnnotated/IAnnotatable/Annotations() approach from .NET since 2016.
 
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
