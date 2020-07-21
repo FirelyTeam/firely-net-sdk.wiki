@@ -74,6 +74,7 @@ The FhirPath engine is upgraded to support FhirPath normative. The normative ver
 * Equality, equivalence and ordering for (partial) datetimes has been tweaked to better deal with difference in precision (see http://hl7.org/fhirpath/#datetime-equality)
 * The `ofType()` function no longer takes a string, but expects a type-name literal, e.g. `ofType('Quantity')` becomes `ofType(Quantity)`. Since namespaces for types were introduced, this would more explicitly now be written as `ofType(FHIR.Quantity)`.
 * The new FP engine fixes a bug which allowed you to compare booleans to string constants, this is no longer allowed.
+* The properties `Container` and `RootContainer` on the `EvaluationContext` have been renamed to `Resource` and `RootResource` respectively, to align with the symbols (`%resource` and `%rootResource`) used within FhirPath.
 
 This list is by no means exhaustive - though most changes are subtle enough that the new normative engine will still be able to execute the pre-normative FhirPath statements from older FHIR specifications.
 
