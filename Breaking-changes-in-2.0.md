@@ -12,8 +12,12 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * `ContentType.IsValidBundleContentType` was used to recognize the old DSTU1 "atom" bundle type. It was time for it to go.
 * All "DSTU1/2 backwards compatibility members". We retained some of the DSTU1/DSTU2 members in StructureDefinition/ElementDefinition just so you would get an Obsolete message on how to upgrade. These have now been removed.
 * We removed the FhirPath extension methods on `Base` (`Select()`, `Scalar()`, `Predicate()`, `IsBoolean()`) that did not take an EvaluationContext parameter. These have been replaced since 2016/2017.
-* `Bundle.EntryComponent.Base` and `Bundle.Base` have been removed. These have disappeared since DSTU2.
-
+* `Bundle.EntryComponent.Base` and `Bundle.Base` have been removed. These have disappeared from the FHIR datamodel since DSTU2.
+* The `Bundle.FindEntry()` extension method using `type` and `id` parameters have been replaced by a function taking a `fullUrl` for quite a while, and has been removed.
+* `ElementDefinition.Name` has been renamed to `ElementDefinition.SliceName` since DSTU2, and has been removed.
+* `ModelInfo.GetFhirTypeForType()`, `GetTypeForResourceName()` and `GetResourceNameForType() have been obsoleted in 2016 and are now gone.
+* The OperationOutcome.ForException() and ForMessage() overloads that did not take an `IssueType` parameter have been removed.
+* `ValueSet.Define` was renamed to `CodeSystem` in DSTU2 and then moved to its own proper resource in STU3. This property has now been removed.
 
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
