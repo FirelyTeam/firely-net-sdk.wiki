@@ -89,6 +89,7 @@ The FhirPath engine is upgraded to support FhirPath normative. The normative ver
 * The `ofType()` function no longer takes a string, but expects a type-name literal, e.g. `ofType('Quantity')` becomes `ofType(Quantity)`. Since namespaces for types were introduced, this would more explicitly now be written as `ofType(FHIR.Quantity)`.
 * The new FP engine fixes a bug which allowed you to compare booleans to string constants, this is no longer allowed.
 * The properties `Container` and `RootContainer` on the `EvaluationContext` have been renamed to `Resource` and `RootResource` respectively, to align with the symbols (`%resource` and `%rootResource`) used within FhirPath.
+* The extension functions on ITypedElement for conversion (like ToDecimal, ToStringRepresentation) have been moved to the ICqlConvertible interface and are now explicitly implemented by the new system types deriving from `Any`.  If you'd like to call them, use `Any.Convert(ite.Value)` to convert the value of an `ITypedElement` primitive to an Any, cast the `Any` to `ICqlConvertible`, then call the conversion functions via that interface.
 
 This list is by no means exhaustive - though most changes are subtle enough that the new normative engine will still be able to execute the pre-normative FhirPath statements from older FHIR specifications.
 
