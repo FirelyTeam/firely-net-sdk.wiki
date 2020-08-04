@@ -2,7 +2,6 @@
 Starting from version 2.0 of the API we will gradually be moving classes from the assemblies that are specific to a FHIR version to a common, not FHIR version related assembly.  Although we try to retain the existing public interfaces, it does mean these classes are moved between assemblies (not namespaces!). This will be irrelevant to most, but if you have created aliases referring to specific assemblies (as you might do if you need to support multiple versions of FHIR by loading the different FHIR-specific assemblies in your application concurrently), you will of course be hit by these changes.  
 
 ## Obsolete members and classes removed
-* ITypedNavigator and all related functionality has been removed. It was obsoleted two years ago when ITypedElement was introduced.
 * `PartialDateTime.FromDateTime(DateTime)` has been removed. Replace with a call to `FromDateTimeOffset()`.
 * The functions in namespace `Hl7.Fhir.XPath` (Hl7.Fhir.Specificaion assembly) have been dropped. They have been in disuse since DSTU1 and have not been maintained since.
 * The class `CanonicalUrlConflictException` has been removed.
