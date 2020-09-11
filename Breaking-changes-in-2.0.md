@@ -66,7 +66,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * The type name for nested types (like the Patient.contact backbone component) has been made unique: the name of the resource is now used as a prefix, separated by '#'. The name is generated from the `http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name` extension is available, otherwise the lasts part of the element's path is used. Note: the generated property `TypeName` has been changed accordingly.
 * The `ModelInspector` class has been rewritten: the constructor now requires a fhirVersion to use when inspecting the generated classes. Also, the interface has been simplified. Existing functions for getting mappings specifically for resource names have been removed and integrated in two generic functions for retrieving mappings (by name and by type).
 * Only the properties marked with `FhirElementAttribute` will be inspected for FHIR metadata, it is no longer necessary to put a `NotMappedAttribute` on all non-fhir properties in a class.
-* In Elements with a choice of types which included SimpleQuantity or MoneyQuantity, the `AllowedTypes` attribute will contain `Quantity`.
+* In Elements with a choice of types which included the now-removed SimpleQuantity or MoneyQuantity, the `AllowedTypes` attribute will contain `Quantity`.
 * If the type of an element is open (e.g. `Extension.value[x]`), `PropertyMapping.FhirType` will now only contain the type `Element` (instead of all allowed types for an open element) and the new `PropertyMapping.IsOpen` will be set to `true`.
 * Many metadata attribute may now be specified more than once. This makes sense if you also specify the new `Since` parameter, which is a string containing the semver version of the FHIR version for which you want to get the metadata.
 * `ClassMapping.IsAbstract` has been removed, use `NativeType.IsAbstract` instead.
@@ -74,7 +74,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
 * `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` have been removed and replaced by a single `IsNestedType` boolean. The corresponding parameter to the `[FhirType]` attribute has also been renamed. This attribute  is only `true` for types that represent complex nested (backbone)elements in a FHIR resource or datatype. Use the new R5 type hierarchy (specifically `DataType` and `BackboneType`) to identify extensible datatypes.
 * `ClassMapping.FindMappedElementByName()` did not only lookup elements by their actual name but also by the name of the XML element (which may be suffixed for choice types). This secondary function lead to confusion and frankly was a design mistake in the first place. It has been removed, just like the supporting methods `PropertyMapping.MatchesSuffixedName()` and `PropertyMapping.GetChoiceSuffixFromName()`.
-* `ClassMapping.PrimitiveValueProperty` and `ClassMapping.HasPrimitiveValueMember` were removed.
+* The argument `TypeRedirect` on the `[FhirElement]` attribute has been promoted to a separate `[TypeRedirect]` attribute. This makes it easier to generate properties in common datatypes for which the FHIR-type of an element has changed from version to version.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities, which include:
