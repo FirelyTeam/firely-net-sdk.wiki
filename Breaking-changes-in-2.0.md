@@ -75,9 +75,6 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` have been removed and replaced by a single `IsNestedType` boolean. The corresponding parameter to the `[FhirType]` attribute has also been renamed. This attribute  is only `true` for types that represent complex nested (backbone)elements in a FHIR resource or datatype. Use the new R5 type hierarchy (specifically `DataType` and `BackboneType`) to identify extensible datatypes.
 * `ClassMapping.FindMappedElementByName()` did not only lookup elements by their actual name but also by the name of the XML element (which may be suffixed for choice types). This secondary function lead to confusion and frankly was a design mistake in the first place. It has been removed, just like the supporting methods `PropertyMapping.MatchesSuffixedName()` and `PropertyMapping.GetChoiceSuffixFromName()`.
 * `ClassMapping.PrimitiveValueProperty` and `ClassMapping.HasPrimitiveValueMember` were removed.
-* `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, out IList<Type> referredTypes, int version)` has been removed, use the simpler `PropertyMapping.TryCreate(PropertyInfo prop, out PropertyMapping result, int version)` instead.
-* `PropertyMapping.Choice` has been removed. There is now a single `bool IsDatatypeChoice` which can be used instead.
-
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities, which include:
