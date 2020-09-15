@@ -21,6 +21,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * `ResourceIdentity.Endpoint` was renamed to `ResourceBase` in 2015. This property has now been removed.
 * `ResourceIdentity.Collection` was using the historical term "collection" for what is now a resource. That was a thing in 2014.
 * The static `FhirParser` and `FhirSerializer` classes have been deprecated since 2017, nowadays we create an instance of `Fhir[Xml/Json]Parser` and `Fhir[Xml/Json]Serializer` and use the method on these instances instead.
+* `IsInstanceTypeFor()` will no longer accept variants of `string`, `id` and `Quantity` as instances type for these types.
 
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
@@ -53,7 +54,7 @@ now takes a `DataType` instead of an `Element`.
    * Type `Primitive` has been renamed to `PrimitiveType`.
    * Since datatypes with modifier extensions and complex components can now be distinguished based on their inheritance hierarchy, it is no longer necessary to keep the `IBackboneElement` or the `NamedBackboneElement` parameter to the `[FhirType]` attribute around and they have been removed. The corresponding properties on `ClassMapping` and `PropertyMapping` have also been removed.
 * The abstract class `PrimitiveType<T>` had no members beyond those inherited from `PrimitiveType` and thus had no real use. It has been removed.
-* Those primitives that used a .NET `string` or `int` implemented an interface `IStringValue` resp. `INullableIntegerValue` instead of `IValue<string>` and `INullableValue<int> - which would have been more consistent with the other primitives. This has been corrected by removing `IStringValue` and `INullableIntegerValue`. One can simply match on `IValue<T>` or `INullableValue<T>` instead.
+* Those primitives that used a .NET `string` or `int` implemented an interface `IStringValue` resp. `INullableIntegerValue` instead of `IValue<string>` and `INullableValue<int>` - which would have been more consistent with the other primitives. This has been corrected by removing `IStringValue` and `INullableIntegerValue`. One can simply match on `IValue<T>` or `INullableValue<T>` instead.
 * The POCO classes representing resources no longer contain functionality for working with constraints. This means static members representing the ConstraintComponents like:
 
 ```
