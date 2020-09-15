@@ -21,7 +21,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * `ResourceIdentity.Endpoint` was renamed to `ResourceBase` in 2015. This property has now been removed.
 * `ResourceIdentity.Collection` was using the historical term "collection" for what is now a resource. That was a thing in 2014.
 * The static `FhirParser` and `FhirSerializer` classes have been deprecated since 2017, nowadays we create an instance of `Fhir[Xml/Json]Parser` and `Fhir[Xml/Json]Serializer` and use the method on these instances instead.
-* `IsInstanceTypeFor()` will no longer accept variants of `string`, `id` and `Quantity` as instances type for these types.
+* `ModelInfo.IsInstanceTypeFor()` will no longer accept variants of `string`, `id` and `Quantity` as instances type for these types.
 
 ## Resolvers supporting Async
 We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
