@@ -75,7 +75,7 @@ and the associated functions such as `AddDefaultConstraints()` and `ValidateInva
 * The `FhirTypeAttribute` now requires a name, default names (derived from the type) are no longer supported.
 * `ClassMapping.IsBackbone`, `ClassMapping.IsNamedBackboneElement` have been removed and replaced by a single `IsNestedType` boolean. The corresponding parameter to the `[FhirType]` attribute has also been renamed. This attribute  is only `true` for types that represent complex nested (backbone)elements in a FHIR resource or datatype. Use the new R5 type hierarchy (specifically `DataType` and `BackboneType`) to identify extensible datatypes.
 * `ClassMapping.FindMappedElementByName()` did not only lookup elements by their actual name but also by the name of the XML element (which may be suffixed for choice types). This secondary function lead to confusion and frankly was a design mistake in the first place. It has been removed, just like the supporting methods `PropertyMapping.MatchesSuffixedName()` and `PropertyMapping.GetChoiceSuffixFromName()`.
-* The argument `TypeRedirect` on the `[FhirElement]` attribute has been promoted to a separate `[TypeRedirect]` attribute. This makes it easier to generate properties in common datatypes for which the FHIR-type of an element has changed from version to version.
+* The argument `TypeRedirect` on the `[FhirElement]` attribute has been promoted to a separate `[DeclaredType]` attribute. This makes it easier to generate properties in common datatypes for which the FHIR-type of an element has changed from version to version.
 
 ## Changes to the FhirPath engine
 The FhirPath engine is upgraded to support FhirPath normative. The normative version of FP includes some incompatibilities, which include:
