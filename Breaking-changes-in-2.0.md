@@ -22,8 +22,9 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
 * `ResourceIdentity.Collection` was using the historical term "collection" for what is now a resource. That was a thing in 2014.
 * The static `FhirParser` and `FhirSerializer` classes have been deprecated since 2017, nowadays we create an instance of `Fhir[Xml/Json]Parser` and `Fhir[Xml/Json]Serializer` and use the method on these instances instead.
 * `ModelInfo.IsInstanceTypeFor()` will no longer accept variants of `string`, `id` and `Quantity` as instances type for these types.
-* The interface `ITerminologyService` has been changed as well: the method `ValidateCode` has been obsolete and has been replaced by the async method 
-  `ValueSetValidateCode`. Futhermore the interface has been expanded with extra async methods (`ValueSetValidateCode`, `CodeSystemValidateCode`,
+* The interface `ITerminologyService` has been changed as well: the method `ValidateCode` has been made obsolete and has been replaced by the 
+  async method  `ValueSetValidateCode`. Futhermore the interface has been expanded with extra async methods (`ValueSetValidateCode`, 
+  `CodeSystemValidateCode`,
   `Expand`, `Lookup`, `Translate`, `Subsumes` and `Closure`), which should be implemented when you are implementing this interface.
 
 ## Resolvers supporting Async
