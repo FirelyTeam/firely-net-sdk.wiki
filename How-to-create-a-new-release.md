@@ -33,3 +33,6 @@ First, there should be a release for the repository `fhir-net-common`:
 Repeat the above process for r4 and r5.
 
 Create release notes on the release page of Github (https://github.com/FirelyTeam/fhir-net-api/releases)
+
+### Fhir Codegen
+When we changed something in the generated Pocos via the [fhir-codegen](https://github.com/microsoft/fhir-codegen), then we have to make a PR for this change as well and tag that particular commit with the same tag as the api release.
