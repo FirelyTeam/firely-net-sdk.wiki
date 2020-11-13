@@ -1,5 +1,5 @@
 ## Moving classes to a common assembly
-Starting from version 2.0 of the API we will gradually be moving classes from the assemblies that are specific to a FHIR version to a common, not FHIR version related assembly.  Although we try to retain the existing public interfaces, it does mean these classes are moved between assemblies (not namespaces!). This will be irrelevant to most, but if you have created aliases referring to specific assemblies (as you might do if you need to support multiple versions of FHIR by loading the different FHIR-specific assemblies in your application concurrently), you will of course be hit by these changes.  
+Starting from version 2.0 of the SDK we will gradually be moving classes from the assemblies that are specific to a FHIR version to a common, not FHIR version related assembly.  Although we try to retain the existing public interfaces, it does mean these classes are moved between assemblies (not namespaces!). This will be irrelevant to most, but if you have created aliases referring to specific assemblies (as you might do if you need to support multiple versions of FHIR by loading the different FHIR-specific assemblies in your application concurrently), you will of course be hit by these changes.  
 
 ## Obsolete members and classes removed
 * `PartialDateTime.FromDateTime(DateTime)` has been removed. Replace with a call to `FromDateTimeOffset()`.
@@ -28,7 +28,7 @@ Starting from version 2.0 of the API we will gradually be moving classes from th
   `Expand`, `Lookup`, `Translate`, `Subsumes` and `Closure`), which should be implemented when you are implementing this interface.
 
 ## Resolvers supporting Async
-We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the API: 
+We have started to add async support to the resolvers for the conformance resources (i.e. DirectorySource), which are the most critical I/O parts of the SDK: 
 * DirectorySource, ZipSource, WebResolver (though these are not yet completely fully async internally)
 * SnapshotSource (which also meant removing its `Source` property)
 * MultiResolver, CachedResolver

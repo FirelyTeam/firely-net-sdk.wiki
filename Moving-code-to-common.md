@@ -1,6 +1,6 @@
 Currently, our STU3/R4 code contains both code that is specific to a version of FHIR, but also a lot of shared code that is duplicated, almost identically, across the branches.
 
-With the introduction of the fhir-net-api/fhir-net-common repo split up (see here), we now have the possibility to start removing duplicate code from these branches and move a single copy over to the `common` repository.
+With the introduction of the firely-net-sdk/firely-net-common repo split up (see here), we now have the possibility to start removing duplicate code from these branches and move a single copy over to the `common` repository.
 
 @gstoain has started with some work `common-code-separation`, this mainly focusses on getting `Resource` across, something that would enable moving much more code over to `common`.
 
