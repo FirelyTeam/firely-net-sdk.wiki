@@ -9,3 +9,4 @@ The list under Pages on the right shows the notes of our Firely .NET SDK Communi
 * Page to keep track of [breaking 2.0 changes](Breaking-changes-in-2.0).
 * Draft notes about the [design](Requirements-for-the-new-Validator) of the new .NET Profile Validator.
 * Steps to create a [new release](How-to-create-a-new-release) (mostly for us maintainers).
+* .NET and Java [validator comparison ](https://github.com/FirelyTeam/firely-net-sdk/wiki/.NET-and-Java-validator-comparison) (in progress)
