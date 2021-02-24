@@ -26,4 +26,7 @@ The following classes have been moved to the common assembly Hl7.Fhir.Support.Po
 - FhirEvaluationContext
 - ValidationOutcomeExtensions
 - ScopedNodeExtensions
+- ElementNavFhirExtensions
+- PocoBuilderExtensions (partly)
+
 
