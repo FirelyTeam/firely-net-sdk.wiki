@@ -11,3 +11,19 @@
   * `object Scalar(this Base input, string expression, FhirEvaluationContext ctx = null)`
   * `bool Predicate(this Base input, string expression, FhirEvaluationContext ctx = null)`
   * `bool IsBoolean(this Base input, string expression, bool value, FhirEvaluationContext ctx = null)`
+
+## Classes moved to Common assembly
+The following classes have been moved to the common assembly Hl7.Fhir.Support.Poco:
+- ContactDetail
+- ContactPoint
+- OperationOutcome
+- Parameters
+- Quantity
+- Range
+- UsageContext
+- ResourceIdentity
+- Issues
+- FhirEvaluationContext
+- ValidationOutcomeExtensions
+- ScopedNodeExtensions
+
