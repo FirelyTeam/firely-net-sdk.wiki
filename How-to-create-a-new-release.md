@@ -5,6 +5,7 @@ First, there should be a release for the repository `firely-net-common`:
 
 * Go to the repository `firely-net-common`
 * Pull the lastest changes on `develop`
+* Check if `FhirVersionUtility.cs` is still up to date with the latest FHIR releases
 * Create a branch `release/x.y.z[-beta1-9]`
 * Change version information in the `firely-net-common.props`
 * Commit this change locally with the message "bumped version to x.y.z[-beta1-9]"
