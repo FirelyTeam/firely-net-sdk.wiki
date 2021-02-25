@@ -11,6 +11,14 @@
   * `object Scalar(this Base input, string expression, FhirEvaluationContext ctx = null)`
   * `bool Predicate(this Base input, string expression, FhirEvaluationContext ctx = null)`
   * `bool IsBoolean(this Base input, string expression, bool value, FhirEvaluationContext ctx = null)`
+- The following extension methods coming from the static class `Hl7.Fhir.ElementModel.PoocBuilderExtensions` has been moved to another static class `Hl7.Fhir.ElementModel.TypedElementParseExtensions`. The impact is quite low, because these are extension methods which normally don't need the class where they reside in:
+  * `public static Element ParseBindable(this ITypedElement instance)`
+  * `public static Model.Quantity ParseQuantity(this ITypedElement instance)`
+  * `public static T ParsePrimitive<T>(this ITypedElement instance) where T : PrimitiveType, new()`
+  * `public static Coding ParseCoding(this ITypedElement instance)`
+  * `public static ResourceReference ParseResourceReference(this ITypedElement instance)`
+  * `public static CodeableConcept ParseCodeableConcept(this ITypedElement instance)`
+  * `public static string GetString(this IEnumerable<ITypedElement> instance)`
 
 ## Classes moved to Common assembly
 The following classes have been moved to the common assembly Hl7.Fhir.Support.Poco:
@@ -26,7 +34,7 @@ The following classes have been moved to the common assembly Hl7.Fhir.Support.Po
 - FhirEvaluationContext
 - ValidationOutcomeExtensions
 - ScopedNodeExtensions
-- ElementNavFhirExtensions
+- ElementNavFhirExtensions (partly)
 - PocoBuilderExtensions (partly)
 
 
