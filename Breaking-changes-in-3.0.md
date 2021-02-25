@@ -2,10 +2,10 @@
 
 - In class `FhirEvaluationContext` the constructor `FhirEvaluationContext(Resource resource)` has been removed. You can still use the other constructor `public FhirEvaluationContext(ITypedElement resource)` by first converting the `resource` to a TypedElement (`resource.ToTypedElement()`) and then call the constructor of `FhirEvaluationContext`.
 - The obsolete member `Default` of class `FhirEvaluationContext` has been removed. Use the `CreateDefault()` instead.
-- In class `ResourceIdentity` the static function `ResourceIdentity Core(FHIRAllTypes type)` has been removed. 
+- In class `ResourceIdentity` the static function `ResourceIdentity Core(FHIRAllTypes type)` has been removed. You can replace this call using the existing `Core(string)` overload, to get the name of the type from the enum, just use `GetLiteral()`, e.g. `FHIRAllTypes.HumanName.GetLiteral()`.
 
 ## Moved methods to a new class
-- The following extension methods coming from the static class `Hl7.Fhir.FhirPath.ElementNavFhirExtensions` has been moved to another static class `Hl7.Fhir.FhirPath.FhirPathExtensions`. The impact is quite low, because these are extension methods which normally don't need the class where they reside in:
+- The following extension methods coming from the static class `Hl7.Fhir.FhirPath.ElementNavFhirExtensions` has been moved to another static class `Hl7.Fhir.FhirPath.FhirPathExtensions`. The impact is quite low, because these are extension methods which normally don't need the class where they reside in mentioned explicitly:
   * `Func<string, ITypedElement> ToFhirPathResolver(this Func<string, Resource> resolver)`
   * `IEnumerable<Base> Select(this Base input, string expression, FhirEvaluationContext ctx = null)`
   * `object Scalar(this Base input, string expression, FhirEvaluationContext ctx = null)`
