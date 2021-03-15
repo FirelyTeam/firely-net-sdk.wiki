@@ -10,4 +10,9 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[353](https://github.com/FirelyTeam/firely-net-sdk/issues/353)||High|2021-03-04|In progress|
 |[422](https://github.com/FirelyTeam/firely-net-sdk/issues/422)|||Close|
 |[459](https://github.com/FirelyTeam/firely-net-sdk/issues/459)|2d|Low|2021-03-04|After Snapshot en validator|
+|[1657](https://github.com/FirelyTeam/firely-net-sdk/issues/1657)|1h|Low|2021-03-15|No but we document this on docs.fire.ly|
+|[1656](https://github.com/FirelyTeam/firely-net-sdk/issues/1656)|1d|Middle|2021-03-15||
+|[1655](https://github.com/FirelyTeam/firely-net-sdk/issues/1655)|1h|Low|2021-03-15||
+|[1654](https://github.com/FirelyTeam/firely-net-sdk/issues/1654)|1d|Middle|2021-03-15||
+|[1653](https://github.com/FirelyTeam/firely-net-sdk/issues/1653)||High|2021-03-15|We need first a discussion about this. We agreed to solve this.|
 |[462](https://github.com/FirelyTeam/firely-net-sdk/issues/462)||||_First to be discussed on next refinement session_|
