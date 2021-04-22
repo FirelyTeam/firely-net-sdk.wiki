@@ -18,4 +18,10 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[462](https://github.com/FirelyTeam/firely-net-sdk/issues/462)|1d|Middle|2021-04-01|separate IResourceResolver|
 |[463](https://github.com/FirelyTeam/firely-net-sdk/issues/463)|3d|High|2021-04-01||
 |[464](https://github.com/FirelyTeam/firely-net-sdk/issues/464)|5d|Low|2021-04-01||
-|[465](https://github.com/FirelyTeam/firely-net-sdk/issues/465)||||_First to be discussed on next refinement session_|
+|[465](https://github.com/FirelyTeam/firely-net-sdk/issues/465)|||2021-04-22|Done in the project `serverless validator`|
+|[467](https://github.com/FirelyTeam/firely-net-sdk/issues/467)|||2021-04-22|Closed|
+|[469](https://github.com/FirelyTeam/firely-net-sdk/issues/469)|||2021-04-22|Done in the project `serverless validator`|
+|[470](https://github.com/FirelyTeam/firely-net-sdk/issues/470)|||2021-04-22|Done in the project `serverless validator`|
+|[478](https://github.com/FirelyTeam/firely-net-sdk/issues/478)|||2021-04-22|Closed: solved in the new FhirClient|
+|[482](https://github.com/FirelyTeam/firely-net-sdk/issues/482)|4h|High|2021-04-22|This could be solved through a lazy loading principle|
+|[509](https://github.com/FirelyTeam/firely-net-sdk/issues/509)||||_First to be discussed on next refinement session_|
