@@ -6,7 +6,7 @@ We changed the behavior of our terminology services slightly to align error hand
    - 422: For incorrect input parameters, or asked for a too complex expansion.
    - 500: For unexpected errors caused by our code, that aren't the users fault.
 - ```ValueSetValidateCode``` will check for duplicate input parameters and throw a ```FhirOperationException``` (422) when encountered
-- ```ValueSetValidateCode``` will check if either a ValueSet of context is present in the input parameters and throw a ```FhirOperationException``` (422) neither is present.
+- ```ValueSetValidateCode``` will check if either a ValueSet of context is present in the input parameters and throw a ```FhirOperationException``` (422) if neither is present.
 
 **FallBackTerminologyService:**
 - Catch ```FhirOperationException``` instead of ```TerminologyServiceException```
