@@ -12,7 +12,7 @@ We changed the behavior of our terminology services slightly to align error hand
 - Catch ```FhirOperationException``` instead of ```TerminologyServiceException```
 
 **ExternalTerminologyService:**
-- Don't check for errors in input the input parameters, let the external terminology services handle that.
+- Don't check for errors in the input parameters, let the external terminology services handle that.
 
 **Validator:**
 - Always provide the context of a coded element as input parameter when asking a terminology service for validation.
