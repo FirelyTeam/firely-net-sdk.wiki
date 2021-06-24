@@ -28,5 +28,5 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[525](https://github.com/FirelyTeam/firely-net-sdk/issues/525)|||2021-06-24|Should be solved in the code generator|
 |[527](https://github.com/FirelyTeam/firely-net-sdk/issues/527)||Low|2021-06-24|Hard to implement. We wait for more reactions on this issue|
 |[534](https://github.com/FirelyTeam/firely-net-sdk/issues/534)|||2021-06-24|Closed|
-|[539](https://github.com/FirelyTeam/firely-net-sdk/issues/539)|||2021-06-24|Middle|This should be done after the Validator test suite|
+|[539](https://github.com/FirelyTeam/firely-net-sdk/issues/539)||Middle|2021-06-24|This should be done after the Validator test suite|
 |[554](https://github.com/FirelyTeam/firely-net-sdk/issues/554)||||_First to be discussed on next refinement session_|
