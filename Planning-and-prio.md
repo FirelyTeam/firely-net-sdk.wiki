@@ -5,7 +5,7 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[99](https://github.com/FirelyTeam/firely-net-sdk/issues/99)|1h|Low|2021-02-11||
 |[107](https://github.com/FirelyTeam/firely-net-sdk/issues/107)|4h|Low|2021-02-11|closed|
 |[214](https://github.com/FirelyTeam/firely-net-sdk/issues/214)|5d|Middle|2021-02-18||
-|[290](https://github.com/FirelyTeam/firely-net-sdk/issues/290)|3h|low|2021-03-04|Ewout will respond on this issue|
+|[290](https://github.com/FirelyTeam/firely-net-sdk/issues/290)|3h|low|2021-03-04|closed|
 |[350](https://github.com/FirelyTeam/firely-net-sdk/issues/350)|A lot ;)|Low|2021-03-04|Hard to implement. We wait for more reactions on this issue|
 |[353](https://github.com/FirelyTeam/firely-net-sdk/issues/353)||High|2021-03-04|In progress|
 |[422](https://github.com/FirelyTeam/firely-net-sdk/issues/422)|||Close|
