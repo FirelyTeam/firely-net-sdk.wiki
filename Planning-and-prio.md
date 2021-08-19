@@ -38,4 +38,3 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[698](https://github.com/FirelyTeam/firely-net-sdk/issues/698)|||2021-08-12|closed|
 |[702](https://github.com/FirelyTeam/firely-net-sdk/issues/702)|||2021-08-12|solved in new validator, shall we close this?|
 |[743](https://github.com/FirelyTeam/firely-net-sdk/issues/743)|||2021-08-12|closed|
-|[743](https://github.com/FirelyTeam/firely-net-sdk/issues/743)|||2021-08-12|closed|
