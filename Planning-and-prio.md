@@ -30,11 +30,11 @@ Each Thursday we have a refinement session to handle all issues from the oldest 
 |[534](https://github.com/FirelyTeam/firely-net-sdk/issues/534)|||2021-06-24|Closed|
 |[539](https://github.com/FirelyTeam/firely-net-sdk/issues/539)||Middle|2021-06-24|This should be done after the Validator test suite|
 |[554](https://github.com/FirelyTeam/firely-net-sdk/issues/554)||||closed|
-|[560](https://github.com/FirelyTeam/firely-net-sdk/issues/560)|1h|Low|2021-08-12|Should just add comments|
+|[560](https://github.com/FirelyTeam/firely-net-sdk/issues/560)|1h|Low|2021-08-12|Closed|
 |[603](https://github.com/FirelyTeam/firely-net-sdk/issues/603)|||2021-08-12|Closes with pulling of serializer PR|
 |[622](https://github.com/FirelyTeam/firely-net-sdk/issues/622)|||2021-08-12|closed|
 |[647](https://github.com/FirelyTeam/firely-net-sdk/issues/647)|1h|Low|2021-08-12|Should remove entire class + tests, not used anywhere. Requires major change|
 |[653](https://github.com/FirelyTeam/firely-net-sdk/issues/653)|||2021-08-12|closed|
 |[698](https://github.com/FirelyTeam/firely-net-sdk/issues/698)|||2021-08-12|closed|
-|[702](https://github.com/FirelyTeam/firely-net-sdk/issues/702)|||2021-08-12|solved in new validator, shall we close this?|
+|[702](https://github.com/FirelyTeam/firely-net-sdk/issues/702)|||2021-08-12|closed|
 |[743](https://github.com/FirelyTeam/firely-net-sdk/issues/743)|||2021-08-12|closed|
