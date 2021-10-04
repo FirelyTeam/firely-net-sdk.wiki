@@ -12,3 +12,4 @@ The following features are planned to be added to the 4.0 release of the Firely 
    - https://github.com/FirelyTeam/firely-net-sdk/pull/1881 
 - Adding the packaging project (Firely.Fhir.Packages) to the SDK solution ??
 - NpmPackageResolver ??
+- A selection of these: https://github.com/FirelyTeam/firely-net-sdk/issues?q=is%3Aissue+is%3Aopen+label%3A%22breaking+change%22
