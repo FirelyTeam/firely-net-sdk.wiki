@@ -5,7 +5,7 @@ The following features are planned to be added to the 4.0 release of the Firely 
   - .NET Core 1.0 and 1.1 (those releases have reached end of life, meaning it is no longer supported by Microsoft). 
   - Mono 4.6
   - Xamarin iOS 10.0
-  - Xamarin.Andriod 7.0
+  - Xamarin.Android 7.0
 - Remove deprecated methods. Methods that are made obsolete in version 2.0, will be removed from the SDK.
 - The following PRs:
    - https://github.com/FirelyTeam/firely-net-sdk/pull/1810
