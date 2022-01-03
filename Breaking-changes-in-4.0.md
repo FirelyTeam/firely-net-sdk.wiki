@@ -18,5 +18,13 @@
 - `ReflectionClass` removed (never made production ready or used, included by accident)
 - `PropertyMapping.TryCreate()` now requires a `ClassMapping` parameter for the declaring type.
 - `DotNetAttributeValidation.Validate/TryValidate` now are more strict and take a Base as the first parameter. Also, these have been changed into extension methods.
-	
+
+## Restructuring ElementDefinition extension methods
+A set of useful extension methods on `ElementDefinition` (and components) had become scattered around the source code in the past years. We have concentrated them into a single class `ElementDefinitionExtensions`:
+- `ElementDefinitionNavigatorExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
+- `TypeRefExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
+- `ProfileNavigationExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
+- `TypeRefExtensions.IsChoice(this ElementDefinition)` has been renamed to `HasChoices()`
+- `ElementDefinitionNavigatorExtensions.IsSlicing(this ElementDefinitionNavigator)` has been removed.
+
 ## Classes moved to Common assembly
