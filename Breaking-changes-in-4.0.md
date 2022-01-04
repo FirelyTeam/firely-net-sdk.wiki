@@ -26,5 +26,6 @@ A set of useful extension methods on `ElementDefinition` (and components) had be
 - `ProfileNavigationExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
 - `TypeRefExtensions.IsChoice(this ElementDefinition)` has been renamed to `HasChoices()`
 - `ElementDefinitionNavigatorExtensions.IsSlicing(this ElementDefinitionNavigator)` has been removed.
+- `ElementDefinition.ChoiceTypes()` has been removed.
 
 ## Classes moved to Common assembly
