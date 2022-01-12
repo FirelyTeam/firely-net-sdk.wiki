@@ -30,7 +30,7 @@ A set of useful extension methods on `ElementDefinition` (and components) had be
 
 ## Validator behavior
 - The `ConstraintBestPractices` setting in `ValidationSettings` with values of `Ignore`, `Enable`, and `Disable` has been replaced by `ConstraintBestPracticesSeverity` with values of `Warning` and `Error`. This means that constraints marked as "best practice" in the spec aren't being ignored by default anymore, but now result in a warning when they are not met.
-- A new setting has been added called "ConstraintsToIgnore" which is a string array, including the keys of the constraints for the validator to ignore. By default the following constraints are ignored: `dom-6` and `rng-2`. The user can obviously overwrite this list.
+- A new setting has been added called 'ConstraintsToIgnore' which is a string array, including the keys of the constraints for the validator to ignore. By default the following constraints are ignored: `dom-6` and `rng-2`. The user can obviously overwrite this list.
 
 
 ## Classes moved to Common assembly
