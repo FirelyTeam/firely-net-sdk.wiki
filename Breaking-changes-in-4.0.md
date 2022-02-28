@@ -37,4 +37,7 @@ A set of useful extension methods on `ElementDefinition` (and components) had be
 
 The following classes have been moved to the common assembly Hl7.Fhir.Support.Poco:
 - FhirOperationException
-- ITerminologyService 
+- ITerminologyService
+- ResourceReferenceExtensions
+- SearchParamsExtensions
+- TokenExtensions
