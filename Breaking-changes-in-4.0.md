@@ -34,6 +34,15 @@ A set of useful extension methods on `ElementDefinition` (and components) had be
 - The `ConstraintBestPractices` setting in `ValidationSettings` with values of `Ignore`, `Enable`, and `Disable` has been replaced by `ConstraintBestPracticesSeverity` with values of `Warning` and `Error`. This means that constraints marked as "best practice" in the spec aren't being ignored by default anymore, but now result in a warning when they are not met.
 - A new setting has been added called 'ConstraintsToIgnore' which is a string array, including the keys of the constraints for the validator to ignore. By default the following constraints are ignored: `dom-6` and `rng-2`. The user can obviously overwrite this list.
 
+## Model
+The FhirAttribite `IsModifier` has been added to Poco elements according to the FHIR specification. `_summary=true` is now depedent on `IsModifier` or `InSummary`.
+The attribute `InSummary=true` is removed for the following pocos elements:
+- `CarePlan.activity.detail.status`
+- `ConceptMap.group.element.target.equivalence`
+- `Group.characteristic.exclude`
+- `List.entry.deleted`
+- `MedicationRequest.substitution.allowed`
+For more information, see PR https://github.com/FirelyTeam/firely-net-sdk/pull/1810.
 
 ## Classes moved to Common assembly
 
