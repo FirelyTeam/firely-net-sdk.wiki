@@ -35,9 +35,10 @@ A set of useful extension methods on `ElementDefinition` (and components) had be
 
 ## Classes moved to Common assembly
 
-The following classes have been moved to the common assembly Hl7.Fhir.Support.Poco:
+The following classes/interfaces have been moved to the common assembly `Hl7.Fhir.Support.Poco`:
 - FhirOperationException
 - ITerminologyService
 - ResourceReferenceExtensions
 - SearchParamsExtensions
 - TokenExtensions
+- IArtifactSource
