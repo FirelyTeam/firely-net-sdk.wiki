@@ -32,3 +32,44 @@ For STU3, which cannot participate in the move to the new common, we will create
 As you can see in the image, working with anything from R4 up would mean having one (set of) NuGets containing all the common classes plus one NuGet with the POCO's for each version of FHIR that are not yet normative.
 
 Moving normative POCO's to a common library is done by generating a POCO from the latest version of FHIR, and using that for the previous versions as well. Since the resource types are normative, the newer POCO will be able to contain the data from older versions, but of course it also means that the parser will not complain when data from an older version of FHIR contains an element that is added in a later version. We are experimenting with specific annotations on the POCO's to indicate *when* a certain element was introduced in FHIR, so we might be able to flag warnings for these situations too. In any case, the profile validator will be able to catch such errors.
+
+# Additional ideas for making working cross-versions easier
+
+Some components in common will now need to be configured, to know which version of FHIR to work with. Specifically, the parsers needs to be instructed which version of FHIR to expect. We have already started designing the new parsers in SDK 4.0 according to this principle:
+
+```
+ var jsonInput = "{.....}";
+ var options = new JsonSerializerOptions().ForFhir(typeof(Patient).Assembly);
+ var patient = JsonSerializer.Deserialize<Patient>(jsonInput, options);
+```
+
+Notice the `typeof(Patient).Assembly`, which tells the FHIR Json deserializer which assembly to use when looking for POCO's to create. Of course, this will automatically load all the POCO's from common as well.
+
+We might do the same for ModelInfo. To not break too much code, we will retain the current (generated) `ModelInfo` concept, but additionally, it is useful to be able to work with multiple versions like this:
+
+```
+ IModelInfo r3ModelInfo = new ModelInfo(... POCO assembly loaded for R3....)
+ IModelInfo r4ModelInfo = new ModelInfo(... POCO assembly loaded for R4....)
+```
+
+For those familiar with these classes, `ModelInfo` will probably be just a set of methods on top of the existing `ModelInspector`, which is currently used to load and cache FHIR metadata from the POCO classes.
+
+We might even introduce a (static) class containing a pre-configured instance for each version, e.g.
+
+```
+  public class Framework
+  {
+      public IModelInfo ModelInfo;
+      public ModelInspector ModelInspector;
+      public JsonSerializerOptions SerializerOptions;
+      public IStructureDefinitionSummaryProvider SummaryProvider;
+  }
+
+  // Each of these in a FHIR versions specific assembly
+  public static Framework STU3Framework = ....;
+  public static Framework R4Framework = ....;
+  public static Framework R4BFramework = ....;
+```
+
+# Questions? Remarks?
+Let us know! We are currently preparing and tinkering with these concepts, so any input is welcome at this point in time!
