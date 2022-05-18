@@ -19,8 +19,16 @@ After this move, most of the remaining code will be the version-specific (and mo
 The advantages are clear: less maintenance for us (just basically a single codebase + a set of generated classes), less work for those of you supplying a PR (not necessary anymore to provide one for each version of the SDK), and just a single validator, snapshot generator and parser to work with within your own applications.
 
 There are, of course, disadvantages too:
-* We probably cannot avoid changing (minor) parts of the SDK.
+* We probably cannot avoid changing (minor) parts of public interface of the SDK.
 * The STU3 version of the SDK only has non-normative (and in fact, incompatible) versions of the conformance resources, so it will not be able to participate in this sharing of code. This will only work from R4 and up.
 * Types will be moved across assemblies, forcing those of you using `external alias` to have to change your source code.
 
 We are of the opinion however, that the advantages by far outweigh the disadvantages, especially moving forwards.
+
+For STU3, which cannot participate in the move to the new common, we will create it's own common, basically freezing the current situation, like we have done for DSTU2 when we sunsetted DSTU2:
+
+![new-common](https://user-images.githubusercontent.com/2276305/168984065-1e27da23-24ca-4913-8e19-07b057db7c06.png)
+
+As you can see in the image, working with anything from R4 up would mean having one (set of) NuGets containing all the common classes plus one NuGet with the POCO's for each version of FHIR that are not yet normative.
+
+Moving normative POCO's to a common library is done by generating a POCO from the latest version of FHIR, and using that for the previous versions as well. Since the resource types are normative, the newer POCO will be able to contain the data from older versions, but of course it also means that the parser will not complain when data from an older version of FHIR contains an element that is added in a later version. We are experimenting with specific annotations on the POCO's to indicate *when* a certain element was introduced in FHIR, so we might be able to flag warnings for these situations too. In any case, the profile validator will be able to catch such errors.
