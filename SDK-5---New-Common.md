@@ -1,4 +1,4 @@
-The Firely SDK is currently published as a set of NuGet files, a large part of which is specific for a given version of FHIR. For example, we publish an STU3 and R4 version of the SDK, and there is still an (unmaintained) DSTU2 versions available as well. Although there are differences between the versions of the SDK, they also share a large body of code. The differences are mainly in the generated POCO's, as well as minor changes in snapshotting and validation logic.
+The Firely SDK is currently published as a set of NuGet files, a large part of which is specific for a given version of FHIR. For example, we publish an STU3 and R4 version of the SDK, and there is still an (unmaintained) DSTU2 versions available as well. Although there are differences between the versions of the SDK, they also share a large body of code. The differences are mainly in the generated POCO's, as well as changes in snapshotting and validation logic.
 
 Over the last few major versions of the SDK, we have gradually been moving growing amounts of shared code over to a separate git repo (https://github.com/FirelyTeam/firely-net-common), from which we produce a set of "common" NuGet packages that are shared by the STU3 and R4 versions of our SDK. Obviously, this reduces the amount of duplicated code, and saves us from having to fix bugs in multiple versions of the SDK. As well, for those of you who maintain software that supports multiple versions of FHIR, these "common" types (like `ITypedElement`, the parsers and the FhirPath engine) make it much easier to create a single codebase that works across versions.
 
@@ -66,9 +66,9 @@ We might even introduce a (static) class containing a pre-configured instance fo
   }
 
   // Each of these in a FHIR versions specific assembly
-  public static Framework STU3Framework = ....;
   public static Framework R4Framework = ....;
   public static Framework R4BFramework = ....;
+  public static Framework R5Framework = ....;
 ```
 
 # Questions? Remarks?
