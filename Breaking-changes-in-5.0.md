@@ -23,6 +23,7 @@
 - `ModelInfo.ConformanceResources` and `ModelInfo.ConformanceResourceTypes` have been removed.
 -  `ModelInfo.FhirCoreProfileBaseUri` has been removed. Use now `Canonical.FHIR_CORE_PROFILE_BASE_URI`.
 - Obsolete  members `ModelInfo.IsProfiledQuantity` and `ModelInfoExtensions.GetCollectionName` have been removed.
+- Partial class `ModelInfo' is not static anymore.
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has changed to `string?` (was `ResourceType?`)
