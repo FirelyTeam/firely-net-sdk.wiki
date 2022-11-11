@@ -1,34 +1,22 @@
 ## Changes in classes
-- The methods on the extension class `ObjectListExtensions` are made obsolete. 
-- `Code<T>.Value` will throw instead of returning `null` when `ObjectValue` contains an invalid enum member.
-- Removed the (dead) code for setting a resolver on the `ValidationContext` using the `SetResolver()` and `Resolver()` extension methods.
-- `BooleanPattern` attribute removed. Since `FhirBoolean.Value` is a bool, there is nothing to validate (it was dead code and unused already)
-- `DotnetAttributeValidation.BuildContext()` made private, since it was never meant to be called directly (just a .NET4.0 shim)
-- `DotnetAttributeValidation.BuildResult()` has been removed, as it was never meant to be called directly
-- `Base64Binary.IsValidValue()` now validates whether the data is actually valid base64 data, instead of just running the HL7 supplied pattern.
-- `Canonical.IsValidValue()` now uses the same validation as `FhirUri.IsValidValue()` (it's a subclass of it).
-- `FhirUrl.IsValidValue()` now checks whether absolute urls actually start with "http" or "https:"
-- `Date.IsValidValue()` now goes beyond the pattern by actually asserting the validity of the date.
-- `FhirDateTime.IsValidValue()` now goes beyond the pattern by actually asserting the validity of the date/date.
-- `Time.IsValidValue()` now goes beyond the pattern by actually asserting the validity of the time
-- `FhirDecimal.IsValidValue()` goes beyond the pattern by actually asserting the validity of the decimal
-- Removed our own version of `IValidatableObject` (since it was exactly the same as the one in `System.ComponentModel.DataAnnotations`.
-- Removed the `InvokeIValidatableObject` attribute, since this is exactly what the standard .NET DataAnnotations will do when one calls `Validator.ValidateObject()`, so this is no longer necessary.
-- Code is now validated using a `CodePatternAttribute`, this corrects an omission.
-- `ReflectionClass` removed (never made production ready or used, included by accident)
-- `PropertyMapping.TryCreate()` now requires a `ClassMapping` parameter for the declaring type.
-- `DotNetAttributeValidation.Validate/TryValidate` now are more strict and take a Base as the first parameter. Also, these have been changed into extension methods.
-- `LegacyFhirClient` is made obsolete and will be removed in the new major release.
-- Method `ValidateCode` of `ITerminologyService` is removed and all classes that implement this interface the method `ValidateCode` is made obsolete.
-
-## Restructuring ElementDefinition extension methods
-A set of useful extension methods on `ElementDefinition` (and components) had become scattered around the source code in the past years. We have concentrated them into a single class `ElementDefinitionExtensions`:
-- `ElementDefinitionNavigatorExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
-- `TypeRefExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
-- `ProfileNavigationExtensions` has its ElementDefinition-related extension methods moved to `ElementDefinitionExtensions`.
-- `TypeRefExtensions.IsChoice(this ElementDefinition)` has been renamed to `HasChoices()`
-- `ElementDefinitionNavigatorExtensions.IsSlicing(this ElementDefinitionNavigator)` has been removed.
-- `ElementDefinition.ChoiceTypes()` has been removed.
+- The protected constructor of abstract class `BaseFhirClient` requires a `ModelInspector` and `fhirVersion`. The nullable parameter `IStructureDefinitionSummaryProvider` has been removed.
+- The static methods `BundleToEntryRequest.ToEntryRequest` and `BundleToEntryRequest.ToEntryRequestAsync` require a `ModelInspector` and `fhirVersion`
+- The static method `TypedEntryResponseToBundle.ToBundleEntry` requires a `ModelInspector`.
+- The class `FhirClient` is not a partial class anymore.
+- The default parameter `IStructureDefinitionSummaryProvider provider` of all the constructors of `FhirClient` have been removed.
+- Obsolete members of `FhirClient` have been removed (use the `FhirClient.Settings` property or the settings argument in the constructor instead):
+  - `VerifyFhirVersion`
+  - `PreferredFormat` 
+  - `UseFormatParam` 
+  - `Timeout`
+  - `ReturnFullResource`
+  - `PreferredReturn`
+  - `PreferredParameterHandling`
+  - `PreferCompressedResponses` 
+  - `CompressRequestBody`
+  - `ParserSettings`
+  - `OnBeforeRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
+  - `OnAfterResponseRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
 
 ## Validator behavior
 - The `ConstraintBestPractices` setting in `ValidationSettings` with values of `Ignore`, `Enable`, and `Disable` has been replaced by `ConstraintBestPracticesSeverity` with values of `Warning` and `Error`. This means that constraints marked as "best practice" in the spec aren't being ignored by default anymore, but now result in a warning when they are not met.
