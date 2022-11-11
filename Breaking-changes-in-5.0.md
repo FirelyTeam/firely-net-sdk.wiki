@@ -17,6 +17,11 @@
   - `ParserSettings`
   - `OnBeforeRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
   - `OnAfterResponseRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
+- Obsolete class `LegacyFhirClient` has been removed.
+- The constructor of classes `BaseFhirParser` and `BaseFhirSerializer` requires a `ModelInspector`.
+- The protected methods `BaseFhirParser.MakeElementStack` are not static anymore.
+ 
+
 
 ## Validator behavior
 - The `ConstraintBestPractices` setting in `ValidationSettings` with values of `Ignore`, `Enable`, and `Disable` has been replaced by `ConstraintBestPracticesSeverity` with values of `Warning` and `Error`. This means that constraints marked as "best practice" in the spec aren't being ignored by default anymore, but now result in a warning when they are not met.
