@@ -38,8 +38,8 @@
 
 
 ## Model (for R4 and higher)
-- The type of `CapabilityStatement.Type` has changed to `string?` (was `ResourceType?`)
-- The type of `CapabilityStatement.TypeElement` has changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
+- The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
+- The type of `CapabilityStatement.TypeElement` has been changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
 - The `AllowedTypes` attribute has been removed from the following properties:
   - `ElementDefinition.Value`
   - `ElementDefinition.DefaultValue`  
