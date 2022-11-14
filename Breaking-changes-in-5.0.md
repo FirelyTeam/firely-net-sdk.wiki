@@ -24,6 +24,18 @@
 -  `ModelInfo.FhirCoreProfileBaseUri` has been removed. Use now `Canonical.FHIR_CORE_PROFILE_BASE_URI`.
 - Obsolete  members `ModelInfo.IsProfiledQuantity` and `ModelInfoExtensions.GetCollectionName` have been removed.
 - Partial class `ModelInfo' is not static anymore.
+- `ValidationSettings.XsdSchemaCollection` is now of type `XmlSchemaSet` instead of `SchemaCollection`.
+- `SchemaCollection(IArtifactSource)` is marked as obsolete, and the constructor will now get the schema from the embedded resource, disregarding the `IArtifactSource` argument completely.
+- Interface `IConformanceSource` is now derived from `ICommonConformanceSource`. And `IConformanceSource.FindCodeSystemByValueSet(string)` has been moved to this new interface `ICommonConformanceSource`.
+- Obsolete extension methods of `ResourceResolverExtensions` has been removed: `FindExtensionDefinition`, `FindStructureDefinition`, `FindStructureDefinitionForCoreType` and `FindValueSet`.
+- The constructor of `ProfileAssertion` and `ProfilePreprocessor` require now a `ModelInspector` as a parameter.
+- The public method of `ProfileAssertion.SetDeclaredType` has been removed.
+- The overloaded methods `Validate` of the class `Validator` with the parameter `ITypedElement` requires now a `ModelInspector` as a parameter.
+- The public method of `Validator.IsBindeableFhirType` has been removed.
+- The type of property `TranslateParameters.ConceptMap` has been changed from `ConceptMap` to `Resource.
+- The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource.
+- The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
+
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has changed to `string?` (was `ResourceType?`)
