@@ -36,7 +36,6 @@
 - The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource.
 - The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
 
-
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
 - The type of `CapabilityStatement.TypeElement` has been changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
@@ -44,7 +43,13 @@
   - `ElementDefinition.Value`
   - `ElementDefinition.DefaultValue`  
   - `ElementDefinition.Pattern`
-  - `ElementDefinition.Fixed`    
+  - `ElementDefinition.Fixed`   
+- Enum `ElementDefinition.ConstraintSeverity` has been moved to `Template-Bindings.cs`. 
+- Description of `Money` values has been corrected (diacritics)
+
+## Model (Only R4B)
+- Enum `EvidenceVariable.CharacteristicCombination` has been renamed to `EvidenceVariable.CharacteristicCombinationCode`. 
+- `EvidenceVariable.CharacteristicCombination_` has been renamed to `EvidenceVariable.CharacteristicCombination`.
 
 ## Classes moved to Common assembly
 
