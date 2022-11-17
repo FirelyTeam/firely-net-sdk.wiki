@@ -32,8 +32,8 @@
 - The public method of `ProfileAssertion.SetDeclaredType` has been removed.
 - The overloaded methods `Validate` of the class `Validator` with the parameter `ITypedElement` requires now a `ModelInspector` as a parameter.
 - The public method of `Validator.IsBindeableFhirType` has been removed.
-- The type of property `TranslateParameters.ConceptMap` has been changed from `ConceptMap` to `Resource.
-- The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource.
+- The type of property `TranslateParameters.ConceptMap` has been changed from `ConceptMap` to `Resource`.
+- The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource`.
 - The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
 - The `FindConceptMaps()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
 
