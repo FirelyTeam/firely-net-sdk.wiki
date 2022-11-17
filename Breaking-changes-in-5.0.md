@@ -35,7 +35,7 @@
 - The type of property `TranslateParameters.ConceptMap` has been changed from `ConceptMap` to `Resource`.
 - The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource`.
 - The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
-- The `FindConceptMaps()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
+- The `FindConceptMaps()` and `FindConceptMapsAsync()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
