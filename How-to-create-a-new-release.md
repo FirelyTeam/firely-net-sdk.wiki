@@ -14,6 +14,7 @@ First, there should be a release for the repository `firely-net-common`:
 * Change version information in the `firely-net-common.props` to `x.y+1.z-alpha`
 * Commit the above change with message "Start new development phase: version x.y+1.z-alpha" 
 * Check the `StructureDefinitionCorrectionsResolver` and remove corrections that have now been fixed.
+* (legacy) review the ConstraintsToIgnore list in the ValidatorSettings to see if any of them have been fixed and can be re-enabled.
 
 ### firely-net-sdk
 
