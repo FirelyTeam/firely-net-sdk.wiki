@@ -61,8 +61,8 @@
 - `Hl7.Fhir.Introspection.PropertyMapping.ElementType`. Use `Hl7.Fhir.Introspection.PropertyMapping.ImplementingType` instead.
 - `Hl7.Fhir.Introspection.PropertyMapping.IsResourceChoice`.
 - `Hl7.Fhir.Introspection.PropertyMapping.Create(PropertyInfo, ClassMapping, FhirRelease)`. Use `Hl7.Fhir.Introspection.PropertyMapping.TryCreate(PropertyInfo, out PropertyMapping?, ClassMapping, FhirRelease)` instead.
-
-
+- `Hl7.Fhir.Model.Date.ToDateTime()`. Use `Hl7.Fhir.Model.Date.ToDateTimeOffset()` instead.
+- `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTime)`. Use `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTimeOffset)` instead.
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
