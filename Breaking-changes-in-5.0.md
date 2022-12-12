@@ -49,6 +49,20 @@
 - `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset)` instead.
 - `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime?)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset?)` instead.
 - `Hl7.Fhir.Specification.Source.OriginInformation`. Use `Hl7.Fhir.Specification.Source.OriginAnnotation` instead.
+- `Hl7.Fhir.Specification.Snapshot.SnapshotGeneratorSettings.Default`. Use ``Hl7.Fhir.Specification.Snapshot.SnapshotGeneratorSettings.CreateDefault()` instead.
+- `Hl7.Fhir.Specification.Source.ConformanceSummaryProperties.GetConformanceStatus(IArtifactSummaryPropertyBag)`. Use `Hl7.Fhir.Specification.Source.ConformanceSummaryProperties.GetPublicationStatus(IArtifactSummaryPropertyBag)` instead.
+- `Hl7.Fhir.Specification.Source.DirectorySource(bool)`. Use `Hl7.Fhir.Specification.Source.DirectorySource(DirectorySourceSettings)` instead.
+- `Hl7.Fhir.Specification.Source.DirectorySource(string, bool)`. Use `Hl7.Fhir.Specification.Source.DirectorySource(DirectorySourceSettings)` instead.
+- `Hl7.Fhir.Introspection.ClassMapping.AddMappingForType(Type. FhirRelease, ClassMapping)`.
+- `Hl7.Fhir.Introspection.ClassMapping.DeclaredType`.
+- `Hl7.Fhir.Introspection.ClassMapping.Create(Type)`. Use `Hl7.Fhir.Introspection.ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)` instead.
+- `Hl7.Fhir.Introspection.ClassMapping.IsMappableType(Type)`. Use `Hl7.Fhir.Introspection.ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)` instead.
+- `Hl7.Fhir.Introspection.FhirVersionDependentExtensions.AppliesToVersion(IFhirVersionDependent, FhirRelease)`. Use `Hl7.Fhir.Introspection.FhirVersionDependentExtensions.AppliesToRelease(Attribute, FhirRelease)` instead.
+- `Hl7.Fhir.Introspection.PropertyMapping.ElementType`. Use `Hl7.Fhir.Introspection.PropertyMapping.ImplementingType` instead.
+- `Hl7.Fhir.Introspection.PropertyMapping.IsResourceChoice`.
+- `Hl7.Fhir.Introspection.PropertyMapping.Create(PropertyInfo, ClassMapping, FhirRelease)`. Use `Hl7.Fhir.Introspection.PropertyMapping.TryCreate(PropertyInfo, out PropertyMapping?, ClassMapping, FhirRelease)` instead.
+
+
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
