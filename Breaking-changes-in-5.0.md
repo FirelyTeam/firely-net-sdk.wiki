@@ -41,6 +41,15 @@
 - The `FindConceptMaps()` and `FindConceptMapsAsync()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
 - FhirPath's `ExpressionVisitor` has been simplified, it no longer requires a `SymbolTable` arguments to `Accept` and the `Visit` methods.
 
+## Removed obsolete members
+- `Hl7.Fhir.Model.ElementDefinitionExtensions.GetDeclaredProfiles(TypeRefComponent)`. Use `ElementDefinition.TypeRefComponent.GetTypeProfile()` instead.
+- `Hl7.Fhir.ElementModel.ElementNode.Clone()`. Use `Hl7.Fhir.ElementModel.ElementNode.ShallowCopy()` instead.
+- `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTime(DateTimeOffset)`. Use `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTimeOffset(DateTimeOffset)` instead.
+- `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.SkipUnknownElements`. Use `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.IgnoreUnknownElements` instead.
+- `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset)` instead.
+- `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime?)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset?)` instead.
+- `Hl7.Fhir.Specification.Source.OriginInformation`. Use `Hl7.Fhir.Specification.Source.OriginAnnotation` instead.
+
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
 - The type of `CapabilityStatement.TypeElement` has been changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
