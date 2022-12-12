@@ -75,9 +75,26 @@
 - Enum `ElementDefinition.ConstraintSeverity` has been moved to `Template-Bindings.cs`. 
 - Description of `Money` values has been corrected (diacritics)
 
-## Model (Only R4B)
-- Enum `EvidenceVariable.CharacteristicCombination` has been renamed to `EvidenceVariable.CharacteristicCombinationCode`. 
-- `EvidenceVariable.CharacteristicCombination_` has been renamed to `EvidenceVariable.CharacteristicCombination`.
+## ValueSets/enums update
+Over the last year we have discovered that we have generated `enum` names that were not capitalized. This has been corrected. This means the following enums have had their names capitalized:
+
+* (R3) Sequence.qualityType, Sequence.repositoryType
+* (R4 and higher) MolecularSequence.ortientationType, qualityType, repositoryType, sequenceType, strandType, 
+* (R4 and higher) medicationRequestIntent, medicationRequestStatus
+* (R4 and higher) v3-ConfidentialityClassification has been renamed to ConfidentialityClassification
+* (R4 and higher) VerificationResult.status
+* (R4 and higher) messageheader_response_request has been renamed to MessageHeaderResponseRequest
+
+The names of the following valuesets clashed with properties within the classes, which meant we had properties which names ended with an underscore. This has been corrected for the following valuesets:
+
+* ["http://hl7.org/fhir/ValueSet/characteristic-combination"] = "CharacteristicCombinationCode",
+* ["http://hl7.org/fhir/ValueSet/claim-use"] = "ClaimUseCode",
+* ["http://hl7.org/fhir/ValueSet/content-type"] = "ContentTypeCode",
+* ["http://hl7.org/fhir/ValueSet/exposure-state"] = "ExposureStateCode",
+* ["http://hl7.org/fhir/ValueSet/verificationresult-status"] = "StatusCode",
+* ["http://terminology.hl7.org/ValueSet/v3-Confidentiality"] = "ConfidentialityCode",
+* ["http://hl7.org/fhir/ValueSet/variable-type"] = "VariableTypeCode",
+* ["http://hl7.org/fhir/ValueSet/group-measure"] = "GroupMeasureCode"
 
 ## Classes moved to Common assembly
 
