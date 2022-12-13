@@ -63,6 +63,18 @@
 - `Hl7.Fhir.Introspection.PropertyMapping.Create(PropertyInfo, ClassMapping, FhirRelease)`. Use `Hl7.Fhir.Introspection.PropertyMapping.TryCreate(PropertyInfo, out PropertyMapping?, ClassMapping, FhirRelease)` instead.
 - `Hl7.Fhir.Model.Date.ToDateTime()`. Use `Hl7.Fhir.Model.Date.ToDateTimeOffset()` instead.
 - `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTime)`. Use `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTimeOffset)` instead.
+- `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(int, int, int, int, int, int)`. Use `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(int, int, int, int, int, int, TimeSpan)` instead.
+- `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan?)`. Use `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan)` instead.
+- `Hl7.Fhir.Model.FhirDateTime.ToDateTime()`. Use `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan)` instead.
+- `Hl7.Fhir.Model.XHtml.IsValidValue(string)`. Use `Hl7.Fhir.Model.XHtml.IsValidNarrativeXhtml(string)` instead (or IsValidXml if that is more appropriate).
+- `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpWebRequest(EntryRequest, Uri, FhirClientSettings)`. Use `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpRequestMessage(EntryRequest, Uri, FhirClientSettings)` instead.
+- `Hl7.Fhir.Rest.SearchParams.FromParameters(object)`. Use `Parameters.ToSearchParameters()` method instead.
+- `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.Default`. Use `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.CreateDefault()` instead.
+- `Hl7.Fhir.Support.Issue.PROFILE_INCOMPLETE_BINDING`. This issue will not be raised by the validator anymore. Use 'PROFILE_ELEMENTDEF_INCORRECT' instead.
+- `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromMimeVersion(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromMimeVersion(string, out FhirRelease?)` instead.
+- `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromCorePackageName(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromCorePackageName(string, out FhirRelease?)` instead.
+- `Hl7.Fhir.Utility.ObjectListExtensions`. This class has been removed.
+- `Hl7.FhirPath.EvaluationContext.Default`. Use `Hl7.FhirPath.EvaluationContext.CreateDefault() instead.`
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
