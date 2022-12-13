@@ -1,6 +1,11 @@
 ## Behavior
 - When you serialize a FHIR resource with the option `summary != SummaryType.False` then we add now 2 Meta tags in the resource: one for the context STU3 and one for the context R4 and higher.
 
+## Target Framework
+This version of the SDK no longer supports .NET Framework 4.5.2. The following framework are supported:
+- .NET 6.0
+- NetStandard 2.0
+
 ## Changes in classes
 - The protected constructor of abstract class `BaseFhirClient` requires a `ModelInspector` and `fhirVersion`. The nullable parameter `IStructureDefinitionSummaryProvider` has been removed.
 - The static methods `BundleToEntryRequest.ToEntryRequest` and `BundleToEntryRequest.ToEntryRequestAsync` require a `ModelInspector` and `fhirVersion`
