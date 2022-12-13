@@ -79,7 +79,7 @@
 Over the last year we have discovered that we have generated `enum` names that were not capitalized. This has been corrected. This means the following enums have had their names capitalized:
 
 * (R3) Sequence.qualityType, Sequence.repositoryType
-* (R4 and higher) MolecularSequence.ortientationType, qualityType, repositoryType, sequenceType, strandType, 
+* (R4 and higher) MolecularSequence.orientationType, qualityType, repositoryType, sequenceType, strandType, 
 * (R4 and higher) medicationRequestIntent, medicationRequestStatus
 * (R4 and higher) v3-ConfidentialityClassification has been renamed to ConfidentialityClassification
 * (R4 and higher) VerificationResult.status
