@@ -51,6 +51,7 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - `Hl7.Fhir.ElementModel.ElementNode.Clone()`. Use `Hl7.Fhir.ElementModel.ElementNode.ShallowCopy()` instead.
 - `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTime(DateTimeOffset)`. Use `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTimeOffset(DateTimeOffset)` instead.
 - `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.SkipUnknownElements`. Use `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.IgnoreUnknownElements` instead.
+- `Hl7.Fhir.Serialization.ParserSettings.Default`. Use `Hl7.Fhir.Serialization.ParserSettings.CreateDefault()` instead.
 - `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset)` instead.
 - `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime?)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset?)` instead.
 - `Hl7.Fhir.Specification.Source.OriginInformation`. Use `Hl7.Fhir.Specification.Source.OriginAnnotation` instead.
@@ -74,6 +75,7 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - `Hl7.Fhir.Model.XHtml.IsValidValue(string)`. Use `Hl7.Fhir.Model.XHtml.IsValidNarrativeXhtml(string)` instead (or IsValidXml if that is more appropriate).
 - `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpWebRequest(EntryRequest, Uri, FhirClientSettings)`. Use `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpRequestMessage(EntryRequest, Uri, FhirClientSettings)` instead.
 - `Hl7.Fhir.Rest.SearchParams.FromParameters(object)`. Use `Parameters.ToSearchParameters()` method instead.
+- `Hl7.Fhir.Rest.ResourceIdentity.Endpoint`. Use `Hl7.Fhir.Rest.ResourceIdentity.BaseUri` instead.
 - `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.Default`. Use `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.CreateDefault()` instead.
 - `Hl7.Fhir.Support.Issue.PROFILE_INCOMPLETE_BINDING`. This issue will not be raised by the validator anymore. Use 'PROFILE_ELEMENTDEF_INCORRECT' instead.
 - `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromMimeVersion(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromMimeVersion(string, out FhirRelease?)` instead.
