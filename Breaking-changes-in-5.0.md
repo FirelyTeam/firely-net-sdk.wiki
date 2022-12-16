@@ -82,6 +82,10 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromCorePackageName(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromCorePackageName(string, out FhirRelease?)` instead.
 - `Hl7.Fhir.Utility.ObjectListExtensions`. This class has been removed.
 - `Hl7.FhirPath.EvaluationContext.Default`. Use `Hl7.FhirPath.EvaluationContext.CreateDefault() instead.`
+- `ResourceReferenceNotFoundException`
+- `OperationValidCodeExtensions`
+- `FhirPackageSource`
+- `CommonFhirPackageSource`
 
 ## Model (for R4 and higher)
 - The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
@@ -115,7 +119,4 @@ The names of the following valuesets clashed with properties within the classes,
 * ["http://hl7.org/fhir/ValueSet/variable-type"] = "VariableTypeCode",
 * ["http://hl7.org/fhir/ValueSet/group-measure"] = "GroupMeasureCode"
 
-## Classes moved to Common assembly
-
-The following classes/interfaces have been moved to the common assembly `Hl7.Fhir.Support.Poco`:
 
