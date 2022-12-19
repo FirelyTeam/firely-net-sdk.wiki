@@ -7,11 +7,10 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - NetStandard 2.0
 
 ## Changes in classes
-- The protected constructor of abstract class `BaseFhirClient` requires a `ModelInspector` and `fhirVersion`. The nullable parameter `IStructureDefinitionSummaryProvider` has been removed.
-- The static methods `BundleToEntryRequest.ToEntryRequest` and `BundleToEntryRequest.ToEntryRequestAsync` require a `ModelInspector` and `fhirVersion`
-- The static method `TypedEntryResponseToBundle.ToBundleEntry` requires a `ModelInspector`.
-- The class `FhirClient` is not a partial class anymore.
+- The constructor of previously abstract class `BaseFhirClient` is now public and requires a `ModelInspector` and `fhirVersion`. The nullable parameter `IStructureDefinitionSummaryProvider` has been removed.
+- The classes `BundleToEntryRequest`, `TypedEntryResponseToBundle`, `EntryRequest`, `EntryRequestHeaders`, `EntryResponse`, `TypedEntryResponse`, `EntryToTypedEntryExtensions`, `EntryToHttpExtensions`, `HttpToEntryExtensions` and `TypedEntryResponseToBundle` have been made internal. They exposed internal details about the FhirClient and should never have been public.
 - The default parameter `IStructureDefinitionSummaryProvider provider` of all the constructors of `FhirClient` have been removed.
+- We have added nullability annotations to `BaseFhirClient` and `FhirClient`, which means you may get compiler errors about the fact that most functions on these classes return a *nullable* resource, which may have gone unhandled until now. These functions return null when the operation resulted in an `OperationOutcome` instead of the expected resource type. In such cases, check `LastResult` for the OperationOutcome.
 - Obsolete members of `FhirClient` have been removed (use the `FhirClient.Settings` property or the settings argument in the constructor instead):
   - `VerifyFhirVersion`
   - `PreferredFormat` 
