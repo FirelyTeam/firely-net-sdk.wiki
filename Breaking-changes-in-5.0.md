@@ -45,6 +45,7 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
 - The `FindConceptMaps()` and `FindConceptMapsAsync()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
 - FhirPath's `ExpressionVisitor` has been simplified, it no longer requires a `SymbolTable` arguments to `Accept` and the `Visit` methods.
+- The public class `SemVersion` has been made internal. If you want to keep using this functionality we recommend to use the external `Semver` NuGet package.
 
 ## Removed obsolete members
 - `Hl7.Fhir.Model.ElementDefinitionExtensions.GetDeclaredProfiles(TypeRefComponent)`. Use `ElementDefinition.TypeRefComponent.GetTypeProfile()` instead.
