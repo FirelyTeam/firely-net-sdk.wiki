@@ -11,20 +11,6 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - The classes `BundleToEntryRequest`, `TypedEntryResponseToBundle`, `EntryRequest`, `EntryRequestHeaders`, `EntryResponse`, `TypedEntryResponse`, `EntryToTypedEntryExtensions`, `EntryToHttpExtensions`, `HttpToEntryExtensions` and `TypedEntryResponseToBundle` have been made internal. They exposed internal details about the FhirClient and should never have been public.
 - The default parameter `IStructureDefinitionSummaryProvider provider` of all the constructors of `FhirClient` have been removed.
 - We have added nullability annotations to `BaseFhirClient` and `FhirClient`, which means you may get compiler errors about the fact that most functions on these classes return a *nullable* resource, which may have gone unhandled until now. These functions return null when the operation resulted in an `OperationOutcome` instead of the expected resource type. In such cases, check `LastResult` for the OperationOutcome.
-- Obsolete members of `FhirClient` have been removed (use the `FhirClient.Settings` property or the settings argument in the constructor instead):
-  - `VerifyFhirVersion`
-  - `PreferredFormat` 
-  - `UseFormatParam` 
-  - `Timeout`
-  - `ReturnFullResource`
-  - `PreferredReturn`
-  - `PreferredParameterHandling`
-  - `PreferCompressedResponses` 
-  - `CompressRequestBody`
-  - `ParserSettings`
-  - `OnBeforeRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
-  - `OnAfterResponseRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
-- Obsolete class `LegacyFhirClient` has been removed.
 - The constructor of classes `BaseFhirParser` and `BaseFhirSerializer` requires a `ModelInspector`.
 - The protected methods `BaseFhirParser.MakeElementStack` are not static anymore.
 - `ModelInfo.ConformanceResources` and `ModelInfo.ConformanceResourceTypes` have been removed.
@@ -46,6 +32,43 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - FhirPath's `ExpressionVisitor` has been simplified, it no longer requires a `SymbolTable` arguments to `Accept` and the `Visit` methods.
 - The public class `SemVersion` has been made internal. If you want to keep using this functionality we recommend to use the external `Semver` NuGet package.
 - The public class `ProfileReference` has been removed. All functionality has been moved to `Canonical`. 
+- UriParamList.FromUri has been removed - it always returned null
+
+## Changes specific to the FhirClient
+The FhirClient is one of the oldest parts of the SDK and is showing its age (both on the public interface and inside). We have started a gradual renovation process, which includes the following:
+
+* Adding support for CancellationTokens (done)
+* Better alignment with HttpMessageHandler/HttpMessageContent and testability (scheduled for 5.1)
+* Making it possible to mock the FhirClient (done - we have made all its methods are now virtual).
+* Making it possible to switch to another (read: the newer) serializer.
+
+### We have started to remove obsolete members:
+These members have been removed, you can use the `FhirClient.Settings` property or the settings argument in the constructor instead:
+  - `VerifyFhirVersion`
+  - `PreferredFormat` 
+  - `UseFormatParam` 
+  - `Timeout`
+  - `ReturnFullResource`
+  - `PreferredReturn`
+  - `PreferredParameterHandling`
+  - `PreferCompressedResponses` 
+  - `CompressRequestBody`
+  - `ParserSettings`
+  - `OnBeforeRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
+  - `OnAfterResponseRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
+
+### Obsolete class `LegacyFhirClient` has been removed.
+
+### The public interface has been cleaned up to be able to renovate the internals
+Some classes were exposed that are blocking us from refactoring the client, while at the same time they don't provide a lot of functionality for general use:
+
+* BaseFhirClient's property HttpClientRequester Requester { get; init; } went from protected to internal.
+* Its protected constructor has been replaced by multiple public constructor.
+* BaseFhirClient is no longer abstract.
+* BundleToEntryRequest, EntryRequest, EntryRequestHeaders, EntryResponse and TypedEntryResponse are now internal.
+* Extension classes EntryToTypedEntryExtensions, HttpToEntryExtensions and TypedEntryResponseToBundle are now internal
+* WebRequestExtensions has been removed (all methods were already internal)
+
 
 ## Removed obsolete members
 - `Hl7.Fhir.Model.ElementDefinitionExtensions.GetDeclaredProfiles(TypeRefComponent)`. Use `ElementDefinition.TypeRefComponent.GetTypeProfile()` instead.
