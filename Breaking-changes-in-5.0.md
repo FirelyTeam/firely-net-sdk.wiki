@@ -17,8 +17,9 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 -  `ModelInfo.FhirCoreProfileBaseUri` has been removed. Use now `Canonical.FHIR_CORE_PROFILE_BASE_URI`.
 - Obsolete  members `ModelInfo.IsProfiledQuantity` and `ModelInfoExtensions.GetCollectionName` have been removed.
 - Partial class `ModelInfo' is not static anymore.
+- `SchemaCollection` has been removed
 - `ValidationSettings.XsdSchemaCollection` is now of type `XmlSchemaSet` instead of `SchemaCollection`.
-- `SchemaCollection(IArtifactSource)` is marked as obsolete, and the constructor will now get the schema from the embedded resource, disregarding the `IArtifactSource` argument completely.
+- `IncorrectElementDefinitionException` has been removed
 - Interface `IConformanceSource` is now derived from `ICommonConformanceSource`. And `IConformanceSource.FindCodeSystemByValueSet(string)` has been moved to this new interface `ICommonConformanceSource`.
 - Obsolete extension methods of `ResourceResolverExtensions` has been removed: `FindExtensionDefinition`, `FindStructureDefinition`, `FindStructureDefinitionForCoreType` and `FindValueSet`.
 - The constructor of `ProfileAssertion` and `ProfilePreprocessor` require now a `ModelInspector` as a parameter.
