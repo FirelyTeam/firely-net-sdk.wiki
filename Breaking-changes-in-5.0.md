@@ -44,7 +44,7 @@ The FhirClient is one of the oldest parts of the SDK and is showing its age (bot
 
 * Adding support for CancellationTokens (done)
 * Better alignment with HttpMessageHandler/HttpMessageContent and testability (scheduled for 5.1)
-* Making it possible to mock the FhirClient (done - we have made all its methods are now virtual).
+* Making it possible to mock the FhirClient (done - we have made all its methods now virtual).
 * Making it possible to switch to another (read: the newer) serializer.
 
 ### We have started to remove obsolete members:
