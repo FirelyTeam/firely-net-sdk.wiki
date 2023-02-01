@@ -137,12 +137,10 @@ Some classes were exposed that are blocking us from refactoring the client, whil
 - Enum `ElementDefinition.ConstraintSeverity` has been moved to `Template-Bindings.cs`. 
 - Description of `Money` values has been corrected (diacritics)
 - The class Hl7.Fhir.Model.RelatedArtifact has been moved to Conformance library
-- ElementDefinition.constraint.Requirements is now of type Markdown instead of string.
-- ElementDefinition.constraint.RequirementElement has been removed.
-- ElementDefinition.binding.Description is now of type Markdown instead of string.
-- ElementDefinition.binding.DescriptionElement has been removed.
-- ElementDefinition.mapping.Comment is now of type Markdown instead of string.
-- ElementDefinition.mapping.CommentElement has been removed.
+- ElementDefinition.constraint.RequirementsElement is now of type Markdown instead of FhirString.
+- ElementDefinition.binding.DescriptionElement is now of type Markdown instead of FhirString.
+- ElementDefinition.mapping.CommentElement is now of type Markdown instead of FhirString.
+- Elements that are of type Markdown now are treated as primitives: they have both a primitive (of type string) and an `Element` property of type Markdown.
 
 ## Model (for R5 and higher)
 - RelatedArtifact.UrlElement has been removed from the spec. The property is still available in RelatedArtifact, but should not be used in R5.
@@ -150,6 +148,8 @@ Some classes were exposed that are blocking us from refactoring the client, whil
 - ElementDefinition.constraint.xpath has been removed from the spec. The property is still available in ElementDefinition, but should not be used in R5.
 - ValueSet.scope.focus has been removed from the spec. The property is still available in ValueSet, but should not be used in R5.
 - Obsolete NamingSystem Purpose/Experimental/ExperimentalElement properties have been removed.
+- `Signature.who[x]` and `Signature.onBehalfOf[x]` are no longer choice types in the R5 HL7 spec, however for backwards compatibility in the shared code of the SDK, we have decided to keep the type of these elements the same as they were (`DataType`), even though from R5 on this can only be a `ResourceReference`.
+
 
 ## ValueSets/enums update
 Over the last year we have discovered that we have generated `enum` names that were not capitalized. This has been corrected. This means the following enums have had their names capitalized:
