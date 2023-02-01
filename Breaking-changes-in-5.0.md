@@ -1,3 +1,17 @@
+## Content
+- [Behavior](#behavior)
+- [Target Framework](#target-framework)
+- [Changes in classes](#changes-in-classes)
+- [Changes specific to the FhirClient](#changes-specific-to-the-fhirclient)
+  * [We have started to remove obsolete members:](#we-have-started-to-remove-obsolete-members-)
+  * [Obsolete class `LegacyFhirClient` has been removed.](#obsolete-class--legacyfhirclient--has-been-removed)
+  * [The public interface has been cleaned up to be able to renovate the internals](#the-public-interface-has-been-cleaned-up-to-be-able-to-renovate-the-internals)
+- [Removed obsolete members](#removed-obsolete-members)
+- [Model (for R3 and higher)](#model--for-r3-and-higher-)
+- [Model (for R4 and higher)](#model--for-r4-and-higher-)
+- [Model (for R5 and higher)](#model--for-r5-and-higher-)
+- [ValueSets/enums update](#valuesets-enums-update)
+
 ## Behavior
 - When you serialize a FHIR resource with the option `summary != SummaryType.False` then we add now 2 Meta tags in the resource: one for the context STU3 and one for the context R4 and higher.
 
