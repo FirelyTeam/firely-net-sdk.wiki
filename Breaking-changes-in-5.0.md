@@ -16,10 +16,10 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - `ModelInfo.ConformanceResources` and `ModelInfo.ConformanceResourceTypes` have been removed.
 -  `ModelInfo.FhirCoreProfileBaseUri` has been removed. Use now `Canonical.FHIR_CORE_PROFILE_BASE_URI`.
 - Obsolete  members `ModelInfo.IsProfiledQuantity` and `ModelInfoExtensions.GetCollectionName` have been removed.
-- Partial class `ModelInfo' is not static anymore.
+- Partial class `ModelInfo` is not static anymore.
 - `SchemaCollection` has been removed
 - `ValidationSettings.XsdSchemaCollection` is now of type `XmlSchemaSet` instead of `SchemaCollection`.
-- `IncorrectElementDefinitionException` has been removed
+- `IncorrectElementDefinitionException` has been removed.
 - Interface `IConformanceSource` is now derived from `ICommonConformanceSource`. And `IConformanceSource.FindCodeSystemByValueSet(string)` has been moved to this new interface `ICommonConformanceSource`.
 - Obsolete extension methods of `ResourceResolverExtensions` has been removed: `FindExtensionDefinition`, `FindStructureDefinition`, `FindStructureDefinitionForCoreType` and `FindValueSet`.
 - The constructor of `ProfileAssertion` and `ProfilePreprocessor` require now a `ModelInspector` as a parameter.
@@ -34,9 +34,9 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - The public class `SemVersion` has been made internal. If you want to keep using this functionality we recommend to use the external `Semver` NuGet package.
 - The public class `ProfileReference` has been removed. All functionality has been moved to `Canonical`. 
 - UriParamList.FromUri has been removed - it always returned null
-- The regex pattern for Base64Binary was updated.
-- The regex pattern for FhirDateTime, Instant, Time was updated.
-- the regex pattern for Markdown was updated.
+- The regex pattern for `Base64Binary` was updated.
+- The regex pattern for `hirDateTime`, `Instant`, `Time` was updated.
+- the regex pattern for `Markdown` was updated.
 - CodeSystemContentMode has been moved out of the CodeSystem class and is now a top-level enum (it is re-used in TerminologyCapabilities).
 
 ## Changes specific to the FhirClient
