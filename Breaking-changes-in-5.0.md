@@ -1,19 +1,15 @@
 ## Content
-- [Behavior](#behavior)
 - [Target Framework](#target-framework)
 - [Changes in classes](#changes-in-classes)
+- [Behavior](#behavior)
 - [Changes specific to the FhirClient](#changes-specific-to-the-fhirclient)
-  * [We have started to remove obsolete members:](#we-have-started-to-remove-obsolete-members-)
-  * [Obsolete class `LegacyFhirClient` has been removed.](#obsolete-class--legacyfhirclient--has-been-removed)
-  * [The public interface has been cleaned up to be able to renovate the internals](#the-public-interface-has-been-cleaned-up-to-be-able-to-renovate-the-internals)
-- [Removed obsolete members](#removed-obsolete-members)
+  * [Remove obsolete members:](#removed-obsolete-members-)
+  * [The public interface has been cleaned](#the-public-interface-has-been-cleaned)
 - [Model (for R3 and higher)](#model--for-r3-and-higher-)
 - [Model (for R4 and higher)](#model--for-r4-and-higher-)
 - [Model (for R5 and higher)](#model--for-r5-and-higher-)
-- [ValueSets/enums update](#valuesets-enums-update)
-
-## Behavior
-- When you serialize a FHIR resource with the option `summary != SummaryType.False` then we add now 2 Meta tags in the resource: one for the context STU3 and one for the context R4 and higher.
+- [ValueSets and enums updates](#valuesets-and-enums-updates)
+- [Removed obsolete members](#removed-obsolete-members)
 
 ## Target Framework
 This version of the SDK no longer supports .NET Framework 4.5.2. The following framework are supported:
@@ -53,6 +49,9 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - the regex pattern for `Markdown` was updated.
 - CodeSystemContentMode has been moved out of the CodeSystem class and is now a top-level enum (it is re-used in TerminologyCapabilities).
 
+## Behavior
+- When you serialize a FHIR resource with the option `summary != SummaryType.False` then we add now 2 Meta tags in the resource: one for the context STU3 and one for the context R4 and higher.
+
 ## Changes specific to the FhirClient
 The FhirClient is one of the oldest parts of the SDK and is showing its age (both on the public interface and inside). We have started a gradual renovation process, which includes the following:
 
@@ -61,7 +60,7 @@ The FhirClient is one of the oldest parts of the SDK and is showing its age (bot
 * Making it possible to mock the FhirClient (done - we have made all its methods now virtual).
 * Making it possible to switch to another (read: the newer) serializer.
 
-### We have started to remove obsolete members:
+### Remove obsolete members:
 These members have been removed, you can use the `FhirClient.Settings` property or the settings argument in the constructor instead:
   - `VerifyFhirVersion`
   - `PreferredFormat` 
@@ -76,9 +75,9 @@ These members have been removed, you can use the `FhirClient.Settings` property 
   - `OnBeforeRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
   - `OnAfterResponseRequest`: add a `HttpClientEventHandler` or another `HttpMessageHandler` to the constructor to use this functionality
 
-### Obsolete class `LegacyFhirClient` has been removed.
+Obsolete class `LegacyFhirClient` has been removed.
 
-### The public interface has been cleaned up to be able to renovate the internals
+### The public interface has been cleaned
 Some classes were exposed that are blocking us from refactoring the client, while at the same time they don't provide a lot of functionality for general use:
 
 * BaseFhirClient's property HttpClientRequester Requester { get; init; } went from protected to internal.
@@ -124,8 +123,7 @@ Some classes were exposed that are blocking us from refactoring the client, whil
 - Obsolete NamingSystem Purpose/Experimental/ExperimentalElement properties have been removed.
 - `Signature.who[x]` and `Signature.onBehalfOf[x]` are no longer choice types in the R5 HL7 spec, however for backwards compatibility in the shared code of the SDK, we have decided to keep the type of these elements the same as they were (`DataType`), even though from R5 on this can only be a `ResourceReference`.
 
-
-## ValueSets/enums update
+## ValueSets and enums updates
 Over the last year we have discovered that we have generated `enum` names that were not capitalized. This has been corrected. This means the following enums have had their names capitalized:
 
 * (R3) Sequence.qualityType, Sequence.repositoryType
@@ -137,15 +135,16 @@ Over the last year we have discovered that we have generated `enum` names that w
 
 The names of the following valuesets clashed with properties within the classes, which meant we had properties which names ended with an underscore. This has been corrected for the following valuesets:
 
-* ["http://hl7.org/fhir/ValueSet/characteristic-combination"] = "CharacteristicCombinationCode",
-* ["http://hl7.org/fhir/ValueSet/claim-use"] = "ClaimUseCode",
-* ["http://hl7.org/fhir/ValueSet/content-type"] = "ContentTypeCode",
-* ["http://hl7.org/fhir/ValueSet/exposure-state"] = "ExposureStateCode",
-* ["http://hl7.org/fhir/ValueSet/verificationresult-status"] = "StatusCode",
-* ["http://terminology.hl7.org/ValueSet/v3-Confidentiality"] = "ConfidentialityCode",
-* ["http://hl7.org/fhir/ValueSet/variable-type"] = "VariableTypeCode",
-* ["http://hl7.org/fhir/ValueSet/group-measure"] = "GroupMeasureCode"
-
+| ValueSet | Corresponding (new) enum |
+| --- | --- |
+| http://hl7.org/fhir/ValueSet/characteristic-combination | CharacteristicCombinationCode |
+| http://hl7.org/fhir/ValueSet/claim-use | ClaimUseCode |
+| http://hl7.org/fhir/ValueSet/content-type | ContentTypeCode |
+| http://hl7.org/fhir/ValueSet/exposure-state | ExposureStateCode |
+| http://hl7.org/fhir/ValueSet/verificationresult-status | StatusCode |
+| http://terminology.hl7.org/ValueSet/v3-Confidentiality | ConfidentialityCode |
+| http://hl7.org/fhir/ValueSet/variable-type | VariableTypeCode |
+| http://hl7.org/fhir/ValueSet/group-measure | GroupMeasureCode |
 
 ## Removed obsolete members
 
