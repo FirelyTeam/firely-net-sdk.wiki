@@ -1,13 +1,15 @@
 ## Content
 - [Target Framework](#target-framework)
 - [Changes in classes](#changes-in-classes)
+  * [Model changes for R3 and higher](#model-changes-for-r3-and-higher)
+  * [Model changes for R4 and higher](#model-changes-for-r4-and-higher)
+  * [Model changes for R5 and higher](#model-changes-for-r5-and-higher)
+  * [Other changes](#other-changes)
 - [Behavior](#behavior)
 - [Changes specific to the FhirClient](#changes-specific-to-the-fhirclient)
-  * [Remove obsolete members:](#removed-obsolete-members-)
+  * [Obsolete members removed](#obsolete-members-removed)
   * [The public interface has been cleaned](#the-public-interface-has-been-cleaned)
-- [Model (for R3 and higher)](#model--for-r3-and-higher-)
-- [Model (for R4 and higher)](#model--for-r4-and-higher-)
-- [Model (for R5 and higher)](#model--for-r5-and-higher-)
+
 - [ValueSets and enums updates](#valuesets-and-enums-updates)
 - [Removed obsolete members](#removed-obsolete-members)
 
@@ -17,6 +19,44 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - NetStandard 2.0
 
 ## Changes in classes
+
+
+
+### Model changes for R3 and higher
+- Methods ConceptMap.SourceAsString() and ConceptMap.TargetAsString() are removed
+- The class Hl7.Fhir.Model.Attachment moved to the library Base.
+- Hl7.Fhir.Model.Attachment.UrlElement is now of type FhirUri instead of FhirUrl.
+- DomainResource.modifierExtension is a summary element now.
+- Hl7.Fhir.Model.Signature
+- Cardinality of Signature.type is now 0..* (was 1..*)
+- Cardinality of Signature.when is now 0..1 (was 1..1)
+- Cardinality of Signature.who is now 0..1 (was 1..1)
+
+### Model changes for R4 and higher
+- The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
+- The type of `CapabilityStatement.TypeElement` has been changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
+- The `AllowedTypes` attribute has been removed from the following properties:
+  - `ElementDefinition.Value`
+  - `ElementDefinition.DefaultValue`  
+  - `ElementDefinition.Pattern`
+  - `ElementDefinition.Fixed`   
+- Enum `ElementDefinition.ConstraintSeverity` has been moved to `Template-Bindings.cs`. 
+- Description of `Money` values has been corrected (diacritics)
+- The class Hl7.Fhir.Model.RelatedArtifact has been moved to Conformance library
+- ElementDefinition.constraint.RequirementsElement is now of type Markdown instead of FhirString.
+- ElementDefinition.binding.DescriptionElement is now of type Markdown instead of FhirString.
+- ElementDefinition.mapping.CommentElement is now of type Markdown instead of FhirString.
+- Elements that are of type Markdown now are treated as primitives: they have both a primitive (of type string) and an `Element` property of type Markdown.
+
+### Model changes for R5 and higher
+- RelatedArtifact.UrlElement has been removed from the spec. The property is still available in RelatedArtifact, but should not be used in R5.
+- The enum value ElementDefinition.DiscriminatorType.Pattern has been deprecated for R5. Do not use this enum value for R5.
+- ElementDefinition.constraint.xpath has been removed from the spec. The property is still available in ElementDefinition, but should not be used in R5.
+- ValueSet.scope.focus has been removed from the spec. The property is still available in ValueSet, but should not be used in R5.
+- Obsolete NamingSystem Purpose/Experimental/ExperimentalElement properties have been removed.
+- `Signature.who[x]` and `Signature.onBehalfOf[x]` are no longer choice types in the R5 HL7 spec, however for backwards compatibility in the shared code of the SDK, we have decided to keep the type of these elements the same as they were (`DataType`), even though from R5 on this can only be a `ResourceReference`.
+
+### Other changes
 - The constructor of previously abstract class `BaseFhirClient` is now public and requires a `ModelInspector` and `fhirVersion`. The nullable parameter `IStructureDefinitionSummaryProvider` has been removed.
 - The classes `BundleToEntryRequest`, `TypedEntryResponseToBundle`, `EntryRequest`, `EntryRequestHeaders`, `EntryResponse`, `TypedEntryResponse`, `EntryToTypedEntryExtensions`, `EntryToHttpExtensions`, `HttpToEntryExtensions` and `TypedEntryResponseToBundle` have been made internal. They exposed internal details about the FhirClient and should never have been public.
 - The default parameter `IStructureDefinitionSummaryProvider provider` of all the constructors of `FhirClient` have been removed.
@@ -39,13 +79,12 @@ This version of the SDK no longer supports .NET Framework 4.5.2. The following f
 - The type of property `TranslateParameters.ConceptMap` has been changed from `ConceptMap` to `Resource`.
 - The type of the parameter `conceptMap` in `TranslateParameters` has been changed from `ConceptMap` to `Resource`.
 - The public method `ElementDefinitionExtensions.PrimaryTypeCode` has been changed to `GetTypeCode()` and the return type is now `string?`.
-- The `FindConceptMaps()` and `FindConceptMapsAsync()` methods in `FhirPackageSource` and `CommonFhirPackageSource` will now return an empty list, not null when no items are found (this was the original intention of the interface, but was implemented incorrrectly).
 - FhirPath's `ExpressionVisitor` has been simplified, it no longer requires a `SymbolTable` arguments to `Accept` and the `Visit` methods.
 - The public class `SemVersion` has been made internal. If you want to keep using this functionality we recommend to use the external `Semver` NuGet package.
 - The public class `ProfileReference` has been removed. All functionality has been moved to `Canonical`. 
 - UriParamList.FromUri has been removed - it always returned null
 - The regex pattern for `Base64Binary` was updated.
-- The regex pattern for `hirDateTime`, `Instant`, `Time` was updated.
+- The regex pattern for `FhirDateTime`, `Instant`, `Time` was updated.
 - the regex pattern for `Markdown` was updated.
 - CodeSystemContentMode has been moved out of the CodeSystem class and is now a top-level enum (it is re-used in TerminologyCapabilities).
 
@@ -60,7 +99,7 @@ The FhirClient is one of the oldest parts of the SDK and is showing its age (bot
 * Making it possible to mock the FhirClient (done - we have made all its methods now virtual).
 * Making it possible to switch to another (read: the newer) serializer.
 
-### Remove obsolete members:
+### Obsolete members removed
 These members have been removed, you can use the `FhirClient.Settings` property or the settings argument in the constructor instead:
   - `VerifyFhirVersion`
   - `PreferredFormat` 
@@ -88,40 +127,6 @@ Some classes were exposed that are blocking us from refactoring the client, whil
 * WebRequestExtensions has been removed (all methods were already internal)
 
 
-
-## Model (for R3 and higher)
-- Methods ConceptMap.SourceAsString() and ConceptMap.TargetAsString() are removed
-- The class Hl7.Fhir.Model.Attachment moved to the library Base.
-- Hl7.Fhir.Model.Attachment.UrlElement is now of type FhirUri instead of FhirUrl.
-- DomainResource.modifierExtension is a summary element now.
-- Hl7.Fhir.Model.Signature
-- Cardinality of Signature.type is now 0..* (was 1..*)
-- Cardinality of Signature.when is now 0..1 (was 1..1)
-- Cardinality of Signature.who is now 0..1 (was 1..1)
-
-## Model (for R4 and higher)
-- The type of `CapabilityStatement.Type` has been changed to `string?` (was `ResourceType?`)
-- The type of `CapabilityStatement.TypeElement` has been changed to `Code` (was `Code<Hl7.Fhir.Model.ResourceType>`)
-- The `AllowedTypes` attribute has been removed from the following properties:
-  - `ElementDefinition.Value`
-  - `ElementDefinition.DefaultValue`  
-  - `ElementDefinition.Pattern`
-  - `ElementDefinition.Fixed`   
-- Enum `ElementDefinition.ConstraintSeverity` has been moved to `Template-Bindings.cs`. 
-- Description of `Money` values has been corrected (diacritics)
-- The class Hl7.Fhir.Model.RelatedArtifact has been moved to Conformance library
-- ElementDefinition.constraint.RequirementsElement is now of type Markdown instead of FhirString.
-- ElementDefinition.binding.DescriptionElement is now of type Markdown instead of FhirString.
-- ElementDefinition.mapping.CommentElement is now of type Markdown instead of FhirString.
-- Elements that are of type Markdown now are treated as primitives: they have both a primitive (of type string) and an `Element` property of type Markdown.
-
-## Model (for R5 and higher)
-- RelatedArtifact.UrlElement has been removed from the spec. The property is still available in RelatedArtifact, but should not be used in R5.
-- The enum value ElementDefinition.DiscriminatorType.Pattern has been deprecated for R5. Do not use this enum value for R5.
-- ElementDefinition.constraint.xpath has been removed from the spec. The property is still available in ElementDefinition, but should not be used in R5.
-- ValueSet.scope.focus has been removed from the spec. The property is still available in ValueSet, but should not be used in R5.
-- Obsolete NamingSystem Purpose/Experimental/ExperimentalElement properties have been removed.
-- `Signature.who[x]` and `Signature.onBehalfOf[x]` are no longer choice types in the R5 HL7 spec, however for backwards compatibility in the shared code of the SDK, we have decided to keep the type of these elements the same as they were (`DataType`), even though from R5 on this can only be a `ResourceReference`.
 
 ## ValueSets and enums updates
 Over the last year we have discovered that we have generated `enum` names that were not capitalized. This has been corrected. This means the following enums have had their names capitalized:
