@@ -89,46 +89,6 @@ Some classes were exposed that are blocking us from refactoring the client, whil
 * WebRequestExtensions has been removed (all methods were already internal)
 
 
-## Removed obsolete members
-- `Hl7.Fhir.Model.ElementDefinitionExtensions.GetDeclaredProfiles(TypeRefComponent)`. Use `ElementDefinition.TypeRefComponent.GetTypeProfile()` instead.
-- `Hl7.Fhir.ElementModel.ElementNode.Clone()`. Use `Hl7.Fhir.ElementModel.ElementNode.ShallowCopy()` instead.
-- `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTime(DateTimeOffset)`. Use `Hl7.Fhir.ElementModel.Types.DateTime.FromDateTimeOffset(DateTimeOffset)` instead.
-- `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.SkipUnknownElements`. Use `Hl7.Fhir.Serialization.FhirXmlSerializationSettings.IgnoreUnknownElements` instead.
-- `Hl7.Fhir.Serialization.ParserSettings.Default`. Use `Hl7.Fhir.Serialization.ParserSettings.CreateDefault()` instead.
-- `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset)` instead.
-- `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTime?)`. Use `Hl7.Fhir.Support.DateExtensions.ToFhirDateTime(DateTimeOffset?)` instead.
-- `Hl7.Fhir.Specification.Source.OriginInformation`. Use `Hl7.Fhir.Specification.Source.OriginAnnotation` instead.
-- `Hl7.Fhir.Specification.Snapshot.SnapshotGeneratorSettings.Default`. Use ``Hl7.Fhir.Specification.Snapshot.SnapshotGeneratorSettings.CreateDefault()` instead.
-- `Hl7.Fhir.Specification.Source.ConformanceSummaryProperties.GetConformanceStatus(IArtifactSummaryPropertyBag)`. Use `Hl7.Fhir.Specification.Source.ConformanceSummaryProperties.GetPublicationStatus(IArtifactSummaryPropertyBag)` instead.
-- `Hl7.Fhir.Specification.Source.DirectorySource(bool)`. Use `Hl7.Fhir.Specification.Source.DirectorySource(DirectorySourceSettings)` instead.
-- `Hl7.Fhir.Specification.Source.DirectorySource(string, bool)`. Use `Hl7.Fhir.Specification.Source.DirectorySource(DirectorySourceSettings)` instead.
-- `Hl7.Fhir.Introspection.ClassMapping.AddMappingForType(Type. FhirRelease, ClassMapping)`.
-- `Hl7.Fhir.Introspection.ClassMapping.DeclaredType`.
-- `Hl7.Fhir.Introspection.ClassMapping.Create(Type)`. Use `Hl7.Fhir.Introspection.ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)` instead.
-- `Hl7.Fhir.Introspection.ClassMapping.IsMappableType(Type)`. Use `Hl7.Fhir.Introspection.ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)` instead.
-- `Hl7.Fhir.Introspection.FhirVersionDependentExtensions.AppliesToVersion(IFhirVersionDependent, FhirRelease)`. Use `Hl7.Fhir.Introspection.FhirVersionDependentExtensions.AppliesToRelease(Attribute, FhirRelease)` instead.
-- `Hl7.Fhir.Introspection.PropertyMapping.ElementType`. Use `Hl7.Fhir.Introspection.PropertyMapping.ImplementingType` instead.
-- `Hl7.Fhir.Introspection.PropertyMapping.IsResourceChoice`.
-- `Hl7.Fhir.Introspection.PropertyMapping.Create(PropertyInfo, ClassMapping, FhirRelease)`. Use `Hl7.Fhir.Introspection.PropertyMapping.TryCreate(PropertyInfo, out PropertyMapping?, ClassMapping, FhirRelease)` instead.
-- `Hl7.Fhir.Model.Date.ToDateTime()`. Use `Hl7.Fhir.Model.Date.ToDateTimeOffset()` instead.
-- `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTime)`. Use `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(DateTimeOffset)` instead.
-- `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(int, int, int, int, int, int)`. Use `Hl7.Fhir.Model.FhirDateTime.FhirDateTime(int, int, int, int, int, int, TimeSpan)` instead.
-- `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan?)`. Use `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan)` instead.
-- `Hl7.Fhir.Model.FhirDateTime.ToDateTime()`. Use `Hl7.Fhir.Model.FhirDateTime.ToDateTimeOffset(TimeSpan)` instead.
-- `Hl7.Fhir.Model.XHtml.IsValidValue(string)`. Use `Hl7.Fhir.Model.XHtml.IsValidNarrativeXhtml(string)` instead (or IsValidXml if that is more appropriate).
-- `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpWebRequest(EntryRequest, Uri, FhirClientSettings)`. Use `Hl7.Fhir.Rest.EntryToHttpExtensions.ToHttpRequestMessage(EntryRequest, Uri, FhirClientSettings)` instead.
-- `Hl7.Fhir.Rest.SearchParams.FromParameters(object)`. Use `Parameters.ToSearchParameters()` method instead.
-- `Hl7.Fhir.Rest.ResourceIdentity.Endpoint`. Use `Hl7.Fhir.Rest.ResourceIdentity.BaseUri` instead.
-- `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.Default`. Use `Hl7.Fhir.Specification.Terminology.ValueSetExpanderSettings.CreateDefault()` instead.
-- `Hl7.Fhir.Support.Issue.PROFILE_INCOMPLETE_BINDING`. This issue will not be raised by the validator anymore. Use 'PROFILE_ELEMENTDEF_INCORRECT' instead.
-- `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromMimeVersion(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromMimeVersion(string, out FhirRelease?)` instead.
-- `Hl7.Fhir.Utility.FhirReleaseParser.TryFhirReleaseFromCorePackageName(string, out FhirRelease?)`. Use `Hl7.Fhir.Utility.FhirReleaseParser.TryGetFhirReleaseFromCorePackageName(string, out FhirRelease?)` instead.
-- `Hl7.Fhir.Utility.ObjectListExtensions`. This class has been removed.
-- `Hl7.FhirPath.EvaluationContext.Default`. Use `Hl7.FhirPath.EvaluationContext.CreateDefault() instead.`
-- `ResourceReferenceNotFoundException`
-- `OperationValidCodeExtensions`
-- `FhirPackageSource`
-- `CommonFhirPackageSource`
 
 ## Model (for R3 and higher)
 - Methods ConceptMap.SourceAsString() and ConceptMap.TargetAsString() are removed
@@ -187,3 +147,48 @@ The names of the following valuesets clashed with properties within the classes,
 * ["http://hl7.org/fhir/ValueSet/group-measure"] = "GroupMeasureCode"
 
 
+## Removed obsolete members
+
+The following obsolete member are removed in this version:
+
+| Namespace      | Element | Alternative     |
+| ---        |    ---   |          --- |
+| Hl7.Fhir.ElementModel   | ElementNode.Clone()        | ElementNode.ShallowCopy(      |
+|Hl7.Fhir.ElementModel.Types | DateTime.FromDateTime(DateTimeOffset) | DateTime.FromDateTimeOffset(DateTimeOffset)|
+|Hl7.Fhir.Introspection|ClassMapping.AddMappingForType(Type. FhirRelease, ClassMapping)||
+||ClassMapping.DeclaredType||
+||ClassMapping.Create(Type) |ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)|
+||ClassMapping.IsMappableType(Type)|ClassMapping.TryCreate(Type, ClassMapping, FhirRelease)|
+||FhirVersionDependentExtensions.AppliesToVersion(IFhirVersionDependent, FhirRelease)|FhirVersionDependentExtensions.AppliesToRelease(Attribute, FhirRelease)|
+||PropertyMapping.ElementType|PropertyMapping.ImplementingType|
+||PropertyMapping.IsResourceChoice||
+||PropertyMapping.Create(PropertyInfo, ClassMapping, FhirRelease)|PropertyMapping.TryCreate(PropertyInfo, out PropertyMapping?, ClassMapping, FhirRelease)|
+| Hl7.Fhir.Model      | ElementDefinitionExtensions.GetDeclaredProfiles(TypeRefComponent)       | ElementDefinition.TypeRefComponent.GetTypeProfile()    |
+| | Date.ToDateTime()|Date.ToDateTimeOffset()|
+||FhirDateTime.FhirDateTime(DateTime)|FhirDateTime.FhirDateTime(DateTimeOffset)|
+||FhirDateTime.FhirDateTime(int, int, int, int, int, int)|FhirDateTime.FhirDateTime(int, int, int, int, int, int, TimeSpan)|
+||FhirDateTime.ToDateTimeOffset(TimeSpan?)|FhirDateTime.ToDateTimeOffset(TimeSpan)|
+||FhirDateTime.ToDateTime()|FhirDateTime.ToDateTimeOffset(TimeSpan)|
+||XHtml.IsValidValue(string)|XHtml.IsValidNarrativeXhtml(string) (or IsValidXml if that is more appropriate)|
+|Hl7.Fhir.Rest |EntryToHttpExtensions.ToHttpWebRequest(EntryRequest, Uri, FhirClientSettings)|EntryToHttpExtensions.ToHttpRequestMessage(EntryRequest, Uri, FhirClientSettings)|
+||SearchParams.FromParameters(object)|Parameters.ToSearchParameters()|
+||ResourceIdentity.Endpoint|ResourceIdentity.BaseUri|
+|Hl7.Fhir.Serialization | FhirXmlSerializationSettings.SkipUnknownElements | FhirXmlSerializationSettings.IgnoreUnknownElements|
+| |ParserSettings.Default | ParserSettings.CreateDefault()|
+| Hl7.Fhir.Specification.Source | OriginInformation |OriginAnnotation|
+| | ConformanceSummaryProperties.GetConformanceStatus(IArtifactSummaryPropertyBag) | ConformanceSummaryProperties.GetPublicationStatus(IArtifactSummaryPropertyBag)|
+|  | DirectorySource(bool)| DirectorySource(DirectorySourceSettings)|
+||DirectorySource(string, bool)|DirectorySource(DirectorySourceSettings)|
+||FhirPackageSource | _Moved to Firely.Fhir.Packages_ |
+||CommonFhirPackageSource|_Removed_ |
+|Hl7.Fhir.Specification.Terminology|ValueSetExpanderSettings.Default|ValueSetExpanderSettings.CreateDefault()|
+||OperationValidCodeExtensions||
+|Hl7.Fhir.Specification.Snapshot | SnapshotGeneratorSettings.Default | SnapshotGeneratorSettings.CreateDefault()|
+| Hl7.Fhir.Support |DateExtensions.ToFhirDateTime(DateTime)| DateExtensions.ToFhirDateTime(DateTimeOffset)|
+| |DateExtensions.ToFhirDateTime(DateTime?) | DateExtensions.ToFhirDateTime(DateTimeOffset?)|
+|| Issue.PROFILE_INCOMPLETE_BINDING| This issue will not be raised by the validator anymore. Use 'PROFILE_ELEMENTDEF_INCORRECT' instead|
+||ResourceReferenceNotFoundException||
+|Hl7.Fhir.Utility |FhirReleaseParser.TryFhirReleaseFromMimeVersion(string, out FhirRelease?)|FhirReleaseParser.TryGetFhirReleaseFromMimeVersion(string, out FhirRelease?)|
+||FhirReleaseParser.TryFhirReleaseFromCorePackageName(string, out FhirRelease?)|FhirReleaseParser.TryGetFhirReleaseFromCorePackageName(string, out FhirRelease?)|
+||ObjectListExtensions|_This class has been removed_|
+|Hl7.FhirPath | EvaluationContext.Default|EvaluationContext.CreateDefault()|
