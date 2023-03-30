@@ -2,6 +2,7 @@ See here the roadmap for the Firely .NET SDK for the year 2023:
 
 ### 1. Update SDK to FHIR version R5 (5.0.0) 
 Update the R5 bits to the latest publication (in 5.1). Note that the biggest change will be the extension packages - this might mean we need to copy these into our `specification.zip`. 
+Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/11
 
 ### 2. Implement FhirPath functions
 A most wanted function is the `memberOf` function
