@@ -40,3 +40,5 @@ Once a reviewer is satisfied with a PR, they will approve it and merge the chang
 As the author, please ensure you provide the following information about the PR:
 - A concise title describing the new functionality or bug fix. This title will be included in the release notes.
 - Indicate which issue the PR resolves using the format: `This PR resolves #1234`.
+- A description of the new functionality or bug fix.
+- Which unit tests are created or used to prove the stability of the PR.
