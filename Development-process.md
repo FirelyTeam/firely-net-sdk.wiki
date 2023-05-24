@@ -21,11 +21,11 @@ Every Thursday morning, the SDK team holds a one-hour standup meeting to discuss
 
 ### Refinement
 
-[Provide a description of the refinement meeting here]
+[Still to come]
 
 ### Retrospective
 
-[Provide a description of the retrospective meeting here]
+[Still to come]
 
 ## Pull Request
 
@@ -42,3 +42,7 @@ As the author, please ensure you provide the following information about the PR:
 - Indicate which issue the PR resolves using the format: `This PR resolves #1234`.
 - A description of the new functionality or bug fix.
 - Which unit tests are created or used to prove the stability of the PR.
+
+## Code Style
+
+[still to come]
