@@ -1,35 +1,42 @@
 ## Introduction
 
-Welcome to the issue tracking process for the Firely Team. This document outlines how we handle bugs and enhancements reported by both our team and external GitHub users.
+Welcome to the issue tracking and pull request (PR) process for the Firely Team. This document provides an overview of how we handle issues, meetings, and PRs within our development workflow.
 
 ## Issues
 
-When we refer to "issues," we are referring to bugs or enhancements that are identified within our code base. These issues can be reported by the Firely team or any external GitHub user. To report an issue, please navigate to the [issues tab](https://github.com/FirelyTeam/firely-net-sdk/issues) on our GitHub repository and click on the "New Issue" button. You will then be presented with two options:
+When we mention "issues," we are referring to bugs or enhancements that are identified within our code base. These issues can be reported by the Firely team or any external GitHub user. To report an issue, please visit the [issues tab](https://github.com/FirelyTeam/firely-net-sdk/issues) on our GitHub repository and click on the "New Issue" button. You will be presented with two options:
 
-1. Bug report: Use this option if something within the code is not functioning as expected.
+1. Bug report: Select this option if there is unexpected behavior or malfunctioning code.
 2. Feature request: Choose this option if you have a new idea or suggestion for our code base.
 
-Once an issue is reported, it is automatically added to our GitHub project board's backlog, which can be found [here](https://github.com/orgs/FirelyTeam/projects/6). It is the responsibility of the SDK team to review, accept, and prioritize these issues accordingly.
+Once an issue is reported, it is automatically added to our GitHub project board's backlog, which can be accessed [here](https://github.com/orgs/FirelyTeam/projects/6). The SDK team is responsible for reviewing, accepting, and prioritizing these issues accordingly.
 
-Issues that are indicated with the _Firely Favorite_ label will have priority above other issues. This label can only be set by a member of the Firely team.
+Issues labeled as "Firely Favorite" will receive priority over other issues. Only members of the Firely team can assign this label.
 
-## Meetings 
+## Meetings
+
 ### Standup
-Every week on Thursday morning the SDK team has 1 hour standup, where we discuss the process of the current sprint and 
+
+Every Thursday morning, the SDK team holds a one-hour standup meeting to discuss the progress of the current sprint and any related updates.
 
 ### Refinement
 
+[Provide a description of the refinement meeting here]
+
 ### Retrospective
 
+[Provide a description of the retrospective meeting here]
+
 ## Pull Request
-For every change to the `develop` branch there have to be a pull request (PR). When a pull request (PR) is ready, it can be reviewed and merged by another member of the SDK team immediately. However, if a PR is in draft status, you can ignore it as a reviewer. The author will remove the draft status when they believe the PR is ready for production and should be reviewed.
 
-For small PRs that you would like to have reviewed promptly (because you're waiting on them), please inform us in the firely-net-sdk-standup Slack channel.
+Every change made to the `develop` branch must go through a pull request (PR) process. When a PR is ready, it can be reviewed and merged by another member of the SDK team. However, if a PR is marked as a draft, reviewers can disregard it. The author will remove the draft status when they believe the PR is ready for production and requires review.
 
-When the reviewer is not satisfied or needs extra information, he/she will inform the author by setting the PR to _Request Changes_ state. This is the trigger for the author of the PR to change his/her PR.
+If you have small PRs that require prompt review (due to waiting on them), please notify us in the firely-net-sdk-standup Slack channel.
 
-When the reviewer is content with the PR, he/she approves the PR and merge the changes into the target branch (mostly `develop`).
+When a reviewer is dissatisfied with or requires additional information regarding a PR, they will set the PR to the "Request Changes" state. This prompts the author of the PR to make the necessary modifications.
 
-Make sure as an author that you provide the following information about the PR:
-- a short title of the new functionality or bug fix. This title will later be included in the release notes.
-- which issue is this PR relates to? Use format: `This PR resolves #1234`
+Once a reviewer is satisfied with a PR, they will approve it and merge the changes into the target branch, typically `develop`.
+
+As the author, please ensure you provide the following information about the PR:
+- A concise title describing the new functionality or bug fix. This title will be included in the release notes.
+- Indicate which issue the PR resolves using the format: `This PR resolves #1234`.
