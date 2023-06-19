@@ -12,10 +12,9 @@ Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/12
 
 ### ✔️ 3. Solve the _Firely Favorites_ issues
 
-### 4. Sunset the old validator (repo https://github.com/FirelyTeam/Hl7.Fhir.Validation.Legacy)
-- Finish off the wrapper
-- Finalize the validator API
-- Finalize the compiler API
+### 4. Improvements to terminology
+- validate and skipping terminology validation of specific valuesets
+- improvements required by the new StructureDefinition features.
 
 ### 5. New Validator improvements
 - VONK-4614: Support for validation of urn:ietf:bcp:13 codes
@@ -25,6 +24,7 @@ Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/12
 - VONK-4621: Validator should report error about invalid oid
 - VONK-4622: Validator should reject invalid resource id in R4
 
-### 6. Improvements to terminology
-- validate and skipping terminology validation of specific valuesets
-- improvements required by the new StructureDefinition features.
+### 6. Sunset the old validator (repo https://github.com/FirelyTeam/Hl7.Fhir.Validation.Legacy)
+- Finish off the wrapper
+- Finalize the validator API
+- Finalize the compiler API
