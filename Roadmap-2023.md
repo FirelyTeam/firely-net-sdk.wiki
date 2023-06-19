@@ -5,12 +5,12 @@ Update the R5 bits to the latest publication (in 5.1). Note that the biggest cha
 
 Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/11
 
-### 2. Implement FhirPath functions
+### ✔️ 2. Implement FhirPath functions
 A most wanted function is the `memberOf` function
 
 Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/12
 
-### 3. Solve the _Firely Favorites_ issues
+### ✔️ 3. Solve the _Firely Favorites_ issues
 
 ### 4. Sunset the old validator (repo https://github.com/FirelyTeam/Hl7.Fhir.Validation.Legacy)
 - Finish off the wrapper
