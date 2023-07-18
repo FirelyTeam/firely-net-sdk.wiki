@@ -12,15 +12,14 @@ Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/12
 
 ### ✔️ 3. Solve the _Firely Favorites_ issues
 
-### 4. Improvements to terminology
+###  4. Improvements to terminology
 - validate and skipping terminology validation of specific valuesets
-- improvements required by the new StructureDefinition features.
 
 ### 5. New Validator improvements
-- VONK-4614: Support for validation of urn:ietf:bcp:13 codes
-- VONK-4618: Validator should report an error if Coding.system references a ValueSet and not a CodeSystem
+- ✔️ VONK-4614: Support for validation of urn:ietf:bcp:13 codes
+- ✔️ VONK-4618: Validator should report an error if Coding.system references a ValueSet and not a CodeSystem
 - VONK-4619: Validator should report error if Extension.url is not an absolute url 
-- VONK-4620: Validator should report error if canonical url is not an absolute url
+- ✔️ VONK-4620: Validator should report error if canonical url is not an absolute url
 - VONK-4621: Validator should report error about invalid oid
 - VONK-4622: Validator should reject invalid resource id in R4
 
@@ -28,3 +27,9 @@ Milestone: https://github.com/FirelyTeam/firely-net-sdk/milestone/12
 - Finish off the wrapper
 - Finalize the validator API
 - Finalize the compiler API
+
+### 7. Align the new validator with the Java Validator
+- improvements required by the new StructureDefinition features and Extensions
+- VONK-3912: https://firely.atlassian.net/browse/VONK-3912
+- Align Binding validation with the Java validator
+- the manifest in fhirtest repo.
