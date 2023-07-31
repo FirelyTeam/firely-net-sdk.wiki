@@ -16,5 +16,5 @@ The following steps explain how to create a release. These steps are done by mem
 8. The Azure DevOps pipeline will generate a draft release [here](https://github.com/FirelyTeam/firely-net-sdk/releases). Review the contents of the release notes, and when they are accurate, click the publish button. This action will also publish the notes in Slack and Zulip.
 
 ### Start new development phase
-1. Merge the `release/x.y.z` branch into both the `main` and `develop` branches.
+1. Merge the `release/x.y.z` branch into both the `main` and `develop` branches. Do this by creating PRs from `release/x.y.z` to `develop` and `release/x.y.z` to `main`. Another team member should approve those PRs.
 2. Update the `VersionPrefix` in the `src/firely-net-sdk.props` file to `x.y.z+1` by creating a pull request on the `develop` branch.
