@@ -1,0 +1,59 @@
+Looking at a ValueSet with a filter from V3 (https://terminology.hl7.org/5.4.0/ValueSet-v3-ActClassClinicalDocument.json.html) we find the following relevant part:
+
+```json
+  "compose" : {
+    "include" : [
+      {
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-ActClass",
+        "filter" : [
+          {
+            "property" : "concept",
+            "op" : "is-a",
+            "value" : "DOCCLIN"
+          }
+        ]
+      }
+    ]
+  }
+```
+
+The `is-a` part is defined in the spec, but the `property` could change per codesystem. In this case it is `concept`. So which codes are a `DOCCLIN`? Now, looking at CodeSystem we see:
+
+![image](https://github.com/FirelyTeam/firely-net-sdk/assets/2276305/46302ffc-b822-422f-9b56-dbf51a89a9a0)
+
+It seems the natural way to express an `is-a` relationship is via the nested `concept` element within `concept`. It even says that is expresses an "is-a" relationship. Now, if we take an actual look at the CodeSystem we see:
+
+
+```json
+   {
+      "code" : "CDALVLONE",
+      "display" : "CDA Level One clinical document",
+      "definition" : "A clinical document that conforms to Level One of the HL7 Clinical Document Architecture (CDA)",
+      "property" : [
+        {
+          "code" : "status",
+          "valueCode" : "active"
+        },
+        {
+          "code" : "internalId",
+          "valueCode" : "14795"
+        },
+        {
+          "code" : "Name:Class",
+          "valueCode" : "CDALevelOneClinicalDocument"
+        },
+        {
+          "code" : "subsumedBy",
+          "valueCode" : "DOCCLIN"
+        },
+        {
+          "code" : "Name:Participation:act:Act",
+          "valueString" : "&"
+        }
+      ]
+    },
+```
+
+In this codesystems, all codes are in an flat list, and the property `subsumedBy` expresses the "is-a" relationship - so it is not using the nested codes.
+
+
