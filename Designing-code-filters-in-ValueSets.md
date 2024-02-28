@@ -114,3 +114,5 @@ This CodeSystem formally introduces this relationship in its header, just like t
     // etcetera
 
 ```
+
+See also https://simplifier.net/fql/8db92a0842bf626 for a list of filters found in the R4 core spec.
