@@ -54,7 +54,7 @@ It seems the natural way to express an `is-a` relationship is via the nested `co
     },
 ```
 
-In this codesystems, all codes are in an flat list, and the property `subsumedBy` expresses the "is-a" relationship - so it is not using the nested codes.
+In this codesystems, all codes are in an flat list, and the property `subsumedBy` expresses the "is-a" relationship - so it is not using the nested codes. The disadvantage of this approach is that you'd have to scan the codes multiple times to find codes that are more than one step away from the code in the filter.
 
 However, in another v3 Codesystem, https://terminology.hl7.org/5.4.0/CodeSystem-v3-ActMood.json.html, this is expressed hierarchically:
 
@@ -87,3 +87,30 @@ However, in another v3 Codesystem, https://terminology.hl7.org/5.4.0/CodeSystem-
 ```
 
 Note the "notSelectable" and "status" here, this could influence validation. We should copy the properties over to the valueset, just in case we need them (when we build specific logic to understand these properties).
+
+
+This CodeSystem formally introduces this relationship in its header, just like the properties mentioned above:
+
+```json
+"hierarchyMeaning" : "is-a",
+  "content" : "complete",
+  "property" : [
+    {
+      // Stuff left out
+      "code" : "Specializes",
+      "type" : "Coding"
+    },
+    {
+      "code" : "Generalizes",
+      "description" : "Inverse of Specializes.  Only included as a derived relationship.",
+      "type" : "Coding"
+    },
+    {
+      "code" : "internalId",
+      "uri" : "http://terminology.hl7.org/CodeSystem/utg-concept-properties#v3-internal-id",
+      "description" : "The internal identifier for the concept in the HL7 Access database repository.",
+      "type" : "code"
+    },
+    // etcetera
+
+```
