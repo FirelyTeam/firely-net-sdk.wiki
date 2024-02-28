@@ -56,4 +56,34 @@ It seems the natural way to express an `is-a` relationship is via the nested `co
 
 In this codesystems, all codes are in an flat list, and the property `subsumedBy` expresses the "is-a" relationship - so it is not using the nested codes.
 
+However, in another v3 Codesystem, https://terminology.hl7.org/5.4.0/CodeSystem-v3-ActMood.json.html, this is expressed hierarchically:
 
+```json
+ {
+      "code" : "_ActMoodPredicate",
+      "display" : "ActMoodPredicate",
+      "definition" : "**Definition:** An act that expresses condition statements for other acts.",
+      "property" : [
+        {
+          "code" : "notSelectable",
+          "valueBoolean" : true
+        },
+        {
+          "code" : "status",
+          "valueCode" : "active"
+        },
+        {
+          "code" : "internalId",
+          "valueCode" : "20936"
+        },
+        {
+          "code" : "Name:Class",
+          "valueCode" : "Predicate"
+        }
+      ],
+      "concept" : [
+        {
+          "code" : "CRT",
+```
+
+Note the "notSelectable" and "status" here, this could influence validation. We should copy the properties over to the valueset, just in case we need them (when we build specific logic to understand these properties).
