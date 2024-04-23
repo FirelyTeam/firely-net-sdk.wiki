@@ -190,6 +190,7 @@ Code --|> INullableValue
 * `IValue<T>` is used by primitives where the Value is a reference type (Code, Data, Canonical, etc), `INullableValue<T>` is used by non-reference types (FhirInteger, FhirBoolean etc.)
 * `ISystemAndCode` is only used by `Code<T>`, but is useful to check whether we are dealing with "a `Code<T>`" (would require something like `GetGenericDefinition()` etc to check against it otherwise)
 * There are additional interfaces `IConformanceResource`,  `IVersionableConformanceResource`, `IIdentifiable`, `ICoded<T>`, `IPatient` implemented by the appropriate resources.
+* Remember, `BackboneElement` is used as the base class for nested classes (like `Patient.Contact`), while `BackboneType` is used by data types that may have modifier extensions.
 
 # Ideas (breaking)
 
