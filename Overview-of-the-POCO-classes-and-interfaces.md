@@ -188,9 +188,10 @@ Code --|> INullableValue
 * `Canonical` has helpers to split versions and fragments.
 * We have a `Bindable` attribute on classes that are bindable according to the FHIR spec.
 * `IValue<T>` is used by primitives where the Value is a reference type (Code, Data, Canonical, etc), `INullableValue<T>` is used by non-reference types (FhirInteger, FhirBoolean etc.)
-* `ISystemAndCode` is only used by `Code<T>`, but is useful to check whether we are dealing with "a `Code<T>`" (would require something like `GetGenericDefinition()` etc to check against it otherwise)
+* `ISystemAndCode` is only used by `Code<T>`, but is useful to check whether we are dealing with "a `Code<T>`" (would require something like `GetGenericDefinition()` etc to check against it otherwise). Why doesn't the `Coding` POCO implement this interface as well? Are we dependent on this being one-on-one with `Code<T>`?
 * There are additional interfaces `IConformanceResource`,  `IVersionableConformanceResource`, `IIdentifiable`, `ICoded<T>`, `IPatient` implemented by the appropriate resources.
 * Remember, `BackboneElement` is used as the base class for nested classes (like `Patient.Contact`), while `BackboneType` is used by data types that may have modifier extensions.
+* Confusingly, `Code<T>` represents a FHIR `Coding`: its enum value has both a system+code encoded in the attributes. This is probably why this is a subclass of PrimitiveType (since it has a `Value` of type enum), but it is *not* a FHIR Primitive datatype.
 
 # Ideas (breaking)
 
