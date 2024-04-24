@@ -18,3 +18,4 @@ The following steps explain how to create a release. These steps are done by mem
 ### Start new development phase
 1. Merge the `release/x.y.z` branch into both the `main` and `develop` branches. Do this by creating PRs from `release/x.y.z` to `develop` and `release/x.y.z` to `main`. Another team member should approve those PRs.
 2. Update the `VersionPrefix` in the `src/firely-net-sdk.props` file to `x.y.z+1` by creating a pull request on the `develop` branch.
+3. Update `PackageValidationBaselineVersion` to your just released version.
