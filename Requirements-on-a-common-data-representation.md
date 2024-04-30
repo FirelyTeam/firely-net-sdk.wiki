@@ -1,5 +1,41 @@
 As part of making the Validator, FhirPath & CQL engine useable and performant across POCO and ITypedElement-based data, we are investigating new/better ways of getting data into these engines. Currently, all data must be in `ITypedElement` form for the validator and FhirPath and in POCO form for the CQL engine. It is not immediately clear from the definitions of POCOs and ITypedElement which features are essential for the engines to function, so we will discuss these below, as input to a possible re-design. Note that neither ITypedElement not the POCOs actually support all these, hence we currently have sub-optimal (aka hacks) in place to make this work at all.
 
+## Requirement: navigate down a tree
+|||
+|---|----|
+|Why| To get to all data in a resource, we need to be able to traverse the tree|
+|How| Via `GetElementPairs()` we can currently traverse down properties, containing either other complex data, list of data or (at the leaves) atomic .NET data types.|
+|Used| Everywhere, essential. |
+|Remarks| There are several ways to get the children currently, but all of them can be based on `GetElementPairs()`. |
+
+## Requirement: navigate to the parent in the tree
+|||
+|---|----|
+|Why|When being passed an element, being able to find its parent. |
+|How| NEW - A `Parent` property on `Base` |
+|Used| To construct the Location of a node within the tree, to find nearest resource, to find containers to resolve internal references. |
+|Remarks| Keeping the Parent property useful and up to date is hard since we need to keep it updated under changes. This means that getters/setters need to maintain it, but also adding/removing from a list. We even may need the List itself to be a parent (to be able to derive an index for an element), which means the List type in the generated POCO needs to change. |
+
+## Requirement: Convert values to Cql types
+|||
+|---|----|
+|Why|Comparisons and math should be done on the Cql types. |
+|How| NEW - Implement `ICqlConvertible` on FHIR primitives, FHIR.Quantity |
+|Used| To carry out math and comparisons in FhirPath (and in the future, maybe CQL). |
+|Remarks| Currently, this logic is duplicated: the POCO types have comparisons on FHIR Primitives, which is not used by the FhirPath engine. The logic is also present on the CQL Types, so it is duplicated. Preferably, the operators on the FHIR primitive should delegate to the CQL operators on the applicable types. |
+
+
+## Requirement: Know the element name of a node
+|||
+|---|----|
+|Why| Sometimes, logic depends on the name of the node. |
+|How| A POCO does not know its name, but when listing the children, their names are listed with the actual children, so known at that point. |
+|Used| To generate a Location, to filter elements in summaries, for general debug purposes, to relate definitions to instances, etcetera. |
+|Remarks| The fact that a node itself does not know its name (nor position in the list) means we may have to derive it by looking back up at the parent and then finding ourselves within its children (where the name is known). This would be acceptable (but slow) if this is only required for diagnostic messages, which I think it is, but we need to confirm. |
+
+
+# Sketchpad
+
 ## For FhirPath
 * Need to be able to navigate through the tree of elements
 * Need to be able to get the value of a node as CQL/System type
