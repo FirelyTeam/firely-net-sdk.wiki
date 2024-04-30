@@ -1,5 +1,3 @@
-# What's new and changed in the Firely .NET SDK 2.0?
-
 Over six years ago, we released the first version of the **Firely .NET SDK** (formerly known as FHIR .NET API). It has grown to a sturdy 1.300 classes and over 300.000 lines of code (admittedly, partly generated) in that time. Even while growing, we have decently managed to keep our library compile-time compatible, making sure that a new version would always compile against your existing code. Of course, we have encountered a number of bigger, breaking changes during that period. Version 2.0 of the SDK is introducing a first set of some of the most-wanted issues from that list. Over the past months we have worked hard to get them ready, in a way that will hopefully introduce the benefits, without too many breaking changes.
 
 So, what is new? The next sections will give you an overview of the biggest changes, more details can be found in https://github.com/FirelyTeam/firely-net-sdk/wiki/Breaking-changes-in-2.0
