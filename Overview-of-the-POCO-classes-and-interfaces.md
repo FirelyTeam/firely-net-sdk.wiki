@@ -203,3 +203,4 @@ Code --|> INullableValue
 * We should unify FhirTypeConstants and FhirTypeNames, they do the same.
 * There are lots of places where we deal with Canonicals, HL7 base urls, analyzing references. We could unify these unto one or two classes.
 * Find out why we have `INullableValue<T>` and `IValue<T>`, since it does not seem to be used by us. It does provide typed access to the `Value` property of a primitive, unlike `PrimitiveType`. `INullableValue` does not seem to have a use, beyond being a shorthand for doing `IValue<T?>` ?
+* We could move all the comparison logic to the Cql types that correspond to the primitives, so we only have one set. The POCO datatypes could then just invoke the Cql-based comparators etc.
