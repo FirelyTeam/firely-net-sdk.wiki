@@ -78,3 +78,6 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 * Generic "resolve" function currently uses id, ContainedResources, BundledResources, lots of ScopedNode members.
 * ScopedNode is public, and there are dependencies on its methods in other public parts of the API, so `ScopedNode` (as a wrapper of `ITypedElement`) will be around for a while, whatever new representation we might choose.
 * Simplifier uses `ITypedElement` extensively, and FS as well (though it uses `ISourceNode` more) from what I understood, so using the validator and FhirPath with ITypedElement should remain possible.  This is probably also true for a lot of other non-firely users.
+* Parsers need to store incorrect data, preferably enabling losless round-tripping.
+* Attribute validation?
+
