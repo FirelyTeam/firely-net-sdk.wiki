@@ -24,7 +24,6 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |Used| To carry out math and comparisons in FhirPath (and in the future, maybe CQL). |
 |Remarks| Currently, this logic is duplicated: the POCO types have comparisons on FHIR Primitives, which is not used by the FhirPath engine. The logic is also present on the CQL Types, so it is duplicated. Preferably, the operators on the FHIR primitive should delegate to the CQL operators on the applicable types. |
 
-
 ## Requirement: Know the element name of a node
 |||
 |---|----|
@@ -33,6 +32,21 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |Used| To generate a Location, to filter elements in summaries, for general debug purposes, to relate definitions to instances, etcetera. |
 |Remarks| The fact that a node itself does not know its name (nor position in the list) means we may have to derive it by looking back up at the parent and then finding ourselves within its children (where the name is known). This would be acceptable (but slow) if this is only required for diagnostic messages, which I think it is, but we need to confirm. |
 
+## Requirement: Store incorrect data
+|||
+|---|----|
+|Why| It is important to be able to capture the parsed data as it was sent to us, even incorrect parts, to make sure we do not lose data and to reason about it.|
+|How| A POCO has limited flexibility to store incorrect data, although the FHIR primitives have an `ObjectValue` that captures the raw, unparsed input string. We can add specific resources and datatypes called `DynamicResource` and `DynamicDataType` that do not have fixed properties but use dictionaries. Of course, to participate in the ecosystem, they will have to implement all interfaces to meet the other requirements formulated here. |
+|Used| Roundtripping, reporting errors during validation, go "as far as we can" with incorrect input. |
+|Remarks| Instead of these new resource types, we might introduce `IResource` and `IDataType` and let that be implemented in our existing `ElementNode` (and add an `ElementDataTypeNode`) that would implement both `ITypedElement` and those new interfaces. |
+
+## Requirement: Need to be able to identify lists
+|||
+|---|----|
+|Why| The model has both elements and repeating elements, and these need to be distinguished and are best handled using the familiar .NET collections. |
+|How| Element properties must be lists |
+|Used| Serialization, navigation through the tree, indexing, cardinality validation, fhirpath map/select etc. |
+|Remarks| Experience with `ITypedElement` (which mimics the XML) shows that it is useful to keep lists of stuff as lists. |
 
 # Sketchpad
 
