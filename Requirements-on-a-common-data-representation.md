@@ -93,8 +93,7 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |||
 |---|----|
 |Why| Need to make duplicates that can me modified independently |
-|How| The POCOs currently have functions for making deep copies through the `IDeepCloneable` interface. Might be done using IDictionary too, which woud
-require less boilerplate in the POCOs |
+|How| The POCOs currently have functions for making deep copies through the `IDeepCloneable` interface. Might be done using IDictionary too, which would require less boilerplate in the POCOs |
 |Used| Snapshot generator, presumably user code. |
 |Remarks| |
 
