@@ -85,8 +85,7 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |||
 |---|----|
 |Why| Need to know whether two instances are "the same" |
-|How| Since there are different notions of what it means to be "the same" we might need several implementations of `IEqualityComparer<T>`, which 
-would probably need children, names, types etc to determine equality. |
+|How| Since there are different notions of what it means to be "the same" we might need several implementations of `IEqualityComparer<T>`, which would probably need children, names, types etc to determine equality. |
 |Used| Comparisons in FhirPath, equality in set operators etc. |
 |Remarks| |
 
