@@ -1,6 +1,6 @@
 As part of making the Validator, FhirPath & CQL engine useable and performant across POCO and ITypedElement-based data, we are investigating new/better ways of getting data into these engines. Currently, all data must be in `ITypedElement` form for the validator and FhirPath and in POCO form for the CQL engine. It is not immediately clear from the definitions of POCOs and ITypedElement which features are essential for the engines to function, so we will discuss these below, as input to a possible re-design. Note that neither ITypedElement not the POCOs actually support all these, hence we currently have sub-optimal (aka hacks) in place to make this work at all.
 
-## Requirement: navigate down a tree
+## Requirement: Navigate down a tree
 |||
 |---|----|
 |Why| To get to all data in a resource, we need to be able to traverse the tree|
@@ -8,7 +8,7 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |Used| Everywhere, essential. |
 |Remarks| There are several ways to get the children currently, but all of them can be based on `GetElementPairs()`. |
 
-## Requirement: navigate to the parent in the tree
+## Requirement: Navigate to the parent in the tree
 |||
 |---|----|
 |Why|When being passed an element, being able to find its parent. |
@@ -40,13 +40,41 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |Used| Roundtripping, reporting errors during validation, go "as far as we can" with incorrect input. |
 |Remarks| Instead of these new resource types, we might introduce `IResource` and `IDataType` and let that be implemented in our existing `ElementNode` (and add an `ElementDataTypeNode`) that would implement both `ITypedElement` and those new interfaces. |
 
-## Requirement: Need to be able to represent collection elements
+## Requirement: Represent collection elements
 |||
 |---|----|
 |Why| The model has both elements and repeating elements, and these need to be distinguished and are best handled using the familiar .NET collections. |
 |How| Element properties must be lists |
 |Used| Serialization, navigation through the tree, indexing, cardinality validation, fhirpath map/select etc. |
 |Remarks| Experience with `ITypedElement` (which mimics the XML) shows that it is useful to keep lists of stuff as lists. |
+
+## Requirement: Indicate null/no data
+|||
+|---|----|
+|Why| Need to pick a value to use when an element exists, but is not present in the representation / has no data |
+|How| Use null |
+|Used| Everywhere |
+|Remarks| We would now prefer to use `null` over an empty collection for repeating elements. |
+
+
+## Requirement: Need to know the instance type in the (FHIR) model
+|||
+|---|----|
+|Why| Processing logic may depend on the type of (FHIR) data, especially on choice types |
+|How| Each node should carry a (string based) typename |
+|Used| Serialization (choice types), FhirPath `ofType()`, validation  |
+|Remarks| These must be runtime types, so should not be abstract types (as found in the StructureDefinitions sometimes). The POCO's have 
+a naming convention for backbone types, which we could stick to. Cql primitives may be named by their url. Based on current practice, names
+that are not canonicals should be considered FHIR types, so anything else is from another model (e.g. CDA, if that's every going to be applicable).
+Unclear what to use if deserialization cannot determine an actual type, but it is probably better to pick a sentinel name for it, rather than leave it as null. |
+
+## Requirement: Locate the nearest parent resource
+|||
+|---|----|
+|Why| Find the container of an element. |
+|How| Navigate up in the tree and then check if a node is a Resource/`IResource` |
+|Used| Resolution of contained resources, `%resource` in FhirPath, summary generation |
+|Remarks| |
 
 # Sketchpad
 
