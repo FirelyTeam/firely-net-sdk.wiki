@@ -40,7 +40,7 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 |Used| Roundtripping, reporting errors during validation, go "as far as we can" with incorrect input. |
 |Remarks| Instead of these new resource types, we might introduce `IResource` and `IDataType` and let that be implemented in our existing `ElementNode` (and add an `ElementDataTypeNode`) that would implement both `ITypedElement` and those new interfaces. |
 
-## Requirement: Need to be able to identify lists
+## Requirement: Need to be able to represent collection elements
 |||
 |---|----|
 |Why| The model has both elements and repeating elements, and these need to be distinguished and are best handled using the familiar .NET collections. |
