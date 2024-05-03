@@ -160,3 +160,5 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 * Simplifier uses `ITypedElement` extensively, and FS as well (though it uses `ISourceNode` more) from what I understood, so using the validator and FhirPath with ITypedElement should remain possible.  This is probably also true for a lot of other non-firely users.
 * Parsers need to store incorrect data, preferably enabling losless round-tripping.
 * Attribute validation?
+* Summary serialization needs "in summary" and "is required".
+* XML serialization needs the absolute order of an element.
