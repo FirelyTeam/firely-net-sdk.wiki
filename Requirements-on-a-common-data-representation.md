@@ -162,3 +162,4 @@ As part of making the Validator, FhirPath & CQL engine useable and performant ac
 * Attribute validation?
 * Summary serialization needs "in summary" and "is required".
 * XML serialization needs the absolute order of an element.
+* Serialization needs to know that an element is a choice element.
