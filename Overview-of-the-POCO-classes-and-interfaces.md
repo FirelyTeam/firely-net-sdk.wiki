@@ -96,7 +96,7 @@ class Element{
 }
 
 Element --|> IExtendable
-Base --|> Element
+Element --|> Base
 
 class BackboneElement{
     <<abstract>>
