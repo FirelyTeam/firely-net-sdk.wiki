@@ -2,7 +2,7 @@ Welcome to the Firely .NET SDK wiki!
 
 ## Some of the relevant documents in the wiki
 * [Roadmap 2024](Roadmap-2024)
-* .NET and Java [validator comparison ](https://github.com/FirelyTeam/firely-net-sdk/wiki/.NET-and-Java-validator-comparison) (in progress)
+* Page to keep track of [breaking 6.0 changes](Breaking-changes-in-6.0).
 * Page to keep track of [breaking 5.0 changes](Breaking-changes-in-5.0).
 * Page to keep track of [breaking 4.0 changes](Breaking-changes-in-4.0).
 * Page to keep track of [breaking 3.0 changes](Breaking-changes-in-3.0).
