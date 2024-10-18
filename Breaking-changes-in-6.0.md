@@ -7,4 +7,8 @@ This version of the SDK no longer supports  NetStandard 2.0 . The following fram
 - .NET 8.0
 - NetStandard 2.1
 
-## Changes in classes
+## Minor changes to classes
+- Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
+- `ReflectionHelper.IsTypedCollection(System.Type)` has been renamed to `ReflectionHelper.IsTypedList(System.Type)` since checking against `ICollection<T>` is not sufficient anymore to determine whether an element's type is a List, so we check against `IList<T>` instead.
+
+
