@@ -2,7 +2,7 @@
 * Removed `IsResource` from the `FhirTypeAttribute`. One can just check against the `Resource` subtype instead.
 * Renamed the `IsNestedType` parameter on `FhirTypeAttribute` to `IsBackboneType` to align with common FHIR jargon.
 * Removed the BackboneTypeAttribute class. One can use `IsBackboneType` (above), the type's name (that was in this attribute) is now the ClassMapping.Name.
-* The DefinitionPath property of ClassMapping is now gone, since it is the same as the ClassMapping.Name for backbone types.
+* Removed the `DefinitionPath` property of `ClassMapping`, since it is the same as the `ClassMapping.Name` for backbone types.
 
 ## Removed obsolete members
 
