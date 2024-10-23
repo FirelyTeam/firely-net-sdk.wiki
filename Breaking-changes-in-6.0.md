@@ -15,5 +15,5 @@ This version of the SDK no longer supports  NetStandard 2.0 . The following fram
 - The `WithResourceOverrides` static method introduced in 5.10 is now an extension method (and will need to be called on an instance). This allows subclasses to inherit it without implementing it themselves.
 
 ## Behavioural changes
-- We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value
+- We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
 
