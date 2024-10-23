@@ -1,6 +1,7 @@
 ## Content
 - [Target Framework](#target-framework)
 - [Changes in classes](#changes-in-classes)
+- [Behavioural changes](#behavioural-changes)
 
 ## Target Framework
 This version of the SDK no longer supports  NetStandard 2.0 . The following framework are supported:
@@ -13,4 +14,6 @@ This version of the SDK no longer supports  NetStandard 2.0 . The following fram
 - The type of `FhirEvaluationContext.TerminologyService` has been changed from `ITerminologyService` to `ICodeValidationTerminologyService`. For most users, this should not be breaking.
 - The `WithResourceOverrides` static method introduced in 5.10 is now an extension method (and will need to be called on an instance). This allows subclasses to inherit it without implementing it themselves.
 
+## Behavioural changes
+- We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value
 
