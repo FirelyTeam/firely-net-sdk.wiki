@@ -15,7 +15,7 @@
 - `ReflectionHelper.IsTypedCollection(System.Type)` has been renamed to `ReflectionHelper.IsTypedList(System.Type)` since checking against `ICollection<T>` is not sufficient anymore to determine whether an element's type is a List, so we check against `IList<T>` instead.
 - The type of `FhirEvaluationContext.TerminologyService` has been changed from `ITerminologyService` to `ICodeValidationTerminologyService`. For most users, this should not be breaking.
 - The `WithResourceOverrides` static method introduced in 5.10 is now an extension method (and will need to be called on an instance). This allows subclasses to inherit it without implementing it themselves.
-- Moved `ScopedNodeExtensions` from the `ElementModel` namespace to the `Model` namespace. Import `Hl7.Fhir.Model` when using methods like Resolve()
+- Moved `ScopedNodeExtensions` from the `ElementModel` namespace to the `Model` namespace. Import `Hl7.Fhir.Model` when using methods like `Resolve()`
 
 
 
