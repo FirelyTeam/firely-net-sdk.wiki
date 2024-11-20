@@ -17,6 +17,7 @@
 - The `WithResourceOverrides` static method introduced in 5.10 is now an extension method (and will need to be called on an instance). This allows subclasses to inherit it without implementing it themselves.
 - Moved `ScopedNodeExtensions` from the `ElementModel` namespace to the `Model` namespace. Import `Hl7.Fhir.Model` when using methods like `Resolve()`
 - The type of `FhirEvaluationContext.ElementResolver` has been changed from `Func<string, ITypedElement>` to `Func<string, IScopedNode>`. External resolvers should make sure to return a scoped node.
+- The `DefaultModelFactory` has been removed. It had not been in use for years, except by our own tests. With the cleanup of the PocoBuilder (ITypedElement->POCO) infrastructure, we decided to remove this class.
 
 
 
