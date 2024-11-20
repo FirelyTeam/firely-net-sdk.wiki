@@ -3,6 +3,8 @@
 * Renamed the `IsNestedType` parameter on `FhirTypeAttribute` to `IsBackboneType` to align with common FHIR jargon.
 * Removed the BackboneTypeAttribute class. One can use `IsBackboneType` (above), the type's name (that was in this attribute) is now the ClassMapping.Name.
 * Removed the `DefinitionPath` property of `ClassMapping`, since it is the same as the `ClassMapping.Name` for backbone types.
+* POCO's no longer implement `IDictionary<string,object>`. Although this sounded like a good idea, it did break frameworks and made the debuggers display resoures as dictionaries. The interface is also not enough to base serializers or validators on, so it's use is limited. Therefore, we decided to remove it, and replace it with a specific interface (TODO: to be designed, insert reference here) that you can use to dynamically access and navigate POCO data.
+* Since we now have a standard way to dynamically navigate a POCO, we removed `Base.Children` and `Base.NamedChildren` properties, since these have overlapping functionalities. Note that there is an extension method `Children()` (obsolete) that you can use for backwards-compatibility.
 
 ## Removed obsolete members
 
