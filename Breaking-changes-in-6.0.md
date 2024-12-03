@@ -5,7 +5,6 @@
 * Removed the `DefinitionPath` property of `ClassMapping`, since it is the same as the `ClassMapping.Name` for backbone types.
 * POCO's no longer implement `IDictionary<string,object>`. Although this sounded like a good idea, it did break frameworks and made the debuggers display resoures as dictionaries. The interface is also not enough to base serializers or validators on, so it's use is limited. Therefore, we decided to remove it, and replace it with a specific interface (TODO: to be designed, insert reference here) that you can use to dynamically access and navigate POCO data.
 * Since we now have a standard way to dynamically navigate a POCO, we removed `Base.Children` and `Base.NamedChildren` properties, since these have overlapping functionalities. Note that there is an extension method `Children()` (obsolete) that you can use for backwards-compatibility.
-* `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
 * The type of `ElementDefinition.Constraint.RequirementsElement`, `ElementDefinition.Binding.DescriptionElement`, `ElementDefinition.Mapping.CommentElement` and `CapabilityStatement.Implementation.DescriptionElement` have changed from `Markdown` to `PrimitiveType`. Set this property to `Markdown` to get the original behaviour. This change allows you to use the correct type depending on the version of FHIR you are writing against (which matters in e.g. FhirPath expressions that match against type).
 * The type of `Attachment.SizeElement` has changed from `Integer64` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you should now assign the correct type (i.e. `UnsignedInteger` before R5) depending on the version of FHIR you are writing against.
 * The type of `Bundle.Link.RelationElement` has changed from `FhirString` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
@@ -16,7 +15,7 @@
 
 ## Behavioural changes
 - We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
-
+- `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
 
 ## Minor/exotic breaking changes
 - Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
