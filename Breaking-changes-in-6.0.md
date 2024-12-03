@@ -6,6 +6,12 @@
 * POCO's no longer implement `IDictionary<string,object>`. Although this sounded like a good idea, it did break frameworks and made the debuggers display resoures as dictionaries. The interface is also not enough to base serializers or validators on, so it's use is limited. Therefore, we decided to remove it, and replace it with a specific interface (TODO: to be designed, insert reference here) that you can use to dynamically access and navigate POCO data.
 * Since we now have a standard way to dynamically navigate a POCO, we removed `Base.Children` and `Base.NamedChildren` properties, since these have overlapping functionalities. Note that there is an extension method `Children()` (obsolete) that you can use for backwards-compatibility.
 
+* The type of `ElementDefinition.Constraint.RequirementsElement`, `ElementDefinition.Binding.DescriptionElement`, `ElementDefinition.Mapping.CommentElement` and `CapabilityStatement.Implementation.DescriptionElement` have changed from `Markdown` to `PrimitiveType`. Set this property to `Markdown` to get the original behaviour. This change allows you to use the correct type depending on the version of FHIR you are writing against (which matters in e.g. FhirPath expressions that match against type).
+* The type of `Attachment.SizeElement` has changed from `Integer64` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you should now assign the correct type (i.e. `UnsignedInteger` before R5) depending on the version of FHIR you are writing against.
+* The type of `Bundle.Link.RelationElement` has changed from `FhirString` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
+* The type of `Meta.ProfileElement` has changed from `Canonical` to `Code`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
+* Each of the above elements no have multiple helper properties (e.g. Attachment.Size and Attachment.SizeUnsignedInteger) to allow you to use "simple assignments" of primitives.
+
 ## Removed obsolete members
 
 ## Behavioural changes
