@@ -1,18 +1,18 @@
 ## Breaking changes
 * Removed `IsResource` from the `FhirTypeAttribute`. One can just check against the `Resource` subtype instead.
 * Renamed the `IsNestedType` parameter on `FhirTypeAttribute` to `IsBackboneType` to align with common FHIR jargon.
-* Removed the BackboneTypeAttribute class. One can use `IsBackboneType` (above), the type's name (that was in this attribute) is now the ClassMapping.Name.
+* Removed the `BackboneTypeAttribute` class. One can use `IsBackboneType` (above), the type's name (that was in this attribute) is now the ClassMapping.Name.
 * Removed the `DefinitionPath` property of `ClassMapping`, since it is the same as the `ClassMapping.Name` for backbone types.
-* POCO's no longer implement `IDictionary<string,object>`. Although this sounded like a good idea, it did break frameworks and made the debuggers display resoures as dictionaries. The interface is also not enough to base serializers or validators on, so it's use is limited. Therefore, we decided to remove it, and replace it with a specific interface (TODO: to be designed, insert reference here) that you can use to dynamically access and navigate POCO data.
+* POCO's no longer implement `IDictionary<string,object>`. Although this sounded like a good idea, it did break frameworks and made the debuggers display resoures as dictionaries. The interface is also not enough to base serializers or validators on, so it's use is limited. Therefore, we decided to remove it. You can now use `EnumerateElements()` instead, or functions like `TryGetValue()` and `SetValue` and the indexer (`[]`).
 * Since we now have a standard way to dynamically navigate a POCO, we removed `Base.Children` and `Base.NamedChildren` properties, since these have overlapping functionalities. Note that there is an extension method `Children()` (obsolete) that you can use for backwards-compatibility.
 * The type of `ElementDefinition.Constraint.RequirementsElement`, `ElementDefinition.Binding.DescriptionElement`, `ElementDefinition.Mapping.CommentElement` and `CapabilityStatement.Implementation.DescriptionElement` have changed from `Markdown` to `PrimitiveType`. Set this property to `Markdown` to get the original behaviour. This change allows you to use the correct type depending on the version of FHIR you are writing against (which matters in e.g. FhirPath expressions that match against type).
 * The type of `Attachment.SizeElement` has changed from `Integer64` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you should now assign the correct type (i.e. `UnsignedInteger` before R5) depending on the version of FHIR you are writing against.
 * The type of `Bundle.Link.RelationElement` has changed from `FhirString` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
 * The type of `Meta.ProfileElement` has changed from `Canonical` to `Code`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
 * Each of the above elements no have multiple helper properties (e.g. Attachment.Size and Attachment.SizeUnsignedInteger) to allow you to use "simple assignments" of primitives.
-* IAnnotatable now inherits IAnnotated, so implementers of the former will have to implement the latter. Which makes sense, since objects that can be annotated should provide support for reading those annotations too.
-* Resource.HasVersionId has been removed. Just check Resource.VersionId for null.
-* Resource.SyncLock has been removed, as this is not a responsibility for Resource, and lock objects will change in .NET 9.
+* `IAnnotatable` now inherits `IAnnotated`, so implementers of the former will have to implement the latter. Which makes sense, since objects that can be annotated should provide support for reading those annotations too.
+* `Resource.HasVersionId` has been removed as part of a clean up of the public interface of `Resource`. Just check `Resource.VersionId` for null.
+* `Resource.SyncLock` has been removed, as this is not a responsibility for `Resource`, and lock objects will change in .NET 9.
 
 ## Removed obsolete members
 
