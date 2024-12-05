@@ -10,6 +10,9 @@
 * The type of `Bundle.Link.RelationElement` has changed from `FhirString` to `PrimitiveType`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
 * The type of `Meta.ProfileElement` has changed from `Canonical` to `Code`. Set this property to `Integer64` to get the original behaviour, but you can now use the correct type depending on the version of FHIR you are writing against.
 * Each of the above elements no have multiple helper properties (e.g. Attachment.Size and Attachment.SizeUnsignedInteger) to allow you to use "simple assignments" of primitives.
+* IAnnotatable now inherits IAnnotated, so implementers of the former will have to implement the latter. Which makes sense, since objects that can be annotated should provide support for reading those annotations too.
+* Resource.HasVersionId has been removed. Just check Resource.VersionId for null.
+* Resource.SyncLock has been removed, as this is not a responsibility for Resource, and lock objects will change in .NET 9.
 
 ## Removed obsolete members
 
