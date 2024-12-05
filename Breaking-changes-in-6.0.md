@@ -13,6 +13,7 @@
 * `IAnnotatable` now inherits `IAnnotated`, so implementers of the former will have to implement the latter. Which makes sense, since objects that can be annotated should provide support for reading those annotations too.
 * `Resource.HasVersionId` has been removed as part of a clean up of the public interface of `Resource`. Just check `Resource.VersionId` for null.
 * `Resource.SyncLock` has been removed, as this is not a responsibility for `Resource`, and lock objects will change in .NET 9.
+* The `IDeepComparable` interface has disappeared, the `Matches()` and `IsExactly()` functions now simply take a `Base` as parameter. Also, it is now possible to write new custom comparison operations using the new `CompareChildren()` function, given a custom implementation of `IEqualityComparer<T>`.
 
 ## Removed obsolete members
 
