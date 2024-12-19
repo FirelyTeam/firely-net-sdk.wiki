@@ -22,7 +22,7 @@ All the settings classes for serializers (FhirJson/XmlSerializationSettings, Ser
 * There is no longer a way to throw an exception if the serializer encounters an unknown element: this kind of "validation" is part of the parser and validator, and felt rather out of place in the serializer (which, by design, does not do any other kind of validation).
 * Summary filters can be passed as arguments to the serialization functions, since they are not a constant configuration option for a serializer, as the kind of summarization may vary from call to call to the serializer.
 * The ability to control trimming whitespace in XML values has been removed since the FHIR specification demands whitespace is always trimmed.
-
+* Most async versions of the serializers have been removed since we are using `XmlWriter` for Xml and have switched from Newtonsoft to `System.Text.Json.Utf8JsonWriter` internally, all of which have no support for async.
 
 ## Removed obsolete members
 
