@@ -25,6 +25,7 @@ All the settings classes for serializers (FhirJson/XmlSerializationSettings, Ser
 * Most async versions of the serializers have been removed since we are using `XmlWriter` for Xml and have switched from Newtonsoft to `System.Text.Json.Utf8JsonWriter` internally, all of which have no support for async.
 * When configuring the `System.Text.Json` stack with `ForFhir()`, you no longer have to pass in separate serializer and deserializer option structures, they have both been combined into a single `FhirJsonConverterOptions`.
 * The `BaseFhirPocoXml/JsonSerializer` took a `FhirRelease` as a constructor argument, while all other multi-version classes (like BaseFhirClient) took a `ModelInspector`. We have made this consistent by letting the serializers have a `ModelInspector` argument.
+* The abstract base for all serializers, `BaseFhirSerializer` was not truely a useful baseclass for anything, it just contained some protected re-usable functions, that we have turned into (internal) extension methods. As part of cleaning up the deserializers and serializers, this class has been removed.
 
 ## Removed obsolete members
 
