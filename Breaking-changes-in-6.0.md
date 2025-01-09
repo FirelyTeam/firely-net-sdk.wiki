@@ -26,6 +26,8 @@ All the settings classes for serializers (FhirJson/XmlSerializationSettings, Ser
 * When configuring the `System.Text.Json` stack with `ForFhir()`, you no longer have to pass in separate serializer and deserializer option structures, they have both been combined into a single `FhirJsonConverterOptions`.
 * The `BaseFhirPocoXml/JsonSerializer` took a `FhirRelease` as a constructor argument, while all other multi-version classes (like BaseFhirClient) took a `ModelInspector`. We have made this consistent by letting the serializers have a `ModelInspector` argument.
 * The abstract base for all serializers, `BaseFhirSerializer` was not truely a useful baseclass for anything, it just contained some protected re-usable functions, that we have turned into (internal) extension methods. As part of cleaning up the deserializers and serializers, this class has been removed.
+* The new serializers implement stricter rules on encoding of special characters. While not a breaking change per se (the json is semantically equivalent after all), a character-by-character comparison of the outputs will not necessarily be the same (e.g. the `+` in timezones is being escaped). This is because we are using System.Text.Json's default encoder, not [UnsafeRelaxedJsonEscaping](https://learn.microsoft.com/en-us/dotnet/api/system.text.encodings.web.javascriptencoder.unsaferelaxedjsonescaping?view=net-9.0).
+* Since we have combined the existing APIs of FhirXml/JsonSerializer and FhirXml/JsonPocoSerializer, we had to make the `SummaryType` parameter mandatory, to avoid ambiguous overloads. Similarly, we have renamed the optional `root` parameter for the XML serialization functions to `rootName` for consistency.
 
 ## Removed obsolete members
 
