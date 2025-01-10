@@ -28,6 +28,27 @@ All the settings classes for serializers (FhirJson/XmlSerializationSettings, Ser
 * The abstract base for all serializers, `BaseFhirSerializer` was not truely a useful baseclass for anything, it just contained some protected re-usable functions, that we have turned into (internal) extension methods. As part of cleaning up the deserializers and serializers, this class has been removed.
 * The new serializers implement stricter rules on encoding of special characters. While not a breaking change per se (the json is semantically equivalent after all), a character-by-character comparison of the outputs will not necessarily be the same (e.g. the `+` in timezones is being escaped). This is because we are using System.Text.Json's default encoder, not [UnsafeRelaxedJsonEscaping](https://learn.microsoft.com/en-us/dotnet/api/system.text.encodings.web.javascriptencoder.unsaferelaxedjsonescaping?view=net-9.0).
 * Since we have combined the existing APIs of FhirXml/JsonSerializer and FhirXml/JsonPocoSerializer, we had to make the `SummaryType` parameter mandatory, to avoid ambiguous overloads. Similarly, we have renamed the optional `root` parameter for the XML serialization functions to `rootName` for consistency.
+* The serializer inheritance structure has been simplified, since there is no longer an "old" and "new" serializer, and now looks like this:
+
+```mermaid
+classDiagram
+    BaseFhirXmlSerializer <|-- FhirXmlSerializer
+    BaseFhirXmlSerializer <|-- BaseFhirXmlPocoSerializer
+    BaseFhirXmlPocoSerializer <|-- FhirXmlPocoSerializer
+
+    class BaseFhirXmlSerializer{
+    }
+    class FhirXmlSerializer{
+    }
+    class BaseFhirXmlPocoSerializer{
+       << Obsolete >>
+    }
+    class FhirXmlPocoSerializer{
+       << Obsolete >>
+    }
+```
+
+Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.\
 
 ## Removed obsolete members
 
