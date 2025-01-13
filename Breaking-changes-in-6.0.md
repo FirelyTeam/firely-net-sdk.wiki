@@ -15,6 +15,8 @@
 * `Resource.HasVersionId` has been removed as part of a clean up of the public interface of `Resource`. Just check `Resource.VersionId` for null.
 * `Resource.SyncLock` has been removed, as this is not a responsibility for `Resource`, and lock objects will change in .NET 9.
 * The `IDeepComparable` interface has disappeared, the `Matches()` and `IsExactly()` functions now simply take a `Base` as parameter. Also, it is now possible to write new custom comparison operations using the new `CompareChildren()` function, given a custom implementation of `IEqualityComparer<T>`.
+* The `[Bindable]` attribute has been removed in favor of the more useful `ICoded`. So, if you want to determine whether a datatype can be bound to, you can check for `ICoded`, and then call its members to get to a coded representation of that datatype. This is also true for Resources, though that is normally only used in the context of CQL.
+* `ISystemAndCode` has been removed from `Code<T>`, it now implements the equivalent (but more general) `ICoded`, like all datatypes.
 
 ## Breaking changes to the serializers
 All the settings classes for serializers (FhirJson/XmlSerializationSettings, SerializerSettings, FhirJsonPocoSerializerSettings) have been taken out:
