@@ -34,7 +34,7 @@
 * `Element.RemoveAllConstrainedByDiffExtensions` and `IEnumerable<T>.RemoveAllConstrainedByDiffExtensions` extensions have been removed, `RemoveAllNonInheritableExtensions` should be used instead.
 * `TransactionBuilder.Create`,`TransactionBuilder.Update`,`TransactionBuilder.Patch`,`TransactionBuilder.Delete` have been removed, the `ConditionalCreate`/`ConditionalUpdate`/`ConditionalPatch`/`ConditionalDeleteSingle` should be used instead.
 * `ValidateEnumCodeAttribute` has been removed, `CodePatternAttribute` should be used instead.
-* `ValueSet.Define` has been removed, the property has been renamed in `DSTU2` standard.
+* `ValueSet.Define` has been removed, the property has been renamed in `DSTU2` standard and moved out in `DSTU3`.
 * `ValueSetExpander.Expand` has been removed, the asynchronous version should be used instead.
 * `ZipSource.Source` has been removed, the `ZipSource` implements the `IConformanceSource` so should be used directly.
 
