@@ -17,26 +17,6 @@
 * The `IDeepComparable` interface has disappeared, the `Matches()` and `IsExactly()` functions now simply take a `Base` as parameter. Also, it is now possible to write new custom comparison operations using the new `CompareChildren()` function, given a custom implementation of `IEqualityComparer<T>`.
 * The `[Bindable]` attribute has been removed in favor of the more useful `ICoded`. So, if you want to determine whether a datatype can be bound to, you can check for `ICoded`, and then call its members to get to a coded representation of that datatype. This is also true for Resources, though that is normally only used in the context of CQL.
 * `ISystemAndCode` has been removed from `Code<T>`, it now implements the equivalent (but more general) `ICoded`, like all datatypes.
-* `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
-* Most synchronous versions of async extension methods on `FhirClient` have been removed. Those methods were just wrapping async calls, so the recommendation is to use `Async` version instead.
-* `FhirClient.ExpandValueSet` and `FhirClient.ValidateCode` have been marked as obsolete, async versions are recommended instead.
-* `ClassMapping.IsNestedType` has been removed, `ClassMapping.IsBackboneType` should be used to align with FHIR jargon.
-* `VERSION_CONTENT_HEADER` has been removed, `VERSION_CONTENT_HEADER_NAME` should be used instead.
-* `ElementDefinition.Name` has been removed, `ElementDefinition.SliceName` should be used instead.
-* `FhirClientSettings.PreferredReturn` has been removed, `FhirClientSettings.ReturnPreference` and/or `FhirClientSettings.UseAsync` instead.
-* `FhirClientSettings.CompressRequestBody` has been removed, `FhirClientSettings.RequestBodyCompressionMethod` instead.
-* `FhirXmlException.ENCOUNTERED_DTP_REFERENCES_CODE` has been removed due to a typo, `FhirXmlException.ENCOUNTERED_DTD_REFERENCES_CODE` should be used instead.
-* Multiple constructors for `FhirJsonPocoDeserializers` have been removed, the default constructor should be used if a single version of FHIR is user, otherwise `BaseFhirJsonPocoDeserializer` should be used instead.
-* Multiple constructors for `FhirXmlPocoDeserializer` have been removed, the default constructor should be used if a single version of FHIR is user, otherwise `BaseFhirXmlPocoDeserializer` should be used instead.
-* `HttpUtil.Prefer` has been removed, `HttpUtil.ReturnPreference` should be used instead.
-* `Lexer.Quantity` has been removed as it's no longer used by `FhirPath` parser.
-* `SearchParamDefinition.ComposityParams` has been removed, `SearchParamDefinition.Component` should be used instead.
-* `Element.RemoveAllConstrainedByDiffExtensions` and `IEnumerable<T>.RemoveAllConstrainedByDiffExtensions` extensions have been removed, `RemoveAllNonInheritableExtensions` should be used instead.
-* `TransactionBuilder.Create`,`TransactionBuilder.Update`,`TransactionBuilder.Patch`,`TransactionBuilder.Delete` have been removed, the `ConditionalCreate`/`ConditionalUpdate`/`ConditionalPatch`/`ConditionalDeleteSingle` should be used instead.
-* `ValidateEnumCodeAttribute` has been removed, `CodePatternAttribute` should be used instead.
-* `ValueSet.Define` has been removed, the property has been renamed in `DSTU2` standard and moved out in `DSTU3`.
-* `ValueSetExpander.Expand` has been removed, the asynchronous version should be used instead.
-* `ZipSource.Source` has been removed, the `ZipSource` implements the `IConformanceSource` so should be used directly.
 
 ## Breaking changes to the serializers
 All the settings classes for serializers (FhirJson/XmlSerializationSettings, SerializerSettings, FhirJsonPocoSerializerSettings) have been taken out:
@@ -77,7 +57,27 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 ## Behavioural changes
 - We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
 - `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
-- `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`. 
+- `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`.
+- `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
+- Most synchronous versions of async extension methods on `FhirClient` have been removed. Those methods were just wrapping async calls, so the recommendation is to use `Async` version instead.
+- `FhirClient.ExpandValueSet` and `FhirClient.ValidateCode` have been marked as obsolete, async versions are recommended instead.
+- `ClassMapping.IsNestedType` has been removed, `ClassMapping.IsBackboneType` should be used to align with FHIR jargon.
+- `VERSION_CONTENT_HEADER` has been removed, `VERSION_CONTENT_HEADER_NAME` should be used instead.
+- `ElementDefinition.Name` has been removed, `ElementDefinition.SliceName` should be used instead.
+- `FhirClientSettings.PreferredReturn` has been removed, `FhirClientSettings.ReturnPreference` and/or `FhirClientSettings.UseAsync` instead.
+- `FhirClientSettings.CompressRequestBody` has been removed, `FhirClientSettings.RequestBodyCompressionMethod` instead.
+- `FhirXmlException.ENCOUNTERED_DTP_REFERENCES_CODE` has been removed as it had a typo, `FhirXmlException.ENCOUNTERED_DTD_REFERENCES_CODE` should be used instead.
+- Multiple constructors for `FhirJsonPocoDeserializers` have been removed, the default constructor should be used if a single version of FHIR is user, otherwise `BaseFhirJsonPocoDeserializer` should be used instead.
+- Multiple constructors for `FhirXmlPocoDeserializer` have been removed, the default constructor should be used if a single version of FHIR is user, otherwise `BaseFhirXmlPocoDeserializer` should be used instead.
+- `HttpUtil.Prefer` has been removed, `HttpUtil.ReturnPreference` should be used instead.
+- `Lexer.Quantity` has been removed as it's no longer used by `FhirPath` parser.
+- `SearchParamDefinition.ComposityParams` has been removed, `SearchParamDefinition.Component` should be used instead.
+- `Element.RemoveAllConstrainedByDiffExtensions` and `IEnumerable<T>.RemoveAllConstrainedByDiffExtensions` extensions have been removed, `RemoveAllNonInheritableExtensions` should be used instead.
+- `TransactionBuilder.Create`,`TransactionBuilder.Update`,`TransactionBuilder.Patch`,`TransactionBuilder.Delete` have been removed, the `ConditionalCreate`/`ConditionalUpdate`/`ConditionalPatch`/`ConditionalDeleteSingle` should be used instead.
+- `ValidateEnumCodeAttribute` has been removed, `CodePatternAttribute` should be used instead.
+- `ValueSet.Define` has been removed, the property has been renamed in `DSTU2` standard and moved out in `DSTU3`.
+- `ValueSetExpander.Expand` has been removed, the asynchronous version should be used instead.
+- `ZipSource.Source` has been removed, the `ZipSource` implements the `IConformanceSource` so should be used directly.
 
 ## Minor/exotic breaking changes
 - Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
