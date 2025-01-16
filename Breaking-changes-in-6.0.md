@@ -53,11 +53,6 @@ classDiagram
 Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.
 
 ## Removed obsolete members
-
-## Behavioural changes
-- We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
-- `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
-- `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`.
 - `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
 - Most synchronous versions of async extension methods on `FhirClient` have been removed. Those methods were just wrapping async calls, so the recommendation is to use `Async` version instead.
 - `FhirClient.ExpandValueSet` and `FhirClient.ValidateCode` have been marked as obsolete, async versions are recommended instead.
@@ -78,6 +73,12 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - `ValueSet.Define` has been removed, the property has been renamed in `DSTU2` standard and moved out in `DSTU3`.
 - `ValueSetExpander.Expand` has been removed, the asynchronous version should be used instead.
 - `ZipSource.Source` has been removed, the `ZipSource` implements the `IConformanceSource` so should be used directly.
+
+
+## Behavioural changes
+- We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
+- `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
+- `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`.
 
 ## Minor/exotic breaking changes
 - Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
