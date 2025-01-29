@@ -17,6 +17,13 @@
 * The `IDeepComparable` interface has disappeared, the `Matches()` and `IsExactly()` functions now simply take a `Base` as parameter. Also, it is now possible to write new custom comparison operations using the new `CompareChildren()` function, given a custom implementation of `IEqualityComparer<T>`.
 * The `[Bindable]` attribute has been removed in favor of the more useful `ICoded`. So, if you want to determine whether a datatype can be bound to, you can check for `ICoded`, and then call its members to get to a coded representation of that datatype. This is also true for Resources, though that is normally only used in the context of CQL.
 * `ISystemAndCode` has been removed from `Code<T>`, it now implements the equivalent (but more general) `ICoded`, like all datatypes.
+* FhirDateTime.TryToDateTime has been renamed to FhirDateTime.TryToSystemDateTime.
+* `Any.TryParse()` turned out to be both confusing in its use and a bit too specific to be useful generally and has been removed. We introduced `Any.TryParseToAny()` to replace it.
+* `ICqlConvertible` did follow Microsoft's example, by listing tons of `TryConvertToXXX()` methods, but it turned out that it was hard to use this way. It has been replaced by `Any.TryConvertTo()`, which has a parameter with the desired target type.
+* Many methods in the `ElementModel.Types` namespace used our own `Result<T>`, which is common in functional languages, but not idiomatic for C# developers, so we replaced the functions returning `Result<T>` with "normal" `TryXXXXX` methods (e.g. `TryConvertTo()`) returning bool and an `out` parameter. We will revisit when Microsoft introduces discriminated unions and standard types for this purpose.
+* For some System/CQL types, we previously had parameterless constructors that assumed a default (e.g. the empty string for Types.String) - this was unexpected and they have been removed. These types will require you to have a value for the string (or boolean, etc).
+* We removed the operators for Quantity multiplication, division, addition and substraction, since these implementations were wrong or at least simplistic. These operations need to be done using a real unit and precision aware library, which we might add later. This also means FhirPath support for these operations has been removed for now.
+
 
 ## Breaking changes to the serializers
 All the settings classes for serializers (FhirJson/XmlSerializationSettings, SerializerSettings, FhirJsonPocoSerializerSettings) have been taken out:
@@ -74,7 +81,6 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - `ValueSetExpander.Expand` has been removed, the asynchronous version should be used instead.
 - `ZipSource.Source` has been removed, the `ZipSource` implements the `IConformanceSource` so should be used directly.
 
-
 ## Behavioural changes
 - We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
 - `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
@@ -89,5 +95,3 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - The type of `FhirEvaluationContext.ElementResolver` has been changed from `Func<string, ITypedElement>` to `Func<string, IScopedNode>`. External resolvers should make sure to return a scoped node.
 - The `DefaultModelFactory` has been removed. It had not been in use for years, except by our own tests. With the cleanup of the PocoBuilder (ITypedElement->POCO) infrastructure, we decided to remove this class.
 - `CitedArtifactContributorshipSummaryComponent` has been renamed to the more correct `ContributorshipSummaryComponent`.
-
-
