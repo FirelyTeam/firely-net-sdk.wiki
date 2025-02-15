@@ -89,6 +89,7 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
 - `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
 - `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`.
+- Accessing the `Value` property or most other methods on a Primitive when its `ObjectValue` is incorrect will now throw a relevant `CodedValidationException` instead of generic InvalidCast/FormatException/InvalidOperation exceptions.
 
 ## Minor/exotic breaking changes
 - Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
