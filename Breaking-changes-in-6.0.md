@@ -28,9 +28,11 @@
 * FHIR Time, Instant, Date and FhirDateTime POCO comparison operators have been removed, they just forwarded the comparison to the equivalent CQL Date type. Instead, call `ConvertToSystemDate()` and invoke the comparisons on the CQL/system Date.
 * The `ElementValue` class was no longer used by the SDK and has been removed.
 * The conversion operator from .NET primitive types (like boolean and string) to CQL/System primitives have been made explicit to avoid surprises.
+* Only POCO's that can be validated are implementing `IValidatableObject`, whereas previously, all resources had a default implementation (mostly returning `[]`).
 
 ## Breaking changes to the parsers
 * Since the POCO's ObjectValue now captures strings for base64, long and instant, the parsers no longer need to validate and parse the literals, but instead will put them directly into the POCO's. This means that the validation for these types (and thus, now all types) have been moved to the POCO's. The errors from `FhirXmlException` and `FhirJsonException` that were raised by these validation (INCORRECT_BASE64_DATA,  <TYPE>_CANNOT_BE_PARSED, <TYPE>_INCORRECT_FORMAT, <TYPE>_LITERAL_INVALID) have been replaced with errors from the `CodedValidationException` (INVALID_BASE64_VALUE_CODE, INCORRECT_LITERAL_VALUE_TYPE_CODE, LITERAL_INVALID_CODE).
+* `FhirXmlPocoDeserializerSettings.DisableBase64Decoding` and `FhirJsonConverterOptions.DisableBase64Decoding` have been removed, since the parser will no longer decode base64 data at all (this is now done in the POCO, deferred until the moment it is needed).
 
 
 ## Breaking changes to the serializers
@@ -93,7 +95,7 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - We have archived the `Fhir.Metrics` library. This means that `Types/Quantity` no longer supports UCUM unit conversion. Comparing units will now only succeed if the units are equivalent, at which point they are compared by value.
 - `Narrative.div` and `Narrative.status` are no longer in-summary (to reflect corrections made to this effect in the FHIR spec). This will result in a different rendering of resources when generating summaries.
 - `Code<T>` is now a subclass of `Code`, which means you only have to check against `Code` to know you're dealing with a code.  The `Value` property returns a `string` when treating it as a `Code`, and will return an enum value otherwise. This change in hierarchy means that the order of type matches may be influenced, checking a `Code<T>` against `Code` was not a match before, but is now. Note that the single value in `Code<T>` actually has an implicit code and system that are defined for that code, so conceptually `Code<T>` is more like a `Coding`.
-- Accessing the `Value` property or most other methods on a Primitive when its `ObjectValue` is incorrect will now throw a relevant `CodedValidationException` instead of generic InvalidCast/FormatException/InvalidOperation exceptions.
+- Accessing the `Value` property and most other methods on `PrimitiveType` will now throw a relevant `CodedValidationException` instead of generic InvalidCast/FormatException/InvalidOperation exceptions when its `ObjectValue` is incorrect.
 
 ## Minor/exotic breaking changes
 - Parameters.this[] has been removed in favor of a (future) use of this operator on the base, e.g. for dynamic access to elements. You can use the existing (and equivalent) `GetSingle()` instead.
@@ -104,3 +106,4 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - The type of `FhirEvaluationContext.ElementResolver` has been changed from `Func<string, ITypedElement>` to `Func<string, IScopedNode>`. External resolvers should make sure to return a scoped node.
 - The `DefaultModelFactory` has been removed. It had not been in use for years, except by our own tests. With the cleanup of the PocoBuilder (ITypedElement->POCO) infrastructure, we decided to remove this class.
 - `CitedArtifactContributorshipSummaryComponent` has been renamed to the more correct `ContributorshipSummaryComponent`.
+- PropertyDeserializationContext and ObjectDeserializationContext have had their Path properties changed to be able to delay producing a path from a PathStack.
