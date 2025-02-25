@@ -114,3 +114,5 @@ Note that the "new" serializers are marked 'Obsolete', this is because their fun
 - The `DefaultModelFactory` has been removed. It had not been in use for years, except by our own tests. With the cleanup of the PocoBuilder (ITypedElement->POCO) infrastructure, we decided to remove this class.
 - `CitedArtifactContributorshipSummaryComponent` has been renamed to the more correct `ContributorshipSummaryComponent`.
 - PropertyDeserializationContext and ObjectDeserializationContext have had their Path properties changed to be able to delay producing a path from a PathStack.
+- We had three classes dealing with Canonical across our software, and combined into one single class, the existing `Canonical` POCO. 
+ As part of this, `CanonicalUriForFhirCoreType()` has been renamed to `ForCoreType()`.
