@@ -29,7 +29,8 @@
 * The `ElementValue` class was no longer used by the SDK and has been removed.
 * The conversion operator from .NET primitive types (like boolean and string) to CQL/System primitives have been made explicit to avoid surprises.
 * Only POCO's that can be validated are implementing `IValidatableObject`, whereas previously, all resources had a default implementation (mostly returning `[]`).
-* The 
+* Most serialization/conversion extension methods on model/elementmodel datatypes have been moved to the model/elementmodel namespaces. These methods can now be found in the namespace of their respective datatype, under the class name XExtensions, where X is the type of the first argument.
+* The extension methods for conversions between Base and ITypedElement for a specific FHIR version have been unified under `Hl7.Fhir.ElementModel.VersionedConversionExtensions`.
 
 ## Breaking changes to the parsers
 * Since the POCO's ObjectValue now captures strings for base64, long and instant, the parsers no longer need to validate and parse the literals, but instead will put them directly into the POCO's. This means that the validation for these types (and thus, now all types) have been moved to the POCO's. The errors from `FhirXmlException` and `FhirJsonException` that were raised by these validation (INCORRECT_BASE64_DATA,  <TYPE>_CANNOT_BE_PARSED, <TYPE>_INCORRECT_FORMAT, <TYPE>_LITERAL_INVALID) have been replaced with errors from the `CodedValidationException` (INVALID_BASE64_VALUE_CODE, INCORRECT_LITERAL_VALUE_TYPE_CODE, LITERAL_INVALID_CODE).
