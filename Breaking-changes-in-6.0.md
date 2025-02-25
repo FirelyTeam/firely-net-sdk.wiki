@@ -36,6 +36,11 @@
 * `FhirXmlPocoDeserializerSettings.DisableBase64Decoding` and `FhirJsonConverterOptions.DisableBase64Decoding` have been removed, since the parser will no longer decode base64 data at all (this is now done in the POCO, deferred until the moment it is needed).
 * The parser will set the values for properties and ObjectValue before calling the methods provided in `IDeserializationValidator`. These methods can therefore no longer mutate their arguments, the arguments are no longer "by ref". `ValidateProperty` is also no longer called for the `Value` property of primitives, since the validation of these values are deferred to the POCO's themselves.
 
+## Breaking changes to the FhirPath engine
+The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
+* Changed many of the signature-declared types in internal FhirPath engine methods from ITypedElement to PocoNode
+* Removed methods which became obsolete due to this change. Most notably `ToFhirPathResolver`
+
 ## Breaking changes to the serializers
 All the settings classes for serializers (FhirJson/XmlSerializationSettings, SerializerSettings, FhirJsonPocoSerializerSettings) have been taken out:
 * Pretty printing is not a configuration, but has returned as a parameter to serialization functions that produce a string or bytearray.
