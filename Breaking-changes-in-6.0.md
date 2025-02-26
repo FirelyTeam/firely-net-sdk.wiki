@@ -29,7 +29,9 @@
 * The `ElementValue` class was no longer used by the SDK and has been removed.
 * The conversion operator from .NET primitive types (like boolean and string) to CQL/System primitives have been made explicit to avoid surprises.
 * Only POCO's that can be validated are implementing `IValidatableObject`, whereas previously, all resources had a default implementation (mostly returning `[]`).
-* Most serialization/conversion extension methods on model/elementmodel datatypes have been moved to the model/elementmodel namespaces. These methods can now be found in the namespace of their respective datatype, under the class name XExtensions, where X is the type of the first argument.
+* Most extension methods on the data models (most notably, serialization and conversions) have been moved to more central locations. For some extension methods, this means their namespace has changed.
+    * All such extensions on ITypedElement/ISourceNode-based classes have been moved to the `Hl7.Fhir.ElementModel` namespace.
+    * All such extensions on POCO-based classes have been moved to the `Hl7.Fhir.Model` namespace.
 * The extension methods for conversions between Base and ITypedElement for a specific FHIR version have been unified under `Hl7.Fhir.ElementModel.VersionedConversionExtensions`.
 
 ## Breaking changes to the parsers
