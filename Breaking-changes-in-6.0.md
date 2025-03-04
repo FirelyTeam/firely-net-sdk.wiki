@@ -41,6 +41,7 @@
 * `DataAnnotationDeserialzationValidator.NarrativeValidation` has been moved to the `FhirJsonConverterOptions` and the `FhirXmlPocoDeserializerSettings`. Not only was this option too hard to find, but also logically it is an option of validation, not an option of the validator. In other words, all implementations of `IDeserializationValidator` should deal with this option, not just this specific implementation.
 * `BaseFhirParser` has gone, and so are its parse methods to "parse" an `ITypedElement` or `ISourceNode` to a POCO. Use `ToPoco<T>()` instead on the `ITypedElement` or `ISourceNode`. The same applies to FhirXmlParser and FhirJsonParser.
 * The serializers do not have constructors taking an `Assembly` anymore, they will use `ModelInspector` instead (like all other version-agnostic parts of the SDK). Replace the parameter in these calls with `ModelInspector.ForType(typeof(Patient))` or `ModelInspector.ForAssembly()` instead.
+* `FhirXmlPocoDeserializerSettings` has been changed to a `record` instead of a `class`, to align with our best practices for settings classes used in other parts of the SDK.
 
 ## Breaking changes to the FhirPath engine
 The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
