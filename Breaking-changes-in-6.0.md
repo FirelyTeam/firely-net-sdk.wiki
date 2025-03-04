@@ -33,6 +33,7 @@
     * All such extensions on ITypedElement/ISourceNode-based classes have been moved to the `Hl7.Fhir.ElementModel` namespace.
     * All such extensions on POCO-based classes have been moved to the `Hl7.Fhir.Model` namespace.
 * The extension methods for conversions between Base and ITypedElement for a specific FHIR version have been unified under `Hl7.Fhir.ElementModel.VersionedConversionExtensions`.
+* The class `FilterPredicateExtensions` has been renamed to `CodedExceptionFilters` to better match the purpose of the class.
 
 ## Breaking changes to the parsers
 * Since the POCO's ObjectValue now captures strings for base64, long and instant, the parsers no longer need to validate and parse the literals, but instead will put them directly into the POCO's. This means that the validation for these types (and thus, now all types) have been moved to the POCO's. The errors from `FhirXmlException` and `FhirJsonException` that were raised by these validation (INCORRECT_BASE64_DATA,  <TYPE>_CANNOT_BE_PARSED, <TYPE>_INCORRECT_FORMAT, <TYPE>_LITERAL_INVALID) have been replaced with errors from the `CodedValidationException` (INVALID_BASE64_VALUE_CODE, INCORRECT_LITERAL_VALUE_TYPE_CODE, LITERAL_INVALID_CODE).
@@ -44,6 +45,7 @@
 * `FhirXmlPocoDeserializerSettings` has been changed to a `record` instead of a `class`, to align with our best practices for settings classes used in other parts of the SDK.
 * `PrimitiveParseHandler` was not used anymore by the SDK and has been removed.
 * The enum `DeserializerModes` has been renamed to `DeserializationMode`.
+* Exception filtering has moved from the engines to the parsers, so `FhirSerializationEngineFactory.Custom()` does not accept a filter parameter anymore, you will have to configure the xml/json settings you are passing in to the call to `Custom()`.
 
 ## Breaking changes to the FhirPath engine
 The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
