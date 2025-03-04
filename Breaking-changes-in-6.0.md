@@ -1,4 +1,5 @@
 ## Breaking changes
+* Removed support for binary serialization.
 * Removed the `IDeepCopyable` interface, which was previously implemented on our POCOs. Its methods are now accessible via extensions. 
 * Removed `IsResource` from the `FhirTypeAttribute`. One can just check against the `Resource` subtype instead.
 * Renamed the `IsNestedType` parameter on `FhirTypeAttribute` to `IsBackboneType` to align with common FHIR jargon.
@@ -46,6 +47,8 @@
 * `PrimitiveParseHandler` was not used anymore by the SDK and has been removed.
 * The enum `DeserializerModes` has been renamed to `DeserializationMode`.
 * Exception filtering has moved from the engines to the parsers, so `FhirSerializationEngineFactory.Custom()` does not accept a filter parameter anymore, you will have to configure the xml/json settings you are passing in to the call to `Custom()`.
+* `ParserSettings.TruncateDateTimeToDate` has been removed. It was a fix for a historic bug, which should not appear anymore. This functionality can be reproduced, if necessary, by exploiting the `Validator` property in FhirJsonConverterOptions/FhirXmlPocoDeserializerSettings. This will allow you to get a callback when a parsed object is validated. At this moment, you can manipulate the data as well, e.g. when validating a `FhirDateTime`. 
+* `ParserSettings.ExceptionHandler` has been removed. Since the FhirXmlParser/FhirJsonParser now use the newer technology used by FhirXml/JsonPocoDeserializer, and not the ITypedElement-based parsers anymore, there are no more callbacks on errors. Instead, these new parsers will allow you to get a full list of exceptions after parsing is done.
 
 ## Breaking changes to the FhirPath engine
 The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
@@ -85,8 +88,6 @@ classDiagram
 ```
 
 Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.
-
-* Support for binary serialization has been removed.
 
 ## Removed obsolete members
 - `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
