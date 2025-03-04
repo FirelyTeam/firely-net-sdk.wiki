@@ -43,6 +43,7 @@
 * The serializers do not have constructors taking an `Assembly` anymore, they will use `ModelInspector` instead (like all other version-agnostic parts of the SDK). Replace the parameter in these calls with `ModelInspector.ForType(typeof(Patient))` or `ModelInspector.ForAssembly()` instead.
 * `FhirXmlPocoDeserializerSettings` has been changed to a `record` instead of a `class`, to align with our best practices for settings classes used in other parts of the SDK.
 * `PrimitiveParseHandler` was not used anymore by the SDK and has been removed.
+* The enum `DeserializerModes` has been renamed to `DeserializationMode`.
 
 ## Breaking changes to the FhirPath engine
 The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
