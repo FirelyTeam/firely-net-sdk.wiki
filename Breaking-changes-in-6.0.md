@@ -81,6 +81,8 @@ classDiagram
 
 Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.
 
+* Support for binary serialization has been removed.
+
 ## Removed obsolete members
 - `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
 - Most synchronous versions of async extension methods on `FhirClient` have been removed. Those methods were just wrapping async calls, so the recommendation is to use `Async` version instead.
