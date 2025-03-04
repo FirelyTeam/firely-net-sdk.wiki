@@ -35,4 +35,5 @@ This table lists how overflow is "encoded" in the POCO model, and which validato
           return this;
 ```
 
-We can see that calling `SetValue` to something that requires overflow (= of the incorrect type), will throw an invalid cast exception. This needs to be changed so that IF the type is incorrect, we switch to the overflow. And of course, since we already have the correct type at hand, we could store it in the overflow as well.
+We can see that calling `SetValue` to something that requires overflow (= of the incorrect type), will throw an invalid cast exception. This needs to be changed so that IF the type is incorrect, we switch to the overflow. And of course, since we already have the correct type at hand, we could store it in the overflow as well. Also, if we are using pairs in the dictionary, we have to make sure Copy, IsExact, Matches, Compare etc keep on working, cause they currently expect just Base/List<Base> in the overflow dictionary.
+
