@@ -52,6 +52,7 @@
 * `ParserSettings.ExceptionHandler` has been removed. Since the FhirXmlParser/FhirJsonParser now use the newer technology used by FhirXml/JsonPocoDeserializer, and not the ITypedElement-based parsers anymore, there are no more callbacks on errors. Instead, these new parsers will allow you to get a full list of exceptions after parsing is done.
 * The `ParserSettings` had a setting `DisallowXsiAttributesOnRoot` which was `false` by default. In the new parser implementation, this is `true` by default, and as such it has been renamed to `AllowXsiAttributesOnRoot`, to make sure that all "defaults" are false/null/0 etc.
 * The `ParserSettings` had `PermissiveParsing` set to true by default, this has been changed to `false`, to align with the behaviour of all newer parsers (including the ITypedElement-based ones) to be strict by default.
+* The class `ParserSettings` is now a record, so its properties are readonly be default. Also, the cloning constructor and operation have been removed, use the built-in features of C# dealing with records instead.
 
 ## Breaking changes to the FhirPath engine
 The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
