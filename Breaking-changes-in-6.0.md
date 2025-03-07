@@ -53,6 +53,7 @@
 * The `ParserSettings` had a setting `DisallowXsiAttributesOnRoot` which was `false` by default. In the new parser implementation, this is `true` by default, and as such it has been renamed to `AllowXsiAttributesOnRoot`, to make sure that all "defaults" are false/null/0 etc.
 * The `ParserSettings` had `PermissiveParsing` set to true by default, this has been changed to `false`, to align with the behaviour of all newer parsers (including the ITypedElement-based ones) to be strict by default.
 * The class `ParserSettings` is now a record, so its properties are readonly be default. Also, the cloning constructor and operation have been removed, use the built-in features of C# dealing with records instead.
+* The `FhirJsonParser.Parse` taking a `JsonReader` (from Newtonsoft) have been removed since the new parsers use `Utf8JsonReader` instead.
 * The deserliazer inheritance structure has been simplified, since there is no longer an "old" and "new" deserializer, and now looks like this:
 
 ```mermaid
@@ -61,6 +62,7 @@ classDiagram
     BaseFhirXmlParser <|-- BaseFhirXmlPocoDeserializer
     BaseFhirXmlPocoDeserializer <|-- FhirXmlPocoDeserializer
     ParserSettings <|-- FhirJsonConverterOptions
+    ParserSettings <|-- FhirXmlPocoDeserializerSettings
 
     class BaseFhirXmlParser{
     }
@@ -70,6 +72,9 @@ classDiagram
        << Obsolete >>
     }
     class FhirXmlPocoDeserializer{
+       << Obsolete >>
+    }
+    class FhirXmlPocoDeserializerSettings{
        << Obsolete >>
     }
 
