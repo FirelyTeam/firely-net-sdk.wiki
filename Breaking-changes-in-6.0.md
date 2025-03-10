@@ -1,4 +1,5 @@
 ## Breaking changes
+* Moved datatypes `Address`, `Duration`, `HumanName` and `Ratio` into Base, so they are now shareable across FHIR versions. This also means they can no longer be found in the specific sattellite (STU3, R4 etc) assemblies.
 * Removed support for binary serialization.
 * Removed the `IDeepCopyable` interface, which was previously implemented on our POCOs. Its methods are now accessible via extensions. 
 * Removed `IsResource` from the `FhirTypeAttribute`. One can just check against the `Resource` subtype instead.
