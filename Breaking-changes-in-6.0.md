@@ -49,11 +49,12 @@
 * `PrimitiveParseHandler` was not used anymore by the SDK and has been removed.
 * The enum `DeserializerModes` has been renamed to `DeserializationMode`.
 * Exception filtering has moved from the engines to the parsers, so `FhirSerializationEngineFactory.Custom()` does not accept a filter parameter anymore, you will have to configure the xml/json settings you are passing in to the call to `Custom()`.
+* `ParserSettings` have been renamed to `DeserializerSettings` to reflect the name change of the parsers to "deserializers".
 * `ParserSettings.TruncateDateTimeToDate` has been removed. It was a fix for a historic bug, which should not appear anymore. This functionality can be reproduced, if necessary, by exploiting the `Validator` property in FhirJsonConverterOptions/FhirXmlPocoDeserializerSettings. This will allow you to get a callback when a parsed object is validated. At this moment, you can manipulate the data as well, e.g. when validating a `FhirDateTime`. 
 * `ParserSettings.ExceptionHandler` has been removed. Since the FhirXmlParser/FhirJsonParser now use the newer technology used by FhirXml/JsonPocoDeserializer, and not the ITypedElement-based parsers anymore, there are no more callbacks on errors. Instead, these new parsers will allow you to get a full list of exceptions after parsing is done.
 * The `ParserSettings` had a setting `DisallowXsiAttributesOnRoot` which was `false` by default. In the new parser implementation, this is `true` by default, and as such it has been renamed to `AllowXsiAttributesOnRoot`, to make sure that all "defaults" are false/null/0 etc.
 * The `ParserSettings` had `PermissiveParsing` set to true by default, this has been changed to `false`, to align with the behaviour of all newer parsers (including the ITypedElement-based ones) to be strict by default.
-* The class `ParserSettings` is now a record, so its properties are readonly be default. Also, the cloning constructor and operation have been removed, use the built-in features of C# dealing with records instead.
+* The class `DeserializerSettings` (formerly `ParserSettings`) is now a record, so its properties are readonly be default. Also, the cloning constructor and operation have been removed, use the built-in features of C# dealing with records instead.
 * The `FhirJsonParser.Parse` taking a `JsonReader` (from Newtonsoft) have been removed since the new parsers use `Utf8JsonReader` instead.
 * The deserliazer inheritance structure has been simplified, since there is no longer an "old" and "new" deserializer, and now looks like this:
 
@@ -67,9 +68,8 @@ classDiagram
     DeserializerSettings <|-- FhirJsonConverterOptions
     DeserializerSettings <|-- FhirXmlPocoDeserializerSettings
 
-    class BaseFhirXmlParser{
-    }
     class FhirXmlParser{
+      << Obsolete >>
     }
     class BaseFhirXmlPocoDeserializer{
        << Obsolete >>
