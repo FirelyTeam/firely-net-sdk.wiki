@@ -62,8 +62,9 @@ classDiagram
     BaseFhirXmlParser <|-- FhirXmlParser
     BaseFhirXmlParser <|-- BaseFhirXmlPocoDeserializer
     BaseFhirXmlPocoDeserializer <|-- FhirXmlPocoDeserializer
-    ParserSettings <|-- FhirJsonConverterOptions
-    ParserSettings <|-- FhirXmlPocoDeserializerSettings
+    DeserializerSettings <|-- ParserSettings
+    DeserializerSettings <|-- FhirJsonConverterOptions
+    DeserializerSettings <|-- FhirXmlPocoDeserializerSettings
 
     class BaseFhirXmlParser{
     }
@@ -76,6 +77,9 @@ classDiagram
        << Obsolete >>
     }
     class FhirXmlPocoDeserializerSettings{
+       << Obsolete >>
+    }
+    class ParserSettings{
        << Obsolete >>
     }
 
