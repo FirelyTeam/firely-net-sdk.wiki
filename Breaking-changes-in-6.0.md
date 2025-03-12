@@ -56,7 +56,7 @@
 * The `ParserSettings` had `PermissiveParsing` set to true by default, this has been changed to `false`, to align with the behaviour of all newer parsers (including the ITypedElement-based ones) to be strict by default.
 * The class `DeserializerSettings` (formerly `ParserSettings`) is now a record, so its properties are readonly be default. Also, the cloning constructor and operation have been removed, use the built-in features of C# dealing with records instead.
 * The `FhirJsonParser.Parse` taking a `JsonReader` (from Newtonsoft) have been removed since the new parsers use `Utf8JsonReader` instead.
-* The deserliazer inheritance structure has been simplified, since there is no longer an "old" and "new" deserializer, and now looks like this:
+* The deserlializer inheritance structure has been simplified, since there is no longer an "old" and "new" deserializer, and now looks like this:
 
 ```mermaid
 classDiagram
@@ -85,6 +85,8 @@ classDiagram
     }
 
 ```
+
+As is visible here, the existing `FhirXml/JsonParser` and `FhirXml/JsonPocoDeserializer` have been unified in `FhirXml/JsonDeserializer`. Note that the ITypedElement-based parsers (`XmlNode` and `JsonNode`) are unchanged.
 
 
 ## Breaking changes to the FhirPath engine
