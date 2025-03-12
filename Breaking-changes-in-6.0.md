@@ -59,8 +59,9 @@
 
 ```mermaid
 classDiagram
-    BaseFhirXmlParser <|-- FhirXmlParser
-    BaseFhirXmlParser <|-- BaseFhirXmlPocoDeserializer
+    BaseFhirXmlDeserializer <|-- FhirXmlDeserializer
+    FhirXmlDeserializer <|-- FhirXmlParser
+    BaseFhirXmlDeserializer <|-- BaseFhirXmlPocoDeserializer
     BaseFhirXmlPocoDeserializer <|-- FhirXmlPocoDeserializer
     DeserializerSettings <|-- ParserSettings
     DeserializerSettings <|-- FhirJsonConverterOptions
