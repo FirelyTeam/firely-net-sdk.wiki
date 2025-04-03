@@ -129,6 +129,18 @@ classDiagram
 
 Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.
 
+## Breaking changes to the FHIR attributes/metadata
+We have revised the validation attributes placed on properties in the POCOs. Until now, we have used the `System.ComponentModel.DataAnnotations` validation attributes to validate the POCO's, but with the introduction of overflow (more incorrect data fitting in the POCO), many of these attributes would throw on invalid values rather than report something useful. Additionally, the attribute validation was a separate codepath from the validation run by the parsers, so running attribute validation (through `Validator.TryValidate()`) on an object after parsing would return different errors than returned by the parsers (or throw). 
+
+To remedy this situation, we have completely replaced attribute validation by a new native POCO validator, which can be invoked by calling `Validate()` on any of the POCOs, and which will return zero or more `CodedValidationException`s, just like the parsers. Since this validator uses the same code as the parsers, it is guaranteed to give the same errors (except, obviously, for json/xml specific errors, which can only be detected while parsing).
+
+The major resulting breaking changes are:
+* Removal of all the `xxxPatternAttribute`s (like `StringPattern`) since they are no longer in use.
+* Remaining validation attributes no longer derive from `System.ComponentModel.DataAnnotations.ValidationAttribute`. 
+* Since the deserializers and the validators are aligned, we renanmed the `IDeserializationValidator` interface to `IPocoValidator` (which changes the type of `DeserializerSettings.Validator`). 
+* The `PropertyDeserializationContext` and `InstanceDeserializationContext` have been unified, and all use of `DataAnnotation.ValidationContext` has been removed, so the extensions setting and manipulating `ValidationContext` are gone too.
+* The `DeclaredTypeAttribute` has been unified with `AllowedTypes`, they are both representing information about the actually allowed types.
+
 ## Removed obsolete members
 - `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
 - Most synchronous versions of async extension methods on `FhirClient` have been removed. Those methods were just wrapping async calls, so the recommendation is to use `Async` version instead.
