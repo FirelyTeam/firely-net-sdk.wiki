@@ -137,7 +137,7 @@ To remedy this situation, we have completely replaced attribute validation by a 
 The major resulting breaking changes are:
 * Removal of all the `xxxPatternAttribute`s (like `StringPattern`) since they are no longer in use.
 * Remaining validation attributes no longer derive from `System.ComponentModel.DataAnnotations.ValidationAttribute`. 
-* Since the deserializers and the validators are aligned, we renanmed the `IDeserializationValidator` interface to `IPocoValidator` (which changes the type of `DeserializerSettings.Validator`). 
+* Since the deserializers and the validators are aligned, we renamed the `IDeserializationValidator` interface to `IPocoValidator` (which changes the type of `DeserializerSettings.Validator`), DataAnnotationDeserialzationValidator (an implementation of `IDeserializationValidator`) is now called `FhirAttributeValidator` (an implementation of `IPocoValidator`)
 * The `PropertyDeserializationContext` and `InstanceDeserializationContext` have been unified, and all use of `DataAnnotation.ValidationContext` has been removed, so the extensions setting and manipulating `ValidationContext` are gone too.
 * The `DeclaredTypeAttribute` has been unified with `AllowedTypes`, they are both representing information about the actually allowed types.
 
