@@ -2,6 +2,7 @@
 * Upgraded target framework from .NET Standard 2.0 to 2.1, effectively dropping support for .NET Framework and UWP
 * Moved datatypes `Address`, `Duration`, `HumanName` and `Ratio` into Base, so they are now shareable across FHIR versions. This also means they can no longer be found in the specific sattellite (STU3, R4 etc) assemblies.
 * Removed support for binary serialization.
+* Made all `ReflectionHelper` methods internal - this was always meant as a set of utility methods for our own use.
 * Removed the `IDeepCopyable` interface, which was previously implemented on our POCOs. Its methods are now accessible via extensions. 
 * Removed `IsResource` from the `FhirTypeAttribute`. One can just check against the `Resource` subtype instead.
 * Renamed the `IsNestedType` parameter on `FhirTypeAttribute` to `IsBackboneType` to align with common FHIR jargon.
