@@ -39,6 +39,7 @@
 * The extension methods for conversions between Base and ITypedElement for a specific FHIR version have been unified under `Hl7.Fhir.ElementModel.VersionedConversionExtensions`.
 * The class `FilterPredicateExtensions` has been renamed to `CodedExceptionFilters` to better match the purpose of the class.
 * WebResolver/CommonWebResolver do not have properties to configure the underlying default client anymore, pass a factory method to a configured client to the constructor instead.
+* FhirBoolean/Integer/Decimal do not use a string in their ObjectValue/JsonValue members, as they represent their contents using the normal boolean, integer and decimal native type. We have therefore removed the `IsValidValue()` function from these classes as they are not relevant for the operation of these types.
 
 ## Breaking changes to the parsers
 * Since the POCO's ObjectValue now captures strings for base64, long and instant, the parsers no longer need to validate and parse the literals, but instead will put them directly into the POCO's. This means that the validation for these types (and thus, now all types) have been moved to the POCO's. The errors from `FhirXmlException` and `FhirJsonException` that were raised by these validation (INCORRECT_BASE64_DATA,  <TYPE>_CANNOT_BE_PARSED, <TYPE>_INCORRECT_FORMAT, <TYPE>_LITERAL_INVALID) have been replaced with errors from the `CodedValidationException` (INVALID_BASE64_VALUE_CODE, INCORRECT_LITERAL_VALUE_TYPE_CODE, LITERAL_INVALID_CODE).
