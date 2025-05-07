@@ -1,5 +1,6 @@
 ## Breaking changes
 * Upgraded target framework from .NET Standard 2.0 to 2.1, effectively dropping support for .NET Framework and UWP
+* Added nullability annotations to all properties. Depending on how you treat warnings, this might cause compile errors.
 * Moved datatypes `Address`, `Duration`, `HumanName` and `Ratio` into Base, so they are now shareable across FHIR versions. This also means they can no longer be found in the specific sattellite (STU3, R4 etc) assemblies.
 * Removed support for binary serialization.
 * Made all `ReflectionHelper` methods internal - this was always meant as a set of utility methods for our own use.
