@@ -189,4 +189,4 @@ The major resulting breaking changes are:
 - We had three classes dealing with Canonical across our software, and combined into one single class, the existing `Canonical` POCO. 
  As part of this, `CanonicalUriForFhirCoreType()` has been renamed to `ForCoreType()`.
 - Removed `CqlTypeSpecifier` from `EnumMapping`, since this is too specific for Cql, and can be done in the CQL SDK instead.
-- `ToScopedNode` on `ITypedElement` is now marked Obsolete/Experimental, to prompt a check for a common patters `.ToTypedElement().ToScopedNode()` that will now have different behaviour and potentially unintended performance hit. Should be using `ToTypedElementLegacy()` and then the warning can be ignored.
+- `ToScopedNode` on `ITypedElement` is now marked Obsolete/Experimental, to prompt a check for a common patters `.ToTypedElement().ToScopedNode()` that will now have different behaviour and potentially unintended performance hit. Should be using `ToTypedElementLegacy()` and then the warning can be ignored, but `ToPocoNode()` is also better alternative when possible.
