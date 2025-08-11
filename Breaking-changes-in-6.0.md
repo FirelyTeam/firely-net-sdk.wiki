@@ -34,6 +34,7 @@
 * FHIR Time no longer accepts a timezone in its literal, this was never allowed in the FHIR spec.
 * The `ElementValue` class was no longer used by the SDK and has been removed.
 * The conversion operator from .NET primitive types (like boolean and string) to CQL/System primitives have been made explicit to avoid surprises.
+* The Equals()/GetHashCode() and == and != operators have been removed from the primitive datatype POCO's, since these POCO's are mutable and really not "record" like. E.g. mutating the value of a primitive after putting it in a Dictionary would result in unexpected behaviour (as documented by Microsoft). Hence, we decided to treat them as reference types. You can, however, use the `TryConvertXXX()` functions to turn them into (unmutable) FhirPath types and then use the comparisons and equality on those.
 * Only POCO's that can be validated are implementing `IValidatableObject`, whereas previously, all resources had a default implementation (mostly returning `[]`).
 * Most extension methods on the data models (most notably, serialization and conversions) have been moved to more central locations. For some extension methods, this means their namespace has changed.
     * All such extensions on ITypedElement/ISourceNode-based classes have been moved to the `Hl7.Fhir.ElementModel` namespace.
