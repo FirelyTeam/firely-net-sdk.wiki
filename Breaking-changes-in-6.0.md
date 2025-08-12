@@ -21,7 +21,7 @@
 * `Resource.SyncLock` has been removed, as this is not a responsibility for `Resource`, and lock objects will change in .NET 9.
 * The `IDeepComparable` interface has disappeared, the `Matches()` and `IsExactly()` functions now simply take a `Base` as parameter. Also, it is now possible to write new custom comparison operations using the new `CompareChildren()` function, given a custom implementation of `IEqualityComparer<T>`.
 * The `[Bindable]` attribute has been removed in favor of the more useful `ICoded`. So, if you want to determine whether a datatype can be bound to, you can check for `ICoded`, and then call its members to get to a coded representation of that datatype. This is also true for Resources, though that is normally only used in the context of CQL.
-* `ISystemAndCode` has been removed from `Code<T>`, it now implements the equivalent (but more general) `ICoded`, like all datatypes.
+* `ISystemAndCode` has been removed. It was only used on `Code<T>`. `Code<T>` now inherits from Code, and we have added a `Literal` and `System` property to `Code` to polymorphically access those values. Also both implement the equivalent (but more general) `ICoded` interface.
 * `FhirDateTime.TryToDateTime` has been renamed to `FhirDateTime.TryToSystemDateTime` to make it clear what the output is.
 * `Time.TryToTime` has been renamed to `Time.TryToSystemTime` to make it clear what the output is.
 * `Date.TryToDate` has been renamed to `Date.TryToSystemDate` to make it clear what the output is.
