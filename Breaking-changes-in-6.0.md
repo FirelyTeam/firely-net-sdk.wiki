@@ -97,12 +97,6 @@ classDiagram
 
 As is visible here, the existing `FhirXml/JsonParser` and `FhirXml/JsonPocoDeserializer` have been unified in `FhirXml/JsonDeserializer`. Note that the ITypedElement-based parsers (`XmlNode` and `JsonNode`) are unchanged.
 
-
-## Breaking changes to the FhirPath engine
-The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
-* Changed many of the signature-declared types in internal FhirPath engine methods from ITypedElement to PocoNode
-* Removed methods which became obsolete due to this change. Most notably `ToFhirPathResolver`
-
 ## Breaking changes to the serializers
 All the settings classes for serializers (FhirJson/XmlSerializationSettings, SerializerSettings, FhirJsonPocoSerializerSettings) have been taken out:
 * Pretty printing is not a configuration, but has returned as a parameter to serialization functions that produce a string or bytearray.
@@ -137,6 +131,11 @@ classDiagram
 
 Note that the "new" serializers are marked 'Obsolete', this is because their functionality has been moved to what used to be the old serializers (BaseFhirXmlSerializer/FhirXmlSerializer), so the obsolete messages will indicate that a rename is in place.
 
+## Breaking changes to the FhirPath engine
+The FhirPath engine has been refactored to work against PocoNode instead of ITypedElement. As such, all the internal FP signatures have had their argument/return types changed from ITE to PocoNode. Note that PocoNode implements ITypedElement, so in most cases this should be compile-compatible.
+* Changed many of the signature-declared types in internal FhirPath engine methods from ITypedElement to PocoNode
+* Removed methods which became obsolete due to this change. Most notably `ToFhirPathResolver`
+
 ## Breaking changes to the FHIR attributes/metadata
 We have revised the validation attributes placed on properties in the POCOs. Until now, we have used the `System.ComponentModel.DataAnnotations` validation attributes to validate the POCO's, but with the introduction of overflow (more incorrect data fitting in the POCO), many of these attributes would throw on invalid values rather than report something useful. Additionally, the attribute validation was a separate codepath from the validation run by the parsers, so running attribute validation (through `Validator.TryValidate()`) on an object after parsing would return different errors than returned by the parsers (or throw). 
 
@@ -148,6 +147,7 @@ The major resulting breaking changes are:
 * Since the deserializers and the validators are aligned, we renamed the `IDeserializationValidator` interface to `IPocoValidator` (which changes the type of `DeserializerSettings.Validator`), DataAnnotationDeserialzationValidator (an implementation of `IDeserializationValidator`) is now called `FhirAttributeValidator` (an implementation of `IPocoValidator`)
 * The `PropertyDeserializationContext` and `InstanceDeserializationContext` have been unified, and all use of `DataAnnotation.ValidationContext` has been removed, so the extensions setting and manipulating `ValidationContext` are gone too.
 * The `DeclaredTypeAttribute` has been unified with `AllowedTypes`, they are both representing information about the actually allowed types.
+* Removed `PropertyMapping.GetValue()` and `PropertyMapping.SetValue()`: we no longer use codegeneration for dynamic setters and getters, as this can now be done with the new `Base.TryGetValue()` and `Base.TrySetValue()`.
 
 ## Removed obsolete members
 - `ArtifactSummaryGenerator.Default` has been removed, the constructor should be used instead.
